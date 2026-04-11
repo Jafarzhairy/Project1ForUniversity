@@ -60,7 +60,7 @@ class _Log_InState extends State<Log_In> {
                 left: 120.w,
                 child: Center(
                   child: MyText(
-                    yourtext: "",
+                    yourtext: "Symphony",
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.italic,
                     textColor:Color(0xffD4AF37),
