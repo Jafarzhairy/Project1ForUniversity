@@ -62,8 +62,13 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
+<<<<<<< HEAD
     - images/Screenshot 2026-04-16 121536.png
     - images/Screenshot 2026-04-16 121622.png
+=======
+    - images/Gemini_Generated_Image_lslunelslunelslu.png
+    - images/Vector@3x.png
+>>>>>>> 66f87decc004e7ccdb4923cc0f39a6427f3af874
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

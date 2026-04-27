@@ -17,20 +17,19 @@ Future<void> main() async {
 }
 
 class MyApp extends StatelessWidget {
-  static double? heightMyPhine;
-
-  static double? widthMyPhine;
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    widthMyPhine = 390;
-    heightMyPhine = 934;
+
     return ScreenUtilInit(
-      designSize: Size(widthMyPhine!, heightMyPhine!),
+      designSize: Size(390, 934),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) => GetMaterialApp(
+        home: SafeArea(
+          child: Container(color: Color(0xff0C0A09), child: Log_In()),
+        ),
         translations: translation(),
         locale: Localtranslation.initLang,
         debugShowCheckedModeBanner: false,
