@@ -6,6 +6,8 @@ import 'package:ouron/Controller/LocalTranslation.dart';
 import 'package:ouron/Controller/translation.dart';
 
 import 'package:ouron/view/Log_In.dart';
+import 'package:ouron/view/Register.dart';
+import 'package:ouron/view/Rental.dart';
 import 'package:ouron/view/Shared_Pref.dart';
 
 Future<void> main() async {
@@ -22,8 +24,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    widthMyPhine = MediaQuery.of(context).size.width;
-    heightMyPhine = MediaQuery.of(context).size.height;
+    widthMyPhine = 390;
+    heightMyPhine = 934;
     return ScreenUtilInit(
       designSize: Size(widthMyPhine!, heightMyPhine!),
       minTextAdapt: true,
@@ -32,7 +34,7 @@ class MyApp extends StatelessWidget {
         translations: translation(),
         locale: Localtranslation.initLang,
         debugShowCheckedModeBanner: false,
-        getPages: [GetPage(name: "/", page: () => Log_In())],
+        getPages: [GetPage(name: "/", page: () => Register())],
       ),
     );
   }
