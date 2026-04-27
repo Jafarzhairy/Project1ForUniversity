@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Components/secureTextForm.dart';
 import 'package:ouron/Components/textFormField.dart';
+import 'package:ouron/Controller/APIForLogIn.dart';
 import 'package:ouron/main.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Log_In extends StatefulWidget {
+  static bool loading = true;
   const Log_In({super.key});
 
   @override
@@ -25,6 +28,7 @@ TextEditingController controllerPassword = TextEditingController();
 class _Log_InState extends State<Log_In> {
   @override
   Widget build(BuildContext context) {
+  Apiforlogin apiForLogin =Get.put(Apiforlogin());
     return Scaffold(
       body: SingleChildScrollView(
         child: Container(
@@ -63,7 +67,7 @@ class _Log_InState extends State<Log_In> {
                     yourtext: "Symphony",
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.italic,
-                    textColor:Color(0xffD4AF37),
+                    textColor: Color(0xffD4AF37),
                     fontSize: 36.sp,
                     fontWeight: FontWeight.normal,
                   ),
@@ -141,6 +145,7 @@ class _Log_InState extends State<Log_In> {
                           fontSize: 16,
                           height: 58.h,
                           width: 276.w,
+                          color: Color(0xff57534E),
                         ),
                       ),
 
@@ -184,16 +189,38 @@ class _Log_InState extends State<Log_In> {
                         ),
                       ),
 
-                      Container(
-                        margin: EdgeInsets.only(left: 33.w, top: 24.h),
-                        child: buttonHelper(
-                          high: 52.h,
-                          width: 276.w,
-                          color: Color(0xffD4AF37),
-                          text: 'LOG IN',
-                          textsize: 14.r,
-                          BorderColor: Color(0xffD4AF37).withOpacity(0.2),
-                          textcolor: Color(0xff000000),
+                      InkWell(
+                        onTap: () {
+
+                            if (keyEmail.currentState!.validate()) {}
+                                          if (keyPassword.currentState!.validate()) {
+                                              Log_In.loading = false;
+                                              setState(() {
+                                                
+                                              });
+                                             apiForLogin.apiForLogIn(
+                            email: controllerEmail,
+                            password: controllerPassword,
+                          );
+
+                                          }
+
+
+                         
+
+
+                        },
+                        child: Container(
+                          margin: EdgeInsets.only(left: 33.w, top: 24.h),
+                          child: buttonHelper(
+                            high: 52.h,
+                            width: 276.w,
+                            color: Color(0xffD4AF37),
+                            text: 'LOG IN',
+                            textsize: 14.r,
+                            BorderColor: Color(0xffD4AF37).withOpacity(0.2),
+                            textcolor: Color(0xff000000),
+                          ),
                         ),
                       ),
 

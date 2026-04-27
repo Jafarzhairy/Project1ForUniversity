@@ -4,8 +4,10 @@ import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/route_manager.dart';
 import 'package:ouron/Controller/LocalTranslation.dart';
 import 'package:ouron/Controller/translation.dart';
+import 'package:ouron/view/Shop.dart';
 
 import 'package:ouron/view/Log_In.dart';
+import 'package:ouron/view/MainScreen.dart';
 import 'package:ouron/view/Shared_Pref.dart';
 
 Future<void> main() async {
@@ -25,12 +27,14 @@ class MyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) => GetMaterialApp(
         home: SafeArea(
-          child: Container(color: Color(0xff0C0A09), child: Log_In()),
+          child: Container(color: Color(0xff0C0A09), child: Mainscreen()),
         ),
         translations: translation(),
         locale: Localtranslation.initLang,
         debugShowCheckedModeBanner: false,
-        getPages: [GetPage(name: "/", page: () => Log_In())],
+        getPages: [
+    GetPage(name: "/Home", page:()=> Shop()),GetPage(name: "/Login", page: ()=> Log_In()),GetPage(name: "/MainScreen", page: ()=> Mainscreen())],
+      
       ),
     );
   }

@@ -5,5 +5,9 @@ import 'package:get/route_manager.dart';
 
 class translation implements Translations {
   @override
-  Map<String, Map<String, String>> get keys => {};
+  Map<String, Map<String, String>> get keys => {
+
+
+    
+  };
 }
