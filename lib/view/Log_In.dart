@@ -6,10 +6,16 @@ import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Components/secureTextForm.dart';
 import 'package:ouron/Components/textFormField.dart';
+import 'package:ouron/Controller/APIForLogIn.dart';
 import 'package:ouron/main.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:get/get.dart';
+import 'package:ouron/view/MainScreen.dart';
+import 'package:ouron/view/Register.dart';
 
 class Log_In extends StatefulWidget {
+  static bool loading = true;
   const Log_In({super.key});
 
   @override
@@ -23,312 +29,332 @@ GlobalKey<FormState> keyPassword = GlobalKey();
 TextEditingController controllerPassword = TextEditingController();
 
 class _Log_InState extends State<Log_In> {
+  Apiforlogin apiforlogin = Get.put(Apiforlogin());
+
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
+      backgroundColor: MyColor.mainColor,
       body: SingleChildScrollView(
-        child: Container(
-          color: Color(0xff0C0A09),
-          //  color: Color(0xffFAF5EE),
-          height: 853.3333333333334.h,
-          width: double.infinity.w,
-          child: Stack(
-            children: [
-              Positioned(
-                top: 0,
-                bottom: 0,
-                right: 0,
-                left: 0,
-                child: Container(
-                  height: 100.h,
-                  width: double.infinity.w,
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      center: Alignment.topCenter,
-                      radius: 1.8.r,
-                      colors: [
-                        Color(0xffD4AF37).withOpacity(0.2),
-                        Color(0xff000000).withOpacity(0.2),
-                      ],
-                      stops: [0.2, 0.4],
+        child: SafeArea(
+          child: Container(
+            color: Color(0xff0C0A09),
+            //  color: Color(0xffFAF5EE),
+            height: screenHeight.h,
+            width: double.infinity.w,
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 0,
+                  bottom: 0,
+                  right: 0,
+                  left: 0,
+                  child: Container(
+                    height: 100.h,
+                    width: double.infinity.w,
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        center: Alignment.topCenter,
+                        radius: 1.8.r,
+                        colors: [
+                          Color(0xffD4AF37).withOpacity(0.2),
+                          Color(0xff000000).withOpacity(0.2),
+                        ],
+                        stops: [0.2, 0.4],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                top: 20.h,
-                left: 120.w,
-                child: Center(
-                  child: MyText(
-                    yourtext: "Symphony",
-                    fontFamily: "Manrope",
-                    fontStyle: FontStyle.italic,
-                    textColor:Color(0xffD4AF37),
-                    fontSize: 36.sp,
-                    fontWeight: FontWeight.normal,
+                Positioned(
+                  top: 20.h,
+                  left: 120.w,
+                  child: Center(
+                    child: MyText(
+                      yourtext: "Symphony",
+                      fontFamily: "Manrope",
+                      fontStyle: FontStyle.italic,
+                      textColor: Color(0xffD4AF37),
+                      fontSize: 36.sp,
+                      fontWeight: FontWeight.normal,
+                    ),
                   ),
                 ),
-              ),
-              Positioned(
-                top: 70.h,
-                left: 165.w,
-                child: SizedBox(
-                  width: 48,
-                  child: Divider(thickness: 1.h, color: Color(0xffD4AF37)),
-                ),
-              ),
-              Positioned(
-                top: 111.h,
-                left: 90.w,
-                child: Center(
-                  child: MyText(
-                    yourtext: "Welcome Back",
-                    fontFamily: "EBGaramond",
-                    fontStyle: FontStyle.normal,
-                    textColor: MyColor.darkMode,
-                    fontSize: 36.sp,
-                    fontWeight: FontWeight.normal,
+                Positioned(
+                  top: 70.h,
+                  left: 165.w,
+                  child: SizedBox(
+                    width: 48,
+                    child: Divider(thickness: 1.h, color: Color(0xffD4AF37)),
                   ),
                 ),
-              ),
-              Positioned(
-                top: 158.h,
-                left: 50.w,
-                child: Center(
-                  child: MyText(
-                    yourtext: "Log in to the world of fine instruments.",
-                    fontFamily: "Manrope",
-                    fontStyle: FontStyle.normal,
-                    textColor: Color(0xff78706A),
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.normal,
+                Positioned(
+                  top: 111.h,
+                  left: 90.w,
+                  child: Center(
+                    child: MyText(
+                      yourtext: "Welcome Back",
+                      fontFamily: "EBGaramond",
+                      fontStyle: FontStyle.normal,
+                      textColor: MyColor.darkMode,
+                      fontSize: 36.sp,
+                      fontWeight: FontWeight.normal,
+                    ),
                   ),
                 ),
-              ),
+                Positioned(
+                  top: 158.h,
+                  left: 50.w,
+                  child: Center(
+                    child: MyText(
+                      yourtext: "Log in to the world of fine instruments.",
+                      fontFamily: "Manrope",
+                      fontStyle: FontStyle.normal,
+                      textColor: Color(0xff78706A),
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                ),
 
-              Positioned(
-                top: 200.h,
-                left: 25.w,
-                child: Container(
-                  height: 550.h,
-                  width: 340.w,
-                  // margin: EdgeInsets.only(left: 30),
-                  decoration: BoxDecoration(
-                    color: Color(0xffD8D0C8).withOpacity(0.1),
-                    borderRadius: BorderRadius.all(Radius.circular(12.r)),
+                Positioned(
+                  top: 200.h,
+                  left: 25.w,
+                  child: Container(
+                    height: 550.h,
+                    width: 340.w,
+                    // margin: EdgeInsets.only(left: 30),
+                    decoration: BoxDecoration(
+                      color: Color(0xffD8D0C8).withOpacity(0.1),
+                      borderRadius: BorderRadius.all(Radius.circular(12.r)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          margin: EdgeInsets.only(left: 37.h, top: 37),
+                          child: MyText(
+                            yourtext: "EMAIL ADDRESS",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: Color(0xffCEC6BE),
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        SizedBox(height: 10.h),
+                        Container(
+                          margin: EdgeInsets.only(left: 33.w),
+                          child: textFormField(
+                            hint: 'name@example.com',
+                            controller: controllerEmail,
+                            key1: keyEmail,
+                            fontSize: 16,
+                            height: 58.h,
+                            width: 276.w,
+                            color: Color(0xff57534E),
+                          ),
+                        ),
+
+                        Container(
+                          margin: EdgeInsets.only(left: 37.h, top: 15.h),
+                          child: Row(
+                            children: [
+                              MyText(
+                                yourtext: "EMAIL ADDRESS",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: Color(0xffCEC6BE),
+                                fontSize: 11.sp,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        Container(
+                          margin: EdgeInsets.only(left: 33.w, top: 10.h),
+                          child: SecureTextForm(
+                            hint: 'name@example.com',
+                            controller: controllerPassword,
+                            key1: keyPassword,
+                            fontSize: 16.sp,
+                            height: 58.h,
+                            width: 276.w,
+                          ),
+                        ),
+
+                        Container(
+                          margin: EdgeInsets.only(left: 215.w, top: 10.h),
+                          child: MyText(
+                            yourtext: "Forgot Password?",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: Color(0xffD4AF37).withOpacity(0.7),
+                            fontSize: 10.sp,
+                            fontWeight: FontWeight(1),
+                          ),
+                        ),
+
+                        InkWell(
+                          onTap: () => Get.offAllNamed("/MainScreen"),
+                          child: Container(
+                            margin: EdgeInsets.only(left: 33.w, top: 24.h),
+                            child: buttonHelper(
+                              high: 52.h,
+                              width: 276.w,
+                              color: Color(0xffD4AF37),
+                              text: 'LOG IN',
+                              textsize: 14.r,
+                              BorderColor: Color(0xffD4AF37).withOpacity(0.2),
+                              textcolor: Color(0xff000000),
+                            ),
+                          ),
+                        ),
+
+                        Container(
+                          margin: EdgeInsets.only(left: 33.w, top: 39.h),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 112.w,
+                                child: Divider(
+                                  color: Color(0xff292524),
+                                  thickness: 1.h,
+                                ),
+                              ),
+                              Container(
+                                padding: EdgeInsets.only(
+                                  left: 18.w,
+                                  right: 18.w,
+                                ),
+                                child: MyText(
+                                  yourtext: "OR",
+                                  fontFamily: "Manrope",
+                                  fontStyle: FontStyle.normal,
+                                  textColor: Color(0xff292524),
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight(1),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 112.w,
+                                child: Divider(
+                                  color: Color(0xff292524),
+                                  thickness: 1.h,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          height: 50.h,
+                          width: 276.w,
+                          margin: EdgeInsets.only(left: 33.w, top: 32.h),
+                          decoration: BoxDecoration(
+                            color: Color(0xffD8D0C8).withOpacity(0.2),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(8).r,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                margin: EdgeInsets.only(left: 60.w),
+                                height: 20.h,
+                                width: 20.w,
+                                child: Image.asset("images/Vector@3x.png"),
+                              ),
+                              SizedBox(width: 12.w),
+                              Container(
+                                margin: EdgeInsets.only(top: 2),
+                                child: MyText(
+                                  yourtext: "Sign in with Apple",
+                                  fontFamily: "Manrope",
+                                  fontStyle: FontStyle.normal,
+                                  textColor: Color(0xffFAF5EE),
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight(1),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          height: 50.h,
+                          width: 276.w,
+                          margin: EdgeInsets.only(left: 33.w, top: 12.h),
+                          decoration: BoxDecoration(
+                            color: Color(0xffD8D0C8).withOpacity(0.2),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(8).r,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                margin: EdgeInsets.only(left: 60.w),
+                                height: 20.h,
+                                width: 20.w,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadiusGeometry.all(
+                                    Radius.circular(60),
+                                  ),
+                                  child: Image.asset(
+                                    "images/Gemini_Generated_Image_lslunelslunelslu.png",
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(width: 12.w),
+                              Container(
+                                margin: EdgeInsets.only(top: 2.h),
+                                child: MyText(
+                                  yourtext: "Sign in with Apple",
+                                  fontFamily: "Manrope",
+                                  fontStyle: FontStyle.normal,
+                                  textColor: Color(0xffFAF5EE),
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight(1),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                ),
+                Positioned(
+                  bottom: 40.h,
+                  left: 80.w,
+                  child: Row(
                     children: [
-                      Container(
-                        margin: EdgeInsets.only(left: 37.h, top: 37),
+                      MyText(
+                        yourtext: "Don't have an account? ",
+                        fontFamily: "Manrope",
+                        fontStyle: FontStyle.normal,
+                        textColor: Color(0xff78716C),
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight(1),
+                      ),
+                      SizedBox(width: 10.w),
+                      InkWell(
+                        onTap: () => Get.offAllNamed("/Regist"),
                         child: MyText(
-                          yourtext: "EMAIL ADDRESS",
+                          yourtext: "Sign Up ",
                           fontFamily: "Manrope",
                           fontStyle: FontStyle.normal,
-                          textColor: Color(0xffCEC6BE),
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      SizedBox(height: 10.h),
-                      Container(
-                        margin: EdgeInsets.only(left: 33.w),
-                        child: textFormField(
-                          hint: 'name@example.com',
-                          controller: controllerEmail,
-                          key1: keyEmail,
-                          fontSize: 16,
-                          height: 58.h,
-                          width: 276.w,
-                        ),
-                      ),
-
-                      Container(
-                        margin: EdgeInsets.only(left: 37.h, top: 15.h),
-                        child: Row(
-                          children: [
-                            MyText(
-                              yourtext: "EMAIL ADDRESS",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: Color(0xffCEC6BE),
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      Container(
-                        margin: EdgeInsets.only(left: 33.w, top: 10.h),
-                        child: SecureTextForm(
-                          hint: 'name@example.com',
-                          controller: controllerPassword,
-                          key1: keyPassword,
-                          fontSize: 16.sp,
-                          height: 58.h,
-                          width: 276.w,
-                        ),
-                      ),
-
-                      Container(
-                        margin: EdgeInsets.only(left: 215.w, top: 10.h),
-                        child: MyText(
-                          yourtext: "Forgot Password?",
-                          fontFamily: "Manrope",
-                          fontStyle: FontStyle.normal,
-                          textColor: Color(0xffD4AF37).withOpacity(0.7),
-                          fontSize: 10.sp,
+                          textColor: Color(0xffD4AF37),
+                          fontSize: 14.sp,
                           fontWeight: FontWeight(1),
-                        ),
-                      ),
-
-                      Container(
-                        margin: EdgeInsets.only(left: 33.w, top: 24.h),
-                        child: buttonHelper(
-                          high: 52.h,
-                          width: 276.w,
-                          color: Color(0xffD4AF37),
-                          text: 'LOG IN',
-                          textsize: 14.r,
-                          BorderColor: Color(0xffD4AF37).withOpacity(0.2),
-                          textcolor: Color(0xff000000),
-                        ),
-                      ),
-
-                      Container(
-                        margin: EdgeInsets.only(left: 33.w, top: 39.h),
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: 112.w,
-                              child: Divider(
-                                color: Color(0xff292524),
-                                thickness: 1.h,
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.only(left: 18.w, right: 18.w),
-                              child: MyText(
-                                yourtext: "OR",
-                                fontFamily: "Manrope",
-                                fontStyle: FontStyle.normal,
-                                textColor: Color(0xff292524),
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight(1),
-                              ),
-                            ),
-                            SizedBox(
-                              width: 112.w,
-                              child: Divider(
-                                color: Color(0xff292524),
-                                thickness: 1.h,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        height: 50.h,
-                        width: 276.w,
-                        margin: EdgeInsets.only(left: 33.w, top: 32.h),
-                        decoration: BoxDecoration(
-                          color: Color(0xffD8D0C8).withOpacity(0.2),
-                          borderRadius: BorderRadius.all(Radius.circular(8).r),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(left: 60.w),
-                              height: 20.h,
-                              width: 20.w,
-                              child: Image.asset("images/Vector@3x.png"),
-                            ),
-                            SizedBox(width: 12.w),
-                            Container(
-                              margin: EdgeInsets.only(top: 2),
-                              child: MyText(
-                                yourtext: "Sign in with Apple",
-                                fontFamily: "Manrope",
-                                fontStyle: FontStyle.normal,
-                                textColor: Color(0xffFAF5EE),
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight(1),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        height: 50.h,
-                        width: 276.w,
-                        margin: EdgeInsets.only(left: 33.w, top: 12.h),
-                        decoration: BoxDecoration(
-                          color: Color(0xffD8D0C8).withOpacity(0.2),
-                          borderRadius: BorderRadius.all(Radius.circular(8).r),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(left: 60.w),
-                              height: 20.h,
-                              width: 20.w,
-                              child: ClipRRect(
-                                borderRadius: BorderRadiusGeometry.all(
-                                  Radius.circular(60),
-                                ),
-                                child: Image.asset(
-                                  "images/Gemini_Generated_Image_lslunelslunelslu.png",
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                            SizedBox(width: 12.w),
-                            Container(
-                              margin: EdgeInsets.only(top: 2.h),
-                              child: MyText(
-                                yourtext: "Sign in with Apple",
-                                fontFamily: "Manrope",
-                                fontStyle: FontStyle.normal,
-                                textColor: Color(0xffFAF5EE),
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight(1),
-                              ),
-                            ),
-                          ],
                         ),
                       ),
                     ],
                   ),
                 ),
-              ),
-              Positioned(
-                bottom: 40.h,
-                left: 80.w,
-                child: Row(
-                  children: [
-                    MyText(
-                      yourtext: "Don't have an account? ",
-                      fontFamily: "Manrope",
-                      fontStyle: FontStyle.normal,
-                      textColor: Color(0xff78716C),
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight(1),
-                    ),
-                    SizedBox(width: 10.w),
-                    MyText(
-                      yourtext: "Sign Up ",
-                      fontFamily: "Manrope",
-                      fontStyle: FontStyle.normal,
-                      textColor: Color(0xffD4AF37),
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight(1),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

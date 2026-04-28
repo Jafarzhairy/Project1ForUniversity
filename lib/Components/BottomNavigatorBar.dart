@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/state_manager.dart';
+import 'package:ouron/Components/MyColor.dart';
+import 'package:ouron/Controller/ControllerForBottomNavigatorCounter.dart';
+
+class Bottomnavigatorbar extends StatefulWidget {
+  const Bottomnavigatorbar({super.key});
+
+  @override
+  State<Bottomnavigatorbar> createState() => _BottomnavigatorbarState();
+}
+
+int index = 0;
+
+class _BottomnavigatorbarState extends State<Bottomnavigatorbar> {
+  ControllerForBottomNavigatorCounter controllerForBottomNavigatorCounter=Get.put(ControllerForBottomNavigatorCounter());
+  @override
+  Widget build(BuildContext context) {
+   
+    return Container(
+      // ✅ 1. السماكة المطلوبة للخط الذهبي
+      padding: EdgeInsets.only(top: 2.h),
+
+      decoration: BoxDecoration(
+        // ✅ 2. السر هنا: نجعل لون الصندوق بالكامل ذهبي! (ليس داكناً)
+        color: const Color(0xffD4AF37),
+
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(30.r),
+          topRight: Radius.circular(30.r),
+        ),
+      ),
+
+      child: ClipRRect(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(28.r), // أصغر بدرجتين ليتناسق مع الحافة
+          topRight: Radius.circular(28.r),
+        ),
+
+        child: GetBuilder<ControllerForBottomNavigatorCounter>(init: controllerForBottomNavigatorCounter,builder: (controller) => 
+           BottomNavigationBar(
+            elevation: 0,
+            backgroundColor:
+                MyColor.bottomNavigatorBarInDark, // اللون الداكن للشريط هنا
+            currentIndex: controller.currentIndex,
+            type: BottomNavigationBarType.fixed,
+          
+            // ... باقي الكود الخاص بك (onTap، الألوان، والعناصر) ...
+            onTap: (value) {
+              controller.changeIndex(value);
+            },
+          
+            selectedLabelStyle: TextStyle(color: Color(0xffD4AF37)),
+            unselectedLabelStyle: TextStyle(color: Color(0xff9A9088)),
+            selectedItemColor: Color(0xffD4AF37),
+            unselectedItemColor: Color(0xff9A9088),
+            items: [
+              BottomNavigationBarItem(icon: Icon(Icons.shop_2), label: "SHOP"),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.library_music_sharp),
+                label: "LEARN",
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.backpack_rounded),
+                label: "RENT",
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.backup_table_rounded),
+                label: "SELL",
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.favorite),
+                label: "FAVORITE",
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

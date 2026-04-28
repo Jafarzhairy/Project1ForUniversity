@@ -4,8 +4,11 @@ import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/route_manager.dart';
 import 'package:ouron/Controller/LocalTranslation.dart';
 import 'package:ouron/Controller/translation.dart';
-
+import 'package:ouron/view/Register.dart';
+import 'package:ouron/view/Shop.dart';
+import 'package:get/get.dart';
 import 'package:ouron/view/Log_In.dart';
+import 'package:ouron/view/MainScreen.dart';
 import 'package:ouron/view/Shared_Pref.dart';
 
 Future<void> main() async {
@@ -24,13 +27,24 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) => GetMaterialApp(
+        theme: ThemeData(
+          scaffoldBackgroundColor: const Color(0xff0C0A09),
+          canvasColor: const Color(
+            0xff0C0A09,
+          ), // هاد هو السر اللي بيمنع الرمشة البيضاء!
+        ),
         home: SafeArea(
           child: Container(color: Color(0xff0C0A09), child: Log_In()),
         ),
         translations: translation(),
         locale: Localtranslation.initLang,
         debugShowCheckedModeBanner: false,
-        getPages: [GetPage(name: "/", page: () => Log_In())],
+        getPages: [
+          GetPage(name: "/Home", page: () => Shop()),
+          GetPage(name: "/Login", page: () => Log_In()),
+          GetPage(name: "/Regist", page: () => Register()),
+          GetPage(name: "/MainScreen", page: () => Mainscreen()),
+        ],
       ),
     );
   }

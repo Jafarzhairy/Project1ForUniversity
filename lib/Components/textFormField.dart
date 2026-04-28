@@ -6,6 +6,7 @@ class textFormField extends StatelessWidget {
   final GlobalKey<FormState> key1;
   final double fontSize;
   final double height;
+  final Color color;
 
   final double width;
   const textFormField({
@@ -16,6 +17,7 @@ class textFormField extends StatelessWidget {
     required this.fontSize,
     required this.height,
     required this.width,
+    required this.color,
   });
 
   @override
@@ -26,17 +28,30 @@ class textFormField extends StatelessWidget {
       child: Form(
         key: key1,
         child: TextFormField(
+          expands: true,
+          maxLines: null,
+          textAlignVertical: TextAlignVertical.center,
           style: TextStyle(
             color: Colors.white, // 👈 لون النص اللي بتكتبه
             fontSize: 16,
           ),
           controller: controller,
           decoration: InputDecoration(
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8)),
+              borderSide: BorderSide(color: Color(0xff44403C)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8)),
+              borderSide: BorderSide(color: Color(0xff44403C)),
+            ),
+
             hintText: hint,
+
             hintStyle: TextStyle(
               fontFamily: "Manrope",
               fontSize: fontSize,
-              color: Color(0xff57534E),
+              color: color,
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.all(Radius.circular(8)),

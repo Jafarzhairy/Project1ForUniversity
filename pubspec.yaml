@@ -37,6 +37,13 @@ dependencies:
   flutter_screenutil: ^5.9.3
   get: ^4.7.3
   shared_preferences: ^2.5.5
+  audioplayers: ^6.6.0
+  drop_down_list: ^2.1.1
+  http: ^1.6.0
+  image_picker: ^1.2.1
+  dotted_border: ^3.1.0
+  file_picker: ^11.0.2
+  video_player: ^2.11.1
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +71,17 @@ flutter:
   assets:
     - images/Gemini_Generated_Image_lslunelslunelslu.png
     - images/Vector@3x.png
+    - images/unnamed (2).jpg
+    - images/photo_2026-03-26_21-12-18.jpg
+    - images/images (1).jpg
+    - images/images (2).jpg
+    - images/images.jpg
+    - assets/viloin.m4a
+    - images/Screenshot 2026-04-16 121536.png
+    - images/Screenshot 2026-04-16 121622.png
+    - images/Gemini_Generated_Image_lslunelslunelslu.png
+    - images/Vector@3x.png
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -81,6 +99,8 @@ flutter:
       fonts:
         - asset: fonts/Manrope-Regular.ttf
         - asset: fonts/EBGaramond-Italic.ttf
+        - asset: fonts/Manrope-ExtraBold.ttf
+          weight: 800
   #         style: italic
     - family: EBGaramond
       fonts:

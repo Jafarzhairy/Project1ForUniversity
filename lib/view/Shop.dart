@@ -1,0 +1,128 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:ouron/Components/HelperClassForShop.dart';
+import 'package:ouron/Components/textFormFieldForHomePage.dart';
+import 'package:ouron/Controller/AudioController.dart';
+import 'package:ouron/Controller/ShopController.dart';
+
+class Shop extends StatefulWidget {
+  const Shop({super.key});
+
+  @override
+  State<Shop> createState() => _ShopState();
+}
+
+class _ShopState extends State<Shop> {
+  final AudioController audioController = Get.put(AudioController());
+  final ShopController shopController = Get.put(ShopController());
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            // ضفت right مشان يكون متناسق من الطرفين
+            padding: EdgeInsets.only(left: 24.w, right: 24.w, top: 20.h),
+            child: Textformfieldforhomepage(),
+          ),
+
+          SizedBox(height: 32.h),
+
+          // ===================================
+          // 2. شريط الأقسام (كمان ثابت فوق)
+          // ===================================
+          Container(
+            height: 40.h,
+            child: GetBuilder<ShopController>(
+              builder: (controller) {
+                return ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: controller.listForTypeInstruments.length,
+                  itemBuilder: (context, index) {
+                    bool isSelected = controller.currentIndex == index;
+
+                    return GestureDetector(
+                      onTap: () => controller.changeTab(index),
+                      child: Container(
+                        margin: EdgeInsets.only(left: 40.w),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              controller.listForTypeInstruments[index],
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                                color: isSelected
+                                    ? const Color(0xffD4AF37)
+                                    : Colors.grey,
+                              ),
+                            ),
+                            if (isSelected)
+                              Container(
+                                margin: EdgeInsets.only(top: 4.h),
+                                height: 2.h,
+                                width: 30.w,
+                                color: const Color(0xffD4AF37),
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+
+          SizedBox(height: 30.h),
+
+          Expanded(
+            child: GetBuilder<ShopController>(
+              builder: (controller) {
+                return PageView.builder(
+                  controller: controller.pageController,
+                  onPageChanged: (index) => controller.changePage(index),
+                  itemCount: controller.listForTypeInstruments.length,
+                  itemBuilder: (context, pageIndex) {
+                    var categoryProducts = controller.fillter();
+
+                    return ListView.builder(
+                      physics: const BouncingScrollPhysics(),
+                      itemCount: categoryProducts.length,
+                      itemBuilder: (context, listIndex) {
+                        var product = categoryProducts[listIndex];
+
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            left: 24.w,
+                            right: 24.w,
+                            bottom: 20.h,
+                          ),
+                          child: Helperclassforshop(
+                            name: product["name"],
+                            price: product["price"],
+                            audioPath: product["audioPath"],
+                            listOfImage: product["images"],
+                          ),
+                        );
+                      },
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
