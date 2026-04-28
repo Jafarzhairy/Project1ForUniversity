@@ -34,6 +34,7 @@ class _Log_InState extends State<Log_In> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    final screenW = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: MyColor.mainColor,
       body: SingleChildScrollView(
@@ -41,15 +42,15 @@ class _Log_InState extends State<Log_In> {
           child: Container(
             color: Color(0xff0C0A09),
             //  color: Color(0xffFAF5EE),
-            height: screenHeight.h,
+            height: 850.h,
             width: double.infinity.w,
             child: Stack(
               children: [
                 Positioned(
-                  top: 0,
-                  bottom: 0,
-                  right: 0,
-                  left: 0,
+                  top: 0.h,
+                  bottom: 0.h,
+                  right: 0.w,
+                  left: 0.w,
                   child: Container(
                     height: 100.h,
                     width: double.infinity.w,
@@ -84,7 +85,7 @@ class _Log_InState extends State<Log_In> {
                   top: 70.h,
                   left: 165.w,
                   child: SizedBox(
-                    width: 48,
+                    width: 48.w,
                     child: Divider(thickness: 1.h, color: Color(0xffD4AF37)),
                   ),
                 ),
@@ -132,7 +133,7 @@ class _Log_InState extends State<Log_In> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          margin: EdgeInsets.only(left: 37.h, top: 37),
+                          margin: EdgeInsets.only(left: 37.h, top: 37.h),
                           child: MyText(
                             yourtext: "EMAIL ADDRESS",
                             fontFamily: "Manrope",
@@ -149,7 +150,7 @@ class _Log_InState extends State<Log_In> {
                             hint: 'name@example.com',
                             controller: controllerEmail,
                             key1: keyEmail,
-                            fontSize: 16,
+                            fontSize: 16.sp,
                             height: 58.h,
                             width: 276.w,
                             color: Color(0xff57534E),
@@ -205,7 +206,7 @@ class _Log_InState extends State<Log_In> {
                               width: 276.w,
                               color: Color(0xffD4AF37),
                               text: 'LOG IN',
-                              textsize: 14.r,
+                              textsize: 14.sp,
                               BorderColor: Color(0xffD4AF37).withOpacity(0.2),
                               textcolor: Color(0xff000000),
                             ),
@@ -267,7 +268,7 @@ class _Log_InState extends State<Log_In> {
                               ),
                               SizedBox(width: 12.w),
                               Container(
-                                margin: EdgeInsets.only(top: 2),
+                                margin: EdgeInsets.only(top: 2.h),
                                 child: MyText(
                                   yourtext: "Sign in with Apple",
                                   fontFamily: "Manrope",
@@ -287,7 +288,7 @@ class _Log_InState extends State<Log_In> {
                           decoration: BoxDecoration(
                             color: Color(0xffD8D0C8).withOpacity(0.2),
                             borderRadius: BorderRadius.all(
-                              Radius.circular(8).r,
+                              Radius.circular(8.r),
                             ),
                           ),
                           child: Row(
@@ -298,7 +299,7 @@ class _Log_InState extends State<Log_In> {
                                 width: 20.w,
                                 child: ClipRRect(
                                   borderRadius: BorderRadiusGeometry.all(
-                                    Radius.circular(60),
+                                    Radius.circular(60.r),
                                   ),
                                   child: Image.asset(
                                     "images/Gemini_Generated_Image_lslunelslunelslu.png",

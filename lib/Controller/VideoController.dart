@@ -8,7 +8,7 @@ class VideoController extends GetxController {
 
   // متغيرات تتبعية (Rx) عشان تتحدث الواجهة فوراً
   RxBool isInitialized = false.obs; // هل الفيديو صار جاهز للعرض؟
-  RxBool isPlaying = false.obs;     // هل الفيديو عم يشتغل حالياً؟
+  RxBool isPlaying = false.obs; // هل الفيديو عم يشتغل حالياً؟
 
   // 1. دالة تهيئة الفيديو (بتاخد ملف الفيديو اللي اختاره المستخدم)
   Future<void> initializeVideo(File videoFile) async {
@@ -57,8 +57,15 @@ class VideoController extends GetxController {
   }
 
   // 3. دالة إيقاف وتصفير الفيديو (إذا المستخدم مسح الفيديو)
+  // 3. دالة إيقاف وتصفير الفيديو (إذا المستخدم مسح الفيديو)
   void stopAndClear() {
-    videoPlayerController?.pause();
+    if (videoPlayerController != null) {
+      videoPlayerController!.pause(); // إيقاف التشغيل
+      videoPlayerController!
+          .dispose(); // تنظيف الذاكرة بالكامل من الفيديو القديم
+      videoPlayerController =
+          null; // 🌟 هاد السطر السحري اللي بيخلي الواجهة ترجع تشتغل
+    }
     isInitialized.value = false;
     isPlaying.value = false;
   }

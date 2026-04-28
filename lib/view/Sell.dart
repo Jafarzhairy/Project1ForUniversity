@@ -16,6 +16,8 @@ import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Controller/ControllerimagePicker.dart';
 import 'package:ouron/Components/textFormField.dart';
 import 'package:ouron/Controller/AudioController.dart';
+import 'package:ouron/Controller/VideoController.dart';
+import 'package:video_player/video_player.dart';
 
 class Sell extends StatefulWidget {
   const Sell({super.key});
@@ -71,6 +73,7 @@ final TextEditingController textEditingControllerForRent =
     TextEditingController();
 final ControllerimagePicker imageController = Get.put(ControllerimagePicker());
 final AudioController audioController = Get.put(AudioController());
+final VideoController videoCtrl = Get.put(VideoController());
 
 class _SellState extends State<Sell> {
   @override
@@ -185,522 +188,693 @@ class _SellState extends State<Sell> {
                 Container(
                   key: scrollKey,
                   width: 342.w,
-                  height: 1200.h,
+                  height: 1500.h,
                   decoration: BoxDecoration(
                     color: MyColor.colorForCardInSellInDark,
                     borderRadius: BorderRadius.all(Radius.circular(12.r)),
                   ),
-                  child: Container(
-                    margin: EdgeInsets.only(top: 32.h, left: 32.w),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Center(
+                    child: Container(
+                      margin: EdgeInsets.only(top: 32.h, left: 32.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
 
-                      children: [
-                        MyText(
-                          yourtext: "List New Instrument",
-                          fontFamily: "Manrope",
-                          fontStyle: FontStyle.normal,
-                          textColor: MyColor.colorForTextInSellInDark,
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight(1),
-                        ),
-                        SizedBox(height: 24.h),
-                        Container(
-                          margin: EdgeInsets.only(right: 32.w),
-                          child: AppTextFieldInSell(
-                            textEditingController:
-                                textEditingControllerForTitle,
-                            title: "Instrument Type",
-                            hint: "Chose Your Instrument Type",
-                            isReadOnly: true,
-                            onTextFieldTap: () {
-                              showModalBottomSheet(
-                                context: context,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.vertical(
-                                    top: Radius.circular(20.r),
+                        children: [
+                          MyText(
+                            yourtext: "List New Instrument",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor.colorForTextInSellInDark,
+                            fontSize: 24.sp,
+                            fontWeight: FontWeight(1),
+                          ),
+                          SizedBox(height: 24.h),
+                          Container(
+                            margin: EdgeInsets.only(right: 32.w),
+                            child: AppTextFieldInSell(
+                              textEditingController:
+                                  textEditingControllerForTitle,
+                              title: "Instrument Type",
+                              hint: "Chose Your Instrument Type",
+                              isReadOnly: true,
+                              onTextFieldTap: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                      top: Radius.circular(20.r),
+                                    ),
+                                  ),
+                                  builder: (context) {
+                                    return Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.vertical(
+                                          top: Radius.circular(20.r),
+                                        ),
+                                        ////================================ تارك ل جرب وضع ال light and night ===================================================================================
+                                        color: Color.fromARGB(255, 50, 45, 45),
+                                      ),
+
+                                      padding: EdgeInsets.all(16.r),
+                                      child: ListView.separated(
+                                        shrinkWrap: true,
+                                        itemCount: instrumentTypes.length,
+                                        separatorBuilder: (context, index) =>
+                                            Divider(color: Color(0xff000000)),
+                                        itemBuilder: (context, index) {
+                                          return ListTile(
+                                            title: Text(
+                                              instrumentTypes[index],
+                                              style: TextStyle(
+                                                fontSize: 16.sp,
+                                                color: MyColor
+                                                    .colorForTextInSellInDark,
+                                              ),
+                                            ),
+                                            onTap: () {
+                                              textEditingControllerForTitle
+                                                      .text =
+                                                  instrumentTypes[index];
+
+                                              Navigator.pop(context);
+                                            },
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                          MyText(
+                            yourtext: "Description",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor
+                                .colorForTextListAddNewInstrumentInSellInDark,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight(1),
+                          ),
+                          SizedBox(height: 8.h),
+
+                          textFormField(
+                            hint: """Describe the condition, history
+                        , and tone...""",
+                            controller: textEditingControllerForDescription,
+                            key1: keyForDescription,
+                            fontSize: 16.sp,
+                            height: 100.h,
+                            width: 280.w,
+                            color: Colors.white.withOpacity(0.5),
+                          ),
+
+                          SizedBox(height: 24.h),
+
+                          Row(
+                            children: [
+                              MyText(
+                                yourtext: "I will but it for : ",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor
+                                    .colorForTextListAddNewInstrumentInSellInDark,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight(1),
+                              ),
+                              SizedBox(width: 10.w),
+                              Radio<int>(
+                                value: 1,
+                                groupValue: myState,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                visualDensity: const VisualDensity(
+                                  horizontal: VisualDensity.minimumDensity,
+                                  vertical: VisualDensity.minimumDensity,
+                                ),
+                                onChanged: (value) {
+                                  setState(() {
+                                    myState = 1;
+                                  });
+                                },
+                              ),
+                              SizedBox(width: 5.w),
+                              MyText(
+                                yourtext: "Rentting",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor
+                                    .colorForTextListAddNewInstrumentInSellInDark,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight(1),
+                              ),
+                              SizedBox(width: 10.w),
+                              Radio<int>(
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                visualDensity: const VisualDensity(
+                                  horizontal: VisualDensity.minimumDensity,
+                                  vertical: VisualDensity.minimumDensity,
+                                ),
+                                value: 2,
+                                groupValue: myState,
+                                onChanged: (value) {
+                                  setState(() {
+                                    myState = 2;
+                                  });
+                                },
+                              ),
+                              SizedBox(width: 5.w),
+                              MyText(
+                                yourtext: "Selling",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor
+                                    .colorForTextListAddNewInstrumentInSellInDark,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight(1),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10.h),
+                          MyText(
+                            yourtext: "State Instrument :",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor
+                                .colorForTextListAddNewInstrumentInSellInDark,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight(1),
+                          ),
+
+                          Row(
+                            children: [
+                              Radio<int>(
+                                value: 1,
+                                groupValue: stateInstrument,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                visualDensity: const VisualDensity(
+                                  horizontal: VisualDensity.minimumDensity,
+                                  vertical: VisualDensity.minimumDensity,
+                                ),
+                                onChanged: (value) {
+                                  setState(() {
+                                    stateInstrument = 1;
+                                  });
+                                },
+                              ),
+                              SizedBox(width: 5.w),
+                              MyText(
+                                yourtext: "New",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor
+                                    .colorForTextListAddNewInstrumentInSellInDark,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight(1),
+                              ),
+                              SizedBox(width: 10.w),
+                              Radio<int>(
+                                value: 2,
+                                groupValue: stateInstrument,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                visualDensity: const VisualDensity(
+                                  horizontal: VisualDensity.minimumDensity,
+                                  vertical: VisualDensity.minimumDensity,
+                                ),
+                                onChanged: (value) {
+                                  setState(() {
+                                    stateInstrument = 2;
+                                  });
+                                },
+                              ),
+                              SizedBox(width: 5.w),
+                              MyText(
+                                yourtext: "Used",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor
+                                    .colorForTextListAddNewInstrumentInSellInDark,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight(1),
+                              ),
+                              SizedBox(width: 10.w),
+                              Radio<int>(
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                visualDensity: const VisualDensity(
+                                  horizontal: VisualDensity.minimumDensity,
+                                  vertical: VisualDensity.minimumDensity,
+                                ),
+                                value: 3,
+                                groupValue: stateInstrument,
+                                onChanged: (value) {
+                                  setState(() {
+                                    stateInstrument = 3;
+                                  });
+                                },
+                              ),
+                              SizedBox(width: 5.w),
+                              MyText(
+                                yourtext: "Need Fixing",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor
+                                    .colorForTextListAddNewInstrumentInSellInDark,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight(1),
+                              ),
+                            ],
+                          ),
+                          (myState == 1)
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(height: 20.h),
+                                    MyText(
+                                      yourtext: "Rent / Day (\$)",
+                                      fontFamily: "Manrope",
+                                      fontStyle: FontStyle.normal,
+                                      textColor: MyColor
+                                          .colorForTextListAddNewInstrumentInSellInDark,
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight(1),
+                                    ),
+                                    SizedBox(height: 8.h),
+
+                                    textFormField(
+                                      hint: "Rent day",
+                                      controller: textEditingControllerForRent,
+                                      key1: keyForRent,
+                                      fontSize: 16.sp,
+                                      height: 60.h,
+                                      width: 130.w,
+                                      color: Colors.white.withOpacity(0.5),
+                                    ),
+                                  ],
+                                )
+                              : Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(height: 20.h),
+                                    MyText(
+                                      yourtext: "Selling Price (\$)",
+                                      fontFamily: "Manrope",
+                                      fontStyle: FontStyle.normal,
+                                      textColor: MyColor
+                                          .colorForTextListAddNewInstrumentInSellInDark,
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight(1),
+                                    ),
+                                    SizedBox(height: 8.h),
+
+                                    textFormField(
+                                      hint: "Sell price",
+                                      controller: textEditingControllerForSell,
+                                      key1: keyForSell,
+                                      fontSize: 16.sp,
+                                      height: 60.h,
+                                      width: 130.w,
+                                      color: Colors.white.withOpacity(0.5),
+                                    ),
+                                  ],
+                                ),
+                          SizedBox(height: 20.h),
+                          MyText(
+                            yourtext: "Instrunents Photos (Up to 3)",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor
+                                .colorForTextListAddNewInstrumentInSellInDark,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight(1),
+                          ),
+                          SizedBox(height: 15.h),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // 1. زر إضافة الصور
+                              InkWell(
+                                onTap: () {
+                                  imageController
+                                      .showImagePickerOptions(); // 👈 استدعاء الدالة من الكلاس المعزول
+                                },
+                                child: DottedBorder(
+                                  options: RoundedRectDottedBorderOptions(
+                                    color: Color(0xffD4AF37),
+                                    strokeWidth: 2.0,
+                                    dashPattern: [8.0, 4.0],
+                                    radius: Radius.circular(12.r),
+                                  ),
+                                  child: Container(
+                                    height: 160.h, // أو بالـ .h
+                                    width: 275.w, // أو بالـ .w
+                                    child: Center(
+                                      child: Icon(
+                                        Icons.add_a_photo,
+                                        color: Color(0xffD4AF37),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                                builder: (context) {
-                                  return Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(20.r),
-                                      ),
-                                      ////================================ تارك ل جرب وضع ال light and night ===================================================================================
-                                      color: Color.fromARGB(255, 50, 45, 45),
-                                    ),
+                              ),
 
-                                    padding: EdgeInsets.all(16.r),
-                                    child: ListView.separated(
-                                      shrinkWrap: true,
-                                      itemCount: instrumentTypes.length,
-                                      separatorBuilder: (context, index) =>
-                                          Divider(color: Color(0xff000000)),
-                                      itemBuilder: (context, index) {
-                                        return ListTile(
-                                          title: Text(
-                                            instrumentTypes[index],
-                                            style: TextStyle(
-                                              fontSize: 16.sp,
-                                              color: MyColor
-                                                  .colorForTextInSellInDark,
+                              SizedBox(height: 16.h),
+
+                              Obx(() {
+                                if (imageController.selectedImages.isEmpty) {
+                                  return SizedBox.shrink();
+                                }
+
+                                return Wrap(
+                                  spacing: 10,
+                                  runSpacing: 10,
+                                  children: List.generate(
+                                    imageController.selectedImages.length,
+                                    (index) {
+                                      return Stack(
+                                        children: [
+                                          // الصورة
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                            child: Image.file(
+                                              imageController
+                                                  .selectedImages[index],
+                                              height: 80,
+                                              width: 80,
+                                              fit: BoxFit.cover,
                                             ),
                                           ),
-                                          onTap: () {
-                                            textEditingControllerForTitle.text =
-                                                instrumentTypes[index];
-
-                                            Navigator.pop(context);
-                                          },
-                                        );
-                                      },
-                                    ),
-                                  );
-                                },
-                              );
-                            },
+                                          // زر الحذف الصغير فوق الصورة (عشان يقدر يغير رأيه)
+                                          Positioned(
+                                            top: -5,
+                                            right: -5,
+                                            child: IconButton(
+                                              icon: Icon(
+                                                Icons.cancel,
+                                                color: Colors.red,
+                                              ),
+                                              onPressed: () {
+                                                imageController.removeImage(
+                                                  index,
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  ),
+                                );
+                              }),
+                            ],
                           ),
-                        ),
-                        MyText(
-                          yourtext: "Description",
-                          fontFamily: "Manrope",
-                          fontStyle: FontStyle.normal,
-                          textColor: MyColor
-                              .colorForTextListAddNewInstrumentInSellInDark,
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight(1),
-                        ),
-                        SizedBox(height: 8.h),
+                          MyText(
+                            yourtext:
+                                "Instrunent's Audio (Not More Than 30 Seconds)",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor
+                                .colorForTextListAddNewInstrumentInSellInDark,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight(1),
+                          ),
+                          SizedBox(height: 15.h),
 
-                        textFormField(
-                          hint: """Describe the condition, history
-                        , and tone...""",
-                          controller: textEditingControllerForDescription,
-                          key1: keyForDescription,
-                          fontSize: 16.sp,
-                          height: 120.h,
-                          width: 280.w,
-                          color: Colors.white.withOpacity(0.5),
-                        ),
-                        SizedBox(height: 24.h),
+                          SizedBox(
+                            width: 300.w,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    audioController.pickAudioForUpload();
+                                  },
 
-                        Row(
-                          children: [
-                            MyText(
-                              yourtext: "I will but it for : ",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor
-                                  .colorForTextListAddNewInstrumentInSellInDark,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight(1),
-                            ),
-                            SizedBox(width: 10.w),
-                            Radio<int>(
-                              value: 1,
-                              groupValue: myState,
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              visualDensity: const VisualDensity(
-                                horizontal: VisualDensity.minimumDensity,
-                                vertical: VisualDensity.minimumDensity,
-                              ),
-                              onChanged: (value) {
-                                setState(() {
-                                  myState = 1;
-                                });
-                              },
-                            ),
-                            SizedBox(width: 5.w),
-                            MyText(
-                              yourtext: "Rentting",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor
-                                  .colorForTextListAddNewInstrumentInSellInDark,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight(1),
-                            ),
-                            SizedBox(width: 10.w),
-                            Radio<int>(
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              visualDensity: const VisualDensity(
-                                horizontal: VisualDensity.minimumDensity,
-                                vertical: VisualDensity.minimumDensity,
-                              ),
-                              value: 2,
-                              groupValue: myState,
-                              onChanged: (value) {
-                                setState(() {
-                                  myState = 2;
-                                });
-                              },
-                            ),
-                            SizedBox(width: 5.w),
-                            MyText(
-                              yourtext: "Selling",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor
-                                  .colorForTextListAddNewInstrumentInSellInDark,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight(1),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10.h),
-                        MyText(
-                          yourtext: "State Instrument :",
-                          fontFamily: "Manrope",
-                          fontStyle: FontStyle.normal,
-                          textColor: MyColor
-                              .colorForTextListAddNewInstrumentInSellInDark,
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight(1),
-                        ),
-
-                        Row(
-                          children: [
-                            Radio<int>(
-                              value: 1,
-                              groupValue: stateInstrument,
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              visualDensity: const VisualDensity(
-                                horizontal: VisualDensity.minimumDensity,
-                                vertical: VisualDensity.minimumDensity,
-                              ),
-                              onChanged: (value) {
-                                setState(() {
-                                  stateInstrument = 1;
-                                });
-                              },
-                            ),
-                            SizedBox(width: 5.w),
-                            MyText(
-                              yourtext: "New",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor
-                                  .colorForTextListAddNewInstrumentInSellInDark,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight(1),
-                            ),
-                            SizedBox(width: 10.w),
-                            Radio<int>(
-                              value: 2,
-                              groupValue: stateInstrument,
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              visualDensity: const VisualDensity(
-                                horizontal: VisualDensity.minimumDensity,
-                                vertical: VisualDensity.minimumDensity,
-                              ),
-                              onChanged: (value) {
-                                setState(() {
-                                  stateInstrument = 2;
-                                });
-                              },
-                            ),
-                            SizedBox(width: 5.w),
-                            MyText(
-                              yourtext: "Used",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor
-                                  .colorForTextListAddNewInstrumentInSellInDark,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight(1),
-                            ),
-                            SizedBox(width: 10.w),
-                            Radio<int>(
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              visualDensity: const VisualDensity(
-                                horizontal: VisualDensity.minimumDensity,
-                                vertical: VisualDensity.minimumDensity,
-                              ),
-                              value: 3,
-                              groupValue: stateInstrument,
-                              onChanged: (value) {
-                                setState(() {
-                                  stateInstrument = 3;
-                                });
-                              },
-                            ),
-                            SizedBox(width: 5.w),
-                            MyText(
-                              yourtext: "Need Fixing",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor
-                                  .colorForTextListAddNewInstrumentInSellInDark,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight(1),
-                            ),
-                          ],
-                        ),
-                        (myState == 1)
-                            ? Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(height: 20.h),
-                                  MyText(
-                                    yourtext: "Rent / Day (\$)",
-                                    fontFamily: "Manrope",
-                                    fontStyle: FontStyle.normal,
-                                    textColor: MyColor
-                                        .colorForTextListAddNewInstrumentInSellInDark,
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight(1),
-                                  ),
-                                  SizedBox(height: 8.h),
-
-                                  textFormField(
-                                    hint: "Rent day",
-                                    controller: textEditingControllerForRent,
-                                    key1: keyForRent,
-                                    fontSize: 16.sp,
-                                    height: 60.h,
-                                    width: 130.w,
-                                    color: Colors.white.withOpacity(0.5),
-                                  ),
-                                ],
-                              )
-                            : Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  SizedBox(height: 20.h),
-                                  MyText(
-                                    yourtext: "Selling Price (\$)",
-                                    fontFamily: "Manrope",
-                                    fontStyle: FontStyle.normal,
-                                    textColor: MyColor
-                                        .colorForTextListAddNewInstrumentInSellInDark,
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight(1),
-                                  ),
-                                  SizedBox(height: 8.h),
-
-                                  textFormField(
-                                    hint: "Sell price",
-                                    controller: textEditingControllerForSell,
-                                    key1: keyForSell,
-                                    fontSize: 16.sp,
-                                    height: 60.h,
-                                    width: 130.w,
-                                    color: Colors.white.withOpacity(0.5),
-                                  ),
-                                ],
-                              ),
-                        SizedBox(height: 20.h),
-                        MyText(
-                          yourtext: "Instrunents Photos (Up to 3)",
-                          fontFamily: "Manrope",
-                          fontStyle: FontStyle.normal,
-                          textColor: MyColor
-                              .colorForTextListAddNewInstrumentInSellInDark,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight(1),
-                        ),
-                        SizedBox(height: 15.h),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // 1. زر إضافة الصور
-                            InkWell(
-                              onTap: () {
-                                imageController
-                                    .showImagePickerOptions(); // 👈 استدعاء الدالة من الكلاس المعزول
-                              },
-                              child: DottedBorder(
-                                options: RoundedRectDottedBorderOptions(
-                                  color: Color(0xffD4AF37),
-                                  strokeWidth: 2.0,
-                                  dashPattern: [8.0, 4.0],
-                                  radius: Radius.circular(12.r),
-                                ),
-                                child: Container(
-                                  height: 160.h, // أو بالـ .h
-                                  width: 275.w, // أو بالـ .w
-                                  child: Center(
-                                    child: Icon(
-                                      Icons.add_a_photo,
-                                      color: Color(0xffD4AF37),
-                                    ),
+                                  child: buttonHelper(
+                                    high: 50.h,
+                                    width: 280.w,
+                                    color: Color(0xffD4AF37),
+                                    text: "Add Audio",
+                                    textsize: 16.sp,
+                                    BorderColor: Color(0xffD4AF37),
+                                    textcolor: Colors.white,
                                   ),
                                 ),
-                              ),
-                            ),
 
-                            SizedBox(height: 16.h),
+                                GetBuilder<AudioController>(
+                                  builder: (audioCtrl) {
+                                    if (audioCtrl.selectedAudioFile == null) {
+                                      return SizedBox.shrink();
+                                    }
 
-                            Obx(() {
-                              if (imageController.selectedImages.isEmpty) {
-                                return SizedBox.shrink();
-                              }
+                                    String fileName = audioCtrl
+                                        .selectedAudioFile!
+                                        .path
+                                        .split('/')
+                                        .last;
+                                    String filePath =
+                                        audioCtrl.selectedAudioFile!.path;
 
-                              return Wrap(
-                                spacing: 10,
-                                runSpacing: 10,
-                                children: List.generate(
-                                  imageController.selectedImages.length,
-                                  (index) {
-                                    return Stack(
-                                      children: [
-                                        // الصورة
-                                        ClipRRect(
-                                          borderRadius: BorderRadius.circular(
-                                            8,
+                                    bool isPlaying =
+                                        audioCtrl.audioPath == filePath;
+
+                                    return Padding(
+                                      padding: EdgeInsets.only(top: 16.h),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              IconButton(
+                                                icon: Icon(
+                                                  isPlaying
+                                                      ? Icons
+                                                            .pause_circle_filled
+                                                      : Icons
+                                                            .play_circle_filled,
+                                                  color: Color(0xffD4AF37),
+                                                  size: 30.sp,
+                                                ),
+                                                onPressed: () {
+                                                  audioCtrl.toggleAudio(
+                                                    filePath,
+                                                  );
+                                                },
+                                              ),
+                                              SizedBox(width: 8.w),
+                                              Text(
+                                                fileName,
+                                                style: TextStyle(
+                                                  color: MyColor
+                                                      .colorForTextInSellInDark,
+                                                  fontSize: 14.sp,
+                                                ),
+                                              ),
+                                            ],
                                           ),
-                                          child: Image.file(
-                                            imageController
-                                                .selectedImages[index],
-                                            height: 80,
-                                            width: 80,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                        // زر الحذف الصغير فوق الصورة (عشان يقدر يغير رأيه)
-                                        Positioned(
-                                          top: -5,
-                                          right: -5,
-                                          child: IconButton(
+                                          IconButton(
                                             icon: Icon(
                                               Icons.cancel,
                                               color: Colors.red,
                                             ),
                                             onPressed: () {
-                                              imageController.removeImage(
-                                                index,
-                                              );
+                                              audioCtrl.removePickedAudio();
                                             },
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                ),
+                                SizedBox(height: 10.h),
+                                // InkWell(
+                                //   onTap: () {
+                                //     imageController.showVideoPickerOptions();
+                                //   },
+                                //   child: buttonHelper(
+                                //     high: 50.h,
+                                //     width: 280.w,
+                                //     color: Color(0xffD4AF37),
+                                //     text: "Add Video",
+                                //     textsize: 16.sp,
+                                //     BorderColor: Color(0xffD4AF37),
+                                //     textcolor: Colors.white,
+                                //   ),
+                                // ),
+                                Obx(() {
+                                  // إذا ما في فيديو، بنعرض الزر تبعك
+                                  if (imageController.selectedVideo.value ==
+                                      null) {
+                                    return InkWell(
+                                      onTap: () async {
+                                        imageController
+                                            .showVideoPickerOptions();
+                                      },
+                                      child: buttonHelper(
+                                        high: 50.h,
+                                        width: 280.w,
+                                        color: const Color(0xffD4AF37),
+                                        text: "Add Video",
+                                        textsize: 16.sp,
+                                        BorderColor: const Color(0xffD4AF37),
+                                        textcolor: Colors.white,
+                                      ),
+                                    );
+                                  } else {
+                                    // ----------------------------------------------------
+                                    // إذا تم اختيار فيديو، بنعرض مشغل الفيديو واسم الملف
+                                    // ----------------------------------------------------
+
+                                    // هون عم نجبر التطبيق يعمل تهيئة للفيديو أول ما ينعرض بالواجهة
+                                    if (!videoCtrl.isInitialized.value &&
+                                        videoCtrl.videoPlayerController ==
+                                            null) {
+                                      videoCtrl.initializeVideo(
+                                        imageController.selectedVideo.value!,
+                                      );
+                                    }
+
+                                    String fileName = imageController
+                                        .selectedVideo
+                                        .value!
+                                        .path
+                                        .split('/')
+                                        .last;
+
+                                    return Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        // 1. مربع عرض الفيديو
+                                        Obx(() {
+                                          if (!videoCtrl.isInitialized.value) {
+                                            return const Padding(
+                                              padding: EdgeInsets.all(20.0),
+                                              child: CircularProgressIndicator(
+                                                color: Color(0xffD4AF37),
+                                              ), // دائرة تحميل بين ما يجهز
+                                            );
+                                          }
+                                          return Container(
+                                            width: 280.w,
+                                            height: 280.h,
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                color: const Color(0xffD4AF37),
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            clipBehavior: Clip.hardEdge,
+                                            child: ClipRRect(
+                                              borderRadius: BorderRadius.all(
+                                                Radius.circular(12.r),
+                                              ),
+                                              child: AspectRatio(
+                                                aspectRatio: videoCtrl
+                                                    .videoPlayerController!
+                                                    .value
+                                                    .aspectRatio,
+                                                child: Stack(
+                                                  alignment: Alignment.center,
+                                                  children: [
+                                                    // مشغل الفيديو الفعلي
+                                                    VideoPlayer(
+                                                      videoCtrl
+                                                          .videoPlayerController!,
+                                                    ),
+
+                                                    // أيقونة التشغيل والإيقاف الشفافة فوق الفيديو
+                                                    IconButton(
+                                                      icon: Icon(
+                                                        videoCtrl
+                                                                .isPlaying
+                                                                .value
+                                                            ? Icons
+                                                                  .pause_circle_filled
+                                                            : Icons
+                                                                  .play_circle_filled,
+                                                        color: Colors.white
+                                                            .withOpacity(0.8),
+                                                        size: 50.sp,
+                                                      ),
+                                                      onPressed: () {
+                                                        videoCtrl.toggleVideo();
+                                                      },
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }),
+
+                                        SizedBox(height: 10.h),
+
+                                        // 2. شريط معلومات الملف (الاسم وزر الحذف) متل تصميم الصوت
+                                        Container(
+                                          width: 280.w,
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 12.w,
+                                            vertical: 8.h,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: const Color.fromARGB(
+                                              255,
+                                              50,
+                                              45,
+                                              45,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  fileName,
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 14.sp,
+                                                  ),
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                              IconButton(
+                                                icon: const Icon(
+                                                  Icons.cancel,
+                                                  color: Colors.red,
+                                                ),
+                                                onPressed: () {
+                                                  // إيقاف وتنظيف الفيديو من الذاكرة
+                                                  videoCtrl.stopAndClear();
+                                                  // حذف الملف من كنترولر الصور لحتى يرجع يظهر زر الرفع
+                                                  imageController.removeVideo();
+                                                },
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       ],
                                     );
-                                  },
-                                ),
-                              );
-                            }),
-                          ],
-                        ),
-                        MyText(
-                          yourtext:
-                              "Instrunent's Audio (Not More Than 30 Seconds)",
-                          fontFamily: "Manrope",
-                          fontStyle: FontStyle.normal,
-                          textColor: MyColor
-                              .colorForTextListAddNewInstrumentInSellInDark,
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight(1),
-                        ),
-                        SizedBox(height: 15.h),
-
-                        SizedBox(
-                          width: 300.w,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              InkWell(
-                                onTap: () {
-                                  audioController.pickAudioForUpload();
-                                },
-
-                                child: buttonHelper(
-                                  high: 50.h,
-                                  width: 280.w,
-                                  color: Color(0xffD4AF37),
-                                  text: "Add Audio",
-                                  textsize: 16.sp,
-                                  BorderColor: Color(0xffD4AF37),
-                                  textcolor: Colors.white,
-                                ),
-                              ),
-
-                              SizedBox(height: 16.h),
-                              GetBuilder<AudioController>(
-                                builder: (audioCtrl) {
-                                  if (audioCtrl.selectedAudioFile == null) {
-                                    return SizedBox.shrink();
                                   }
-
-                                  String fileName = audioCtrl
-                                      .selectedAudioFile!
-                                      .path
-                                      .split('/')
-                                      .last;
-                                  String filePath =
-                                      audioCtrl.selectedAudioFile!.path;
-
-                                  bool isPlaying =
-                                      audioCtrl.audioPath == filePath;
-
-                                  return Padding(
-                                    padding: EdgeInsets.only(top: 16.h),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            IconButton(
-                                              icon: Icon(
-                                                isPlaying
-                                                    ? Icons.pause_circle_filled
-                                                    : Icons.play_circle_filled,
-                                                color: Color(0xffD4AF37),
-                                                size: 30.sp,
-                                              ),
-                                              onPressed: () {
-                                                audioCtrl.toggleAudio(filePath);
-                                              },
-                                            ),
-                                            SizedBox(width: 8.w),
-                                            Text(
-                                              fileName,
-                                              style: TextStyle(
-                                                color: MyColor
-                                                    .colorForTextInSellInDark,
-                                                fontSize: 14.sp,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        IconButton(
-                                          icon: Icon(
-                                            Icons.cancel,
-                                            color: Colors.red,
-                                          ),
-                                          onPressed: () {
-                                            audioCtrl.removePickedAudio();
-                                          },
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  imageController.showVideoPickerOptions();
-                                },
-                                child: buttonHelper(
-                                  high: 50.h,
-                                  width: 280.w,
-                                  color: Color(0xffD4AF37),
-                                  text: "Add Video",
-                                  textsize: 16.sp,
-                                  BorderColor: Color(0xffD4AF37),
-                                  textcolor: Colors.white,
-                                ),
-                              ),
-                            ],
+                                }),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

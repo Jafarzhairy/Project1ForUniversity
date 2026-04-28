@@ -28,8 +28,8 @@ class textFormField extends StatelessWidget {
       child: Form(
         key: key1,
         child: TextFormField(
-          expands: true,
-          maxLines: null,
+          expands: false,
+          maxLines: 6,
           textAlignVertical: TextAlignVertical.center,
           style: TextStyle(
             color: Colors.white, // 👈 لون النص اللي بتكتبه
