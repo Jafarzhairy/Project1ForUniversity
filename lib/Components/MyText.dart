@@ -7,13 +7,22 @@ class MyText extends StatelessWidget {
   final Color textColor;
   final double fontSize;
   final FontWeight fontWeight;
-  const MyText({super.key, required this.yourtext, required this.fontFamily, required this.fontStyle, required this.textColor, required this.fontSize, required this.fontWeight});
+  const MyText({
+    super.key,
+    required this.yourtext,
+    required this.fontFamily,
+    required this.fontStyle,
+    required this.textColor,
+    required this.fontSize,
+    required this.fontWeight,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Text(
       yourtext,
       style: TextStyle(
+        height: 0,
         fontFamily: fontFamily,
         fontStyle: fontStyle,
         color: textColor,
