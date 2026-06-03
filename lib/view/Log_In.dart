@@ -6,7 +6,7 @@ import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Components/secureTextForm.dart';
 import 'package:ouron/Components/textFormField.dart';
-import 'package:ouron/Controller/APIForLogIn.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/main.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
@@ -29,7 +29,7 @@ GlobalKey<FormState> keyPassword = GlobalKey();
 TextEditingController controllerPassword = TextEditingController();
 
 class _Log_InState extends State<Log_In> {
-  Apiforlogin apiforlogin = Get.put(Apiforlogin());
+  ControllerAPI apiforlogin = Get.put(ControllerAPI());
 
   @override
   Widget build(BuildContext context) {
@@ -147,6 +147,7 @@ class _Log_InState extends State<Log_In> {
                         Container(
                           margin: EdgeInsets.only(left: 33.w),
                           child: textFormField(
+                            keyBoardType: TextInputType.text,
                             hint: 'name@example.com',
                             controller: controllerEmail,
                             key1: keyEmail,
@@ -198,7 +199,10 @@ class _Log_InState extends State<Log_In> {
                         ),
 
                         InkWell(
-                          onTap: () => Get.offAllNamed("/MainScreen"),
+                          onTap: () => apiforlogin.apiForLogIn(
+                            email: controllerEmail,
+                            password: controllerPassword,
+                          ),
                           child: Container(
                             margin: EdgeInsets.only(left: 33.w, top: 24.h),
                             child: buttonHelper(

@@ -6,22 +6,17 @@ import 'package:image_picker/image_picker.dart';
 
 class ControllerimagePicker extends GetxController {
   final ImagePicker _picker = ImagePicker();
-
+  // removed redundant field; use getters below that safely return names
   // المصفوفة اللي رح تحفظ الصور (استخدمنا RxList عشان تتحدث الشاشة تلقائياً)
   RxList<File> selectedImages = <File>[].obs;
+  File? get imageName1 => selectedImages.isNotEmpty ? selectedImages[0] : null;
+
+   File? get imageName2 => selectedImages.isNotEmpty ? selectedImages [1] : null;
+
+ File? get imageName3 => selectedImages.isNotEmpty ? selectedImages[2] : null;
 
   // دالة لفتح الخيارات (مفصولة تماماً عن الـ UI)
   void showImagePickerOptions() {
-    if (selectedImages.length >= 3) {
-      Get.snackbar(
-        "تنبيه",
-        "لا يمكنك اختيار أكثر من 3 صور",
-        backgroundColor: Colors.redAccent,
-        colorText: Colors.white,
-      );
-      return;
-    }
-
     // فتح القائمة من الأسفل باستخدام GetX
     Get.bottomSheet(
       Container(
@@ -87,7 +82,7 @@ class ControllerimagePicker extends GetxController {
 
     if (galleryImages.isNotEmpty) {
       for (var img in galleryImages.take(remainingSlots)) {
-        selectedImages.add(File(img.path));
+        if (img != null) selectedImages.add(File(img.path));
       }
     }
   }
@@ -103,11 +98,15 @@ class ControllerimagePicker extends GetxController {
   // المتغير الخاص بحفظ الفيديو (استخدمنا Rx لحالة القيمة الفارغة null)
   Rx<File?> selectedVideo = Rx<File?>(null);
 
+  Object? get image1 => null;
+
   // التقاط فيديو من الكاميرا
   Future<void> pickVideoFromCamera() async {
     final XFile? video = await _picker.pickVideo(
       source: ImageSource.camera,
-      maxDuration: const Duration(seconds: 30), // اختياري: تحديد أقصى مدة للتسجيل
+      maxDuration: const Duration(
+        seconds: 30,
+      ), // اختياري: تحديد أقصى مدة للتسجيل
     );
     if (video != null) {
       selectedVideo.value = File(video.path);
@@ -118,7 +117,9 @@ class ControllerimagePicker extends GetxController {
   Future<void> pickVideoFromGallery() async {
     final XFile? video = await _picker.pickVideo(
       source: ImageSource.gallery,
-      maxDuration: const Duration(seconds: 30), // تحديد المدة الأقصى بـ 30 ثانية
+      maxDuration: const Duration(
+        seconds: 30,
+      ), // تحديد المدة الأقصى بـ 30 ثانية
     );
 
     if (video != null) {
@@ -131,7 +132,7 @@ class ControllerimagePicker extends GetxController {
     selectedVideo.value = null;
   }
 
-// دالة لفتح خيارات رفع الفيديو
+  // دالة لفتح خيارات رفع الفيديو
   void showVideoPickerOptions() {
     Get.bottomSheet(
       Container(
@@ -175,6 +176,4 @@ class ControllerimagePicker extends GetxController {
       ),
     );
   }
-
-
 }

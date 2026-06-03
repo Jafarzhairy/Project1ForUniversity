@@ -6,13 +6,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_state.dart';
+
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyInfoInSellPage.dart';
 import 'package:ouron/Components/MyText.dart';
+import 'package:ouron/Components/RadioList.dart';
 import 'package:ouron/Components/appTextFieldInSell.dart';
 import 'package:ouron/Components/button_helper.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/Controller/ControllerimagePicker.dart';
 import 'package:ouron/Components/textFormField.dart';
 import 'package:ouron/Controller/AudioController.dart';
@@ -28,6 +32,8 @@ class Sell extends StatefulWidget {
 
 int myState = 0;
 int stateInstrument = 0;
+int stateOrder = 0;
+int statePricer = 0;
 
 List<String> instrumentTypes = [
   "Piano",
@@ -71,9 +77,20 @@ final TextEditingController textEditingControllerForSell =
 final GlobalKey<FormState> keyForRent = GlobalKey();
 final TextEditingController textEditingControllerForRent =
     TextEditingController();
+final GlobalKey<FormState> numberOfInstrumentKey = GlobalKey();
+final TextEditingController textEditingControllerForNumberOfInst =
+    TextEditingController();
+
 final ControllerimagePicker imageController = Get.put(ControllerimagePicker());
 final AudioController audioController = Get.put(AudioController());
 final VideoController videoCtrl = Get.put(VideoController());
+final ControllerAPI controllerAPI = Get.find();
+
+int instrumentType1 = 0;
+int instrumentType2 = 0;
+String instrumentCondition = "";
+int announcement = -1;
+int repricing = -1;
 
 class _SellState extends State<Sell> {
   @override
@@ -188,7 +205,7 @@ class _SellState extends State<Sell> {
                 Container(
                   key: scrollKey,
                   width: 342.w,
-                  height: 1500.h,
+                  height: 1800.h,
                   decoration: BoxDecoration(
                     color: MyColor.colorForCardInSellInDark,
                     borderRadius: BorderRadius.all(Radius.circular(12.r)),
@@ -206,7 +223,7 @@ class _SellState extends State<Sell> {
                             fontStyle: FontStyle.normal,
                             textColor: MyColor.colorForTextInSellInDark,
                             fontSize: 24.sp,
-                            fontWeight: FontWeight(1),
+                            fontWeight: FontWeight.w800,
                           ),
                           SizedBox(height: 24.h),
                           Container(
@@ -215,6 +232,7 @@ class _SellState extends State<Sell> {
                               textEditingController:
                                   textEditingControllerForTitle,
                               title: "Instrument Type",
+
                               hint: "Chose Your Instrument Type",
                               isReadOnly: true,
                               onTextFieldTap: () {
@@ -274,7 +292,7 @@ class _SellState extends State<Sell> {
                             textColor: MyColor
                                 .colorForTextListAddNewInstrumentInSellInDark,
                             fontSize: 16.sp,
-                            fontWeight: FontWeight(1),
+                            fontWeight: FontWeight.w800,
                           ),
                           SizedBox(height: 8.h),
 
@@ -300,21 +318,17 @@ class _SellState extends State<Sell> {
                                 textColor: MyColor
                                     .colorForTextListAddNewInstrumentInSellInDark,
                                 fontSize: 14.sp,
-                                fontWeight: FontWeight(1),
+                                fontWeight: FontWeight.w800,
                               ),
-                              SizedBox(width: 10.w),
-                              Radio<int>(
-                                value: 1,
+                              SizedBox(width: 2.w),
+                              Radiolist(
+                                number: 1,
                                 groupValue: myState,
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                visualDensity: const VisualDensity(
-                                  horizontal: VisualDensity.minimumDensity,
-                                  vertical: VisualDensity.minimumDensity,
-                                ),
-                                onChanged: (value) {
+                                onChanged: (int? value) {
                                   setState(() {
                                     myState = 1;
+                                    instrumentType1 = 1;
+                                    instrumentType2 = 0;
                                   });
                                 },
                               ),
@@ -329,21 +343,18 @@ class _SellState extends State<Sell> {
                                 fontWeight: FontWeight(1),
                               ),
                               SizedBox(width: 10.w),
-                              Radio<int>(
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                visualDensity: const VisualDensity(
-                                  horizontal: VisualDensity.minimumDensity,
-                                  vertical: VisualDensity.minimumDensity,
-                                ),
-                                value: 2,
+                              Radiolist(
+                                number: 2,
                                 groupValue: myState,
-                                onChanged: (value) {
+                                onChanged: (int? value) {
                                   setState(() {
                                     myState = 2;
+                                    instrumentType1 = 0;
+                                    instrumentType2 = 1;
                                   });
                                 },
                               ),
+
                               SizedBox(width: 5.w),
                               MyText(
                                 yourtext: "Selling",
@@ -357,33 +368,30 @@ class _SellState extends State<Sell> {
                             ],
                           ),
                           SizedBox(height: 10.h),
-                          MyText(
-                            yourtext: "State Instrument :",
-                            fontFamily: "Manrope",
-                            fontStyle: FontStyle.normal,
-                            textColor: MyColor
-                                .colorForTextListAddNewInstrumentInSellInDark,
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight(1),
-                          ),
 
                           Row(
                             children: [
-                              Radio<int>(
-                                value: 1,
+                              MyText(
+                                yourtext: "State Instrument :",
+                                fontFamily: "Manrope",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor
+                                    .colorForTextListAddNewInstrumentInSellInDark,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w800,
+                              ),
+
+                              Radiolist(
+                                number: 1,
                                 groupValue: stateInstrument,
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                visualDensity: const VisualDensity(
-                                  horizontal: VisualDensity.minimumDensity,
-                                  vertical: VisualDensity.minimumDensity,
-                                ),
-                                onChanged: (value) {
+                                onChanged: (int? value) {
                                   setState(() {
                                     stateInstrument = 1;
+                                    instrumentCondition = "new";
                                   });
                                 },
                               ),
+
                               SizedBox(width: 5.w),
                               MyText(
                                 yourtext: "New",
@@ -394,51 +402,21 @@ class _SellState extends State<Sell> {
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight(1),
                               ),
-                              SizedBox(width: 10.w),
-                              Radio<int>(
-                                value: 2,
+                              SizedBox(width: 20.w),
+                              Radiolist(
+                                number: 2,
                                 groupValue: stateInstrument,
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                visualDensity: const VisualDensity(
-                                  horizontal: VisualDensity.minimumDensity,
-                                  vertical: VisualDensity.minimumDensity,
-                                ),
-                                onChanged: (value) {
+                                onChanged: (int? value) {
                                   setState(() {
                                     stateInstrument = 2;
+                                    instrumentCondition = "used";
                                   });
                                 },
                               ),
+
                               SizedBox(width: 5.w),
                               MyText(
                                 yourtext: "Used",
-                                fontFamily: "Manrope",
-                                fontStyle: FontStyle.normal,
-                                textColor: MyColor
-                                    .colorForTextListAddNewInstrumentInSellInDark,
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight(1),
-                              ),
-                              SizedBox(width: 10.w),
-                              Radio<int>(
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                visualDensity: const VisualDensity(
-                                  horizontal: VisualDensity.minimumDensity,
-                                  vertical: VisualDensity.minimumDensity,
-                                ),
-                                value: 3,
-                                groupValue: stateInstrument,
-                                onChanged: (value) {
-                                  setState(() {
-                                    stateInstrument = 3;
-                                  });
-                                },
-                              ),
-                              SizedBox(width: 5.w),
-                              MyText(
-                                yourtext: "Need Fixing",
                                 fontFamily: "Manrope",
                                 fontStyle: FontStyle.normal,
                                 textColor: MyColor
@@ -460,7 +438,7 @@ class _SellState extends State<Sell> {
                                       textColor: MyColor
                                           .colorForTextListAddNewInstrumentInSellInDark,
                                       fontSize: 12.sp,
-                                      fontWeight: FontWeight(1),
+                                      fontWeight: FontWeight.w800,
                                     ),
                                     SizedBox(height: 8.h),
 
@@ -486,7 +464,7 @@ class _SellState extends State<Sell> {
                                       textColor: MyColor
                                           .colorForTextListAddNewInstrumentInSellInDark,
                                       fontSize: 12.sp,
-                                      fontWeight: FontWeight(1),
+                                      fontWeight: FontWeight.w800,
                                     ),
                                     SizedBox(height: 8.h),
 
@@ -501,6 +479,29 @@ class _SellState extends State<Sell> {
                                     ),
                                   ],
                                 ),
+                          SizedBox(height: 20.h),
+                          MyText(
+                            yourtext:
+                                "How many instruments you have From this type ",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor
+                                .colorForTextListAddNewInstrumentInSellInDark,
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          SizedBox(height: 10.h),
+                          textFormField(
+                            hint: 'Input Number',
+                            controller: textEditingControllerForNumberOfInst,
+                            key1: numberOfInstrumentKey,
+                            fontSize: 16.sp,
+                            height: 60.h,
+                            width: 280.w,
+                            color: Colors.white.withOpacity(0.5),
+                            keyBoardType: TextInputType.number,
+                          ),
+
                           SizedBox(height: 20.h),
                           MyText(
                             yourtext: "Instrunents Photos (Up to 3)",
@@ -601,7 +602,7 @@ class _SellState extends State<Sell> {
                             textColor: MyColor
                                 .colorForTextListAddNewInstrumentInSellInDark,
                             fontSize: 15.sp,
-                            fontWeight: FontWeight(1),
+                            fontWeight: FontWeight.w800,
                           ),
                           SizedBox(height: 15.h),
 
@@ -693,20 +694,19 @@ class _SellState extends State<Sell> {
                                   },
                                 ),
                                 SizedBox(height: 10.h),
-                                // InkWell(
-                                //   onTap: () {
-                                //     imageController.showVideoPickerOptions();
-                                //   },
-                                //   child: buttonHelper(
-                                //     high: 50.h,
-                                //     width: 280.w,
-                                //     color: Color(0xffD4AF37),
-                                //     text: "Add Video",
-                                //     textsize: 16.sp,
-                                //     BorderColor: Color(0xffD4AF37),
-                                //     textcolor: Colors.white,
-                                //   ),
-                                // ),
+
+                                MyText(
+                                  yourtext:
+                                      "Instrunent's video (Not More Than 30 Seconds)",
+                                  fontFamily: "Manrope",
+                                  fontStyle: FontStyle.normal,
+                                  textColor: MyColor
+                                      .colorForTextListAddNewInstrumentInSellInDark,
+                                  fontSize: 15.sp,
+                                  fontWeight: FontWeight.w800,
+                                ),
+
+                                SizedBox(height: 15.h),
                                 Obx(() {
                                   // إذا ما في فيديو، بنعرض الزر تبعك
                                   if (imageController.selectedVideo.value ==
@@ -731,13 +731,34 @@ class _SellState extends State<Sell> {
                                     // إذا تم اختيار فيديو، بنعرض مشغل الفيديو واسم الملف
                                     // ----------------------------------------------------
 
-                                    // هون عم نجبر التطبيق يعمل تهيئة للفيديو أول ما ينعرض بالواجهة
+                                    // 🌟 هون التعديل الجوهري: رح نستنى النتيجة من دالة التهيئة
                                     if (!videoCtrl.isInitialized.value &&
                                         videoCtrl.videoPlayerController ==
                                             null) {
-                                      videoCtrl.initializeVideo(
-                                        imageController.selectedVideo.value!,
-                                      );
+                                      videoCtrl
+                                          .initializeVideo(
+                                            imageController
+                                                .selectedVideo
+                                                .value!,
+                                          )
+                                          .then((isSuccess) {
+                                            // إذا الفيديو انرفض (لأنه أطول من 30 ثانية)
+                                            if (isSuccess == false) {
+                                              // بنمسح الفيديو من الذاكرة لحتى نرجع زر "Add Video" ونطفي دائرة التحميل
+                                              Future.delayed(Duration.zero, () {
+                                                imageController
+                                                        .selectedVideo
+                                                        .value =
+                                                    null;
+                                              });
+                                            }
+                                          });
+                                    }
+
+                                    // ⚠️ عشان ما يضرب إيرور أثناء المسح، لازم نتأكد إنو selectedVideo مو null قبل ما نجيب اسمه
+                                    if (imageController.selectedVideo.value ==
+                                        null) {
+                                      return const SizedBox(); // بنرجع ويدجت فاضي مؤقتاً لحتى يبني الواجهة من جديد
                                     }
 
                                     String fileName = imageController
@@ -871,6 +892,278 @@ class _SellState extends State<Sell> {
                                   }
                                 }),
                               ],
+                            ),
+                          ),
+                          SizedBox(height: 30.h),
+                          InkWell(
+                            onTap: () {
+                              Get.defaultDialog(
+                                backgroundColor: const Color.fromARGB(
+                                  255,
+                                  52,
+                                  45,
+                                  45,
+                                ),
+                                title: "Chosse Becarfuly",
+                                titleStyle: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                content: StatefulBuilder(
+                                  // 🌟 الحل هون: أضفنا StatefulBuilder
+                                  builder:
+                                      (
+                                        BuildContext context,
+                                        StateSetter dialogSetState,
+                                      ) {
+                                        // استخدمنا dialogSetState عشان نحدث الديالوج لحاله
+                                        return Container(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              ListTile(
+                                                title: MyText(
+                                                  yourtext:
+                                                      "Do You Want To Publish That For All User : That's Cost 5 \$",
+                                                  fontFamily: "Manrope",
+                                                  fontStyle: FontStyle.normal,
+                                                  textColor:
+                                                      const Color.fromARGB(
+                                                        115,
+                                                        210,
+                                                        196,
+                                                        196,
+                                                      ),
+                                                  fontSize: 16.sp,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              Row(
+                                                children: [
+                                                  Container(
+                                                    margin: EdgeInsets.only(
+                                                      left: 10,
+                                                    ),
+                                                    child: Radiolist(
+                                                      number: 1,
+                                                      groupValue: stateOrder,
+                                                      onChanged: (value) {
+                                                        dialogSetState(() {
+                                                          stateOrder = value!;
+                                                          repricing = 1;
+                                                        });
+                                                      },
+                                                    ),
+                                                  ),
+                                                  MyText(
+                                                    yourtext: "Yes",
+                                                    fontFamily: "Manrope",
+                                                    fontStyle: FontStyle.normal,
+                                                    textColor:
+                                                        const Color.fromARGB(
+                                                          255,
+                                                          255,
+                                                          255,
+                                                          253,
+                                                        ),
+                                                    fontSize: 16.sp,
+                                                    fontWeight: FontWeight(1),
+                                                  ),
+                                                  Container(
+                                                    margin: EdgeInsets.only(
+                                                      left: 30,
+                                                    ),
+                                                    child: Radiolist(
+                                                      number: 2,
+                                                      groupValue: stateOrder,
+                                                      onChanged: (value) {
+                                                        dialogSetState(() {
+                                                          stateOrder = value!;
+                                                          repricing = 0;
+                                                        });
+                                                      },
+                                                    ),
+                                                  ),
+                                                  MyText(
+                                                    yourtext: "No",
+                                                    fontFamily: "Manrope",
+                                                    fontStyle: FontStyle.normal,
+                                                    textColor:
+                                                        const Color.fromARGB(
+                                                          255,
+                                                          255,
+                                                          255,
+                                                          253,
+                                                        ),
+                                                    fontSize: 16.sp,
+                                                    fontWeight: FontWeight(1),
+                                                  ),
+                                                ],
+                                              ),
+                                              SizedBox(height: 20.h),
+                                              ListTile(
+                                                title: MyText(
+                                                  yourtext:
+                                                      "Do You Want To Let Users Discuse With you about Price For This Instrument ",
+                                                  fontFamily: "Manrope",
+                                                  fontStyle: FontStyle.normal,
+                                                  textColor:
+                                                      const Color.fromARGB(
+                                                        115,
+                                                        210,
+                                                        196,
+                                                        196,
+                                                      ),
+                                                  fontSize: 16.sp,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              Row(
+                                                children: [
+                                                  Container(
+                                                    margin: EdgeInsets.only(
+                                                      left: 10,
+                                                    ),
+                                                    child: Radiolist(
+                                                      number: 1,
+                                                      groupValue: statePricer,
+                                                      onChanged: (value) {
+                                                        dialogSetState(() {
+                                                          statePricer = value!;
+                                                          repricing = 1;
+                                                        });
+                                                      },
+                                                    ),
+                                                  ),
+                                                  MyText(
+                                                    yourtext: "Yes",
+                                                    fontFamily: "Manrope",
+                                                    fontStyle: FontStyle.normal,
+                                                    textColor:
+                                                        const Color.fromARGB(
+                                                          255,
+                                                          255,
+                                                          255,
+                                                          253,
+                                                        ),
+                                                    fontSize: 16.sp,
+                                                    fontWeight: FontWeight(1),
+                                                  ),
+                                                  Container(
+                                                    margin: EdgeInsets.only(
+                                                      left: 30,
+                                                    ),
+                                                    child: Radiolist(
+                                                      number: 2,
+                                                      groupValue: statePricer,
+                                                      onChanged: (value) {
+                                                        dialogSetState(() {
+                                                          statePricer = value!;
+                                                          repricing = 0;
+                                                        });
+                                                      },
+                                                    ),
+                                                  ),
+                                                  MyText(
+                                                    yourtext: "No",
+                                                    fontFamily: "Manrope",
+                                                    fontStyle: FontStyle.normal,
+                                                    textColor:
+                                                        const Color.fromARGB(
+                                                          255,
+                                                          255,
+                                                          255,
+                                                          253,
+                                                        ),
+                                                    fontSize: 16.sp,
+                                                    fontWeight: FontWeight(1),
+                                                  ),
+                                                ],
+                                              ),
+                                              SizedBox(height: 20.h),
+                                              InkWell(
+                                                onTap: () {
+                                                  print(
+                                                    "//////////////////////////////",
+                                                  );
+                                                  print(
+                                                    imageController.imageName1,
+                                                  );
+
+                                                  print(videoCtrl.video);
+                                                  controllerAPI.addInstrument(
+                                                    title:
+                                                        textEditingControllerForTitle
+                                                            .text,
+                                                    description:
+                                                        textEditingControllerForDescription
+                                                            .text,
+                                                    image1: imageController
+                                                        .imageName1,
+                                                    image2: imageController
+                                                        .imageName2,
+                                                    image3: imageController
+                                                        .imageName3,
+                                                    audio: audioController
+                                                        .selectedAudioFile,
+                                                    video: videoCtrl.video,
+                                                    is_for_sale:
+                                                        instrumentType2,
+                                                    is_for_rent:
+                                                        instrumentType1,
+                                                    count: int.parse(
+                                                      textEditingControllerForNumberOfInst
+                                                          .text,
+                                                    ),
+                                                    condition:
+                                                        instrumentCondition,
+                                                    sale_price:
+                                                        double.tryParse(
+                                                          textEditingControllerForSell
+                                                              .text,
+                                                        ) ??
+                                                        0.0,
+                                                    rent_price_daily:
+                                                        double.tryParse(
+                                                          textEditingControllerForRent
+                                                              .text,
+                                                        ) ??
+                                                        0.0,
+                                                    announcement: announcement,
+                                                    repricing: repricing,
+                                                  );
+                                                },
+                                                child: Center(
+                                                  child: buttonHelper(
+                                                    high: 50.h,
+                                                    width: 280.w,
+                                                    color: Color(0xffD4AF37),
+                                                    text: "Confirm",
+                                                    textsize: 16.sp,
+                                                    BorderColor: Color(
+                                                      0xffD4AF37,
+                                                    ),
+                                                    textcolor: Colors.white,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                ),
+                              );
+                            },
+                            child: buttonHelper(
+                              high: 50.h,
+                              width: 280.w,
+                              color: Color(0xffD4AF37),
+                              text: "Upload Instrument",
+                              textsize: 16.sp,
+                              BorderColor: Color(0xffD4AF37),
+                              textcolor: Colors.white,
                             ),
                           ),
                         ],

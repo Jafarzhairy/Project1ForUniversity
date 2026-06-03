@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:ouron/Components/BadyDrawer.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
 
 class MyDrawer extends StatefulWidget {
   const MyDrawer({super.key});
@@ -14,7 +18,7 @@ class MyDrawer extends StatefulWidget {
 class _MyDrawerState extends State<MyDrawer> {
   bool isArabic = true;
   bool isDarkMode = true;
-
+  ControllerAPI controllerAPI = Get.find<ControllerAPI>();
   @override
   Widget build(BuildContext context) {
     return Drawer(
@@ -83,7 +87,7 @@ class _MyDrawerState extends State<MyDrawer> {
                 fontStyle: FontStyle.normal,
                 textColor: Color(0xffD4AF37).withOpacity(0.7),
                 fontSize: 12.sp,
-                fontWeight: FontWeight(1),
+                fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(height: 20.h),
@@ -195,7 +199,19 @@ class _MyDrawerState extends State<MyDrawer> {
             SizedBox(height: 20.h),
             GestureDetector(
               onTap: () {
-                print("object");
+                Get.defaultDialog(
+                  title: "Log Out",
+                  middleText: "Are you sure you want to log out?",
+                  textCancel: "No",
+                  textConfirm: "Yes",
+                  confirmTextColor: Colors.white,
+                  onConfirm: () async {
+                    Get.back();
+                    await controllerAPI.Log_Out();
+                    Get.offNamed("/Login");
+                  },
+                  onCancel: () => Get.back(),
+                );
               },
               child: Row(
                 children: [

@@ -17,4 +17,5 @@ class Shared_Pred {
   static String? getStringData({required String key}) {
     return share.getString(key);
   }
+
 }

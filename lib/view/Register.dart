@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
+// import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/state_manager.dart';
 import 'package:ouron/Components/MyColor.dart';
@@ -12,7 +12,8 @@ import 'package:ouron/Components/textFormField.dart';
 import 'package:ouron/Controller/Register_Controller.dart';
 import 'package:ouron/view/Rental.dart';
 
-RegisterController registerController = Get.put(RegisterController());
+
+
 
 class Register extends StatelessWidget {
   const Register({super.key});

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:ouron/view/MyOrders.dart';
 
 class BodyDrawer extends StatefulWidget {
   const BodyDrawer({super.key});
@@ -11,7 +12,7 @@ class BodyDrawer extends StatefulWidget {
 }
 
 List items_Drawer = [
-  {"icon": Icons.music_note, "text": "Instruments", "page": "/Instrument"},
+  {"icon": Icons.music_note, "text": "Instruments", "page": "/MyOrders"},
   {"icon": Icons.class_, "text": "Masterclasses", "page": "/Masterclasses"},
   {
     "icon": Icons.padding_outlined,
@@ -39,11 +40,13 @@ class _BodyDrawerState extends State<BodyDrawer> {
       width: 271.w,
       // height: 400.h,
       child: ListView.builder(
+        itemCount: items_Drawer.length,
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) => ListTile(
-          onTap: () {
-            Get.back();
-            Get.toNamed(items_Drawer[index]["page"]);
+          onTap: () async {
+            Get.back(); // أغلق الـ Drawer أول
+            await Future.delayed(Duration(milliseconds: 100));
+            Get.toNamed(items_Drawer[index]["page"].toString());
           },
           contentPadding: EdgeInsets.zero,
           leading: Icon(items_Drawer[index]["icon"]),
@@ -55,7 +58,7 @@ class _BodyDrawerState extends State<BodyDrawer> {
             color: Color(0xffA8A29E),
           ),
         ),
-        itemCount: items_Drawer.length,
+
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
       ),

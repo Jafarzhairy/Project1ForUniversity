@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:ouron/Components/BottomNavigatorBar.dart';
 import 'package:ouron/Components/HelperClassForShop.dart';
 import 'package:ouron/Components/textFormFieldForHomePage.dart';
 import 'package:ouron/Controller/AudioController.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/Controller/ShopController.dart';
 
 class Shop extends StatefulWidget {
@@ -16,6 +18,18 @@ class Shop extends StatefulWidget {
 class _ShopState extends State<Shop> {
   final AudioController audioController = Get.put(AudioController());
   final ShopController shopController = Get.put(ShopController());
+  final ControllerAPI controllerAPI = Get.put(ControllerAPI());
+  @override
+  void initState() {
+    super.initState();
+    //   audioController.apiForShop();
+  }
+
+  @override
+  void dispose() {
+    audioController.onClose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +107,7 @@ class _ShopState extends State<Shop> {
                   onPageChanged: (index) => controller.changePage(index),
                   itemCount: controller.listForTypeInstruments.length,
                   itemBuilder: (context, pageIndex) {
-                    var categoryProducts = controller.fillter();
+                    List categoryProducts = controller.fillter();
 
                     return ListView.builder(
                       physics: const BouncingScrollPhysics(),
@@ -108,10 +122,13 @@ class _ShopState extends State<Shop> {
                             bottom: 20.h,
                           ),
                           child: Helperclassforshop(
-                            name: product["name"],
-                            price: product["price"],
-                            audioPath: product["audioPath"],
-                            listOfImage: product["images"],
+                            name: product["title"],
+                            price: (product["sale_price"] as num).toDouble(),
+                            audioPath: product["audio"],
+                            listOfImage: product["image"],
+                            isFavorite: product["is_favorite"],
+                            id:product['id'],
+                          
                           ),
                         );
                       },

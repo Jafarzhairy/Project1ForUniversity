@@ -33,6 +33,7 @@ class _AppTextFieldInSellState extends State<AppTextFieldInSell> {
         Text(
           widget.title,
           style: TextStyle(
+            fontWeight: FontWeight.w800,
             color: MyColor.colorForTextListAddNewInstrumentInSellInDark,
           ),
         ),

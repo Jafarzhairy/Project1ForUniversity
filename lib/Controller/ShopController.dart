@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
 
 class ShopController extends GetxController {
+  ControllerAPI controllerAPI = Get.put(ControllerAPI());
   List<String> listForTypeInstruments = [
     "ALL",
     "OUDS",
@@ -13,86 +15,59 @@ class ShopController extends GetxController {
   int currentIndex = 0;
   late PageController pageController;
 
-
   String searchQuery = "";
 
-  @override
+ @override
   void onInit() {
     super.onInit();
     pageController = PageController(initialPage: currentIndex);
+   
+    fetchDataAndShow(); 
   }
 
-  List allProducts = [
-    // ضفنا "type" لكل منتج ليتطابق مع الأسماء الموجودة بالشريط فوق
-    {
-      "type": "VIOLINS",
-      "name": "Classic Violin",
-      "price": 320.0,
-      "audioPath": "viloin.m4a",
-      "images": [Image.asset('images/images (1).jpg', fit: BoxFit.cover)],
-    },
-    {
-      "type": "VIOLINS",
-      "name": "Royal Violin",
-      "price": 450.0,
-      "audioPath": "violin2.m4a",
-      "images": [Image.asset('images/images.jpg', fit: BoxFit.cover)],
-    },
-    {
-      "type": "PIANOS",
-      "name": "Grand Piano",
-      "price": 1200.0,
-      "audioPath": "piano1.m4a",
-      "images": [Image.asset('images/images (1).jpg', fit: BoxFit.cover)],
-    },
-    {
-      "type": "OUDS",
-      "name": "Iraqi Oud",
-      "price": 500.0,
-      "audioPath": "oud1.m4a",
-      "images": [Image.asset('images/images (2).jpg', fit: BoxFit.cover)],
-    },
-    {
-      "type": "GUITARS",
-      "name": "Acoustic Guitar",
-      "price": 250.0,
-      "audioPath": "guitar1.m4a",
-      "images": [Image.asset('images/images.jpg', fit: BoxFit.cover)],
-    },
-  ];
+  void fetchDataAndShow() async {
+    await controllerAPI.apiForShop();
+    update(); 
+  }
+
+  List<dynamic> get allProducts => controllerAPI.productsList;
 
   void searchInstruments(String query) {
     searchQuery = query;
 
-   
     if (searchQuery.isNotEmpty && currentIndex != 0) {
       changeTab(0);
     } else {
-      update(); 
+      update();
     }
   }
-
 
   List fillter() {
     List currentList = [];
 
-   
     if (currentIndex == 0) {
       currentList = allProducts;
-    } else {
-      String cuttentItem = listForTypeInstruments[currentIndex];
-      currentList = allProducts
-          .where((product) => product["type"] == cuttentItem)
-          .toList();
+    } else{
+    
+      String currentItem = listForTypeInstruments[currentIndex];
+      
+    
+      String searchTerm = currentItem.toLowerCase();
+      if (searchTerm.endsWith('s')) {
+        searchTerm = searchTerm.substring(0, searchTerm.length - 1);
+      }
+
+  
+      currentList = allProducts.where((product) {
+        String title = product["title"].toString().toLowerCase();
+        return title.contains(searchTerm);
+      }).toList();
     }
 
-    
     if (searchQuery.isNotEmpty) {
       currentList = currentList.where((product) {
-        String name = product["name"]
-            .toString()
-            .toLowerCase(); 
-       
+        String name = product["title"].toString().toLowerCase();
+
         return name.startsWith(searchQuery.toLowerCase());
       }).toList();
     }

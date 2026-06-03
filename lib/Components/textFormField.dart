@@ -7,9 +7,10 @@ class textFormField extends StatelessWidget {
   final double fontSize;
   final double height;
   final Color color;
+  TextInputType? keyBoardType;
 
   final double width;
-  const textFormField({
+  textFormField({
     super.key,
     required this.hint,
     required this.controller,
@@ -18,6 +19,7 @@ class textFormField extends StatelessWidget {
     required this.height,
     required this.width,
     required this.color,
+    this.keyBoardType,
   });
 
   @override
@@ -28,11 +30,12 @@ class textFormField extends StatelessWidget {
       child: Form(
         key: key1,
         child: TextFormField(
+          keyboardType: keyBoardType,
           expands: false,
           maxLines: 6,
           textAlignVertical: TextAlignVertical.center,
           style: TextStyle(
-            color: Colors.white, // 👈 لون النص اللي بتكتبه
+            color: Colors.white, 
             fontSize: 16,
           ),
           controller: controller,

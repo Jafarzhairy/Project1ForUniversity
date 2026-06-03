@@ -219,13 +219,13 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                     SliderTheme(
                                       data: SliderThemeData(
                                         activeTrackColor: const Color(
-                                          0xffC2652A,
+                                          0xffD4AF37,
                                         ),
                                         // لون الخط خارج النقطتين
                                         inactiveTrackColor: Colors.grey
                                             .withOpacity(0.3),
                                         // لون النقطتين (الدوائر)
-                                        thumbColor: const Color(0xffC2652A),
+                                        thumbColor: const Color(0xffD4AF37),
                                         // حجم الخط الساحب
                                         trackHeight: 4.h,
                                         // إخفاء الدائرة اللي بتظهر لما تضغط على النقطة (عشان يطلع أنظف متل الصورة)
@@ -253,7 +253,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                               "\$${myRange.start.toInt()}",
                                           fontFamily: "EBGaramond",
                                           fontStyle: FontStyle.normal,
-                                          textColor: Color(0xffC2652A),
+                                          textColor: const Color(0xffD4AF37),
                                           fontSize: 12.sp,
                                           fontWeight: FontWeight(1),
                                         ),
@@ -261,7 +261,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                           yourtext: "\$${myRange.end.toInt()}",
                                           fontFamily: "EBGaramond",
                                           fontStyle: FontStyle.normal,
-                                          textColor: Color(0xffC2652A),
+                                          textColor: const Color(0xffD4AF37),
                                           fontSize: 12.sp,
                                           fontWeight: FontWeight(1),
                                         ),
@@ -272,15 +272,15 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                       onTap: () {
                                         Get.back();
                                       },
-                                      child: Container(
+                                      child: Container( 
                                         margin: EdgeInsets.only(right: 16.w),
                                         child: buttonHelper(
                                           high: 60.h,
                                           width: 270.h,
-                                          color: Color(0xffC2652A),
+                                          color: const Color(0xffD4AF37),
                                           text: 'SHOW RESULTS',
                                           textsize: 14.r,
-                                          BorderColor: Color(0xffC2652A),
+                                          BorderColor: const Color(0xffD4AF37),
                                           textcolor: Colors.white,
                                         ),
                                       ),

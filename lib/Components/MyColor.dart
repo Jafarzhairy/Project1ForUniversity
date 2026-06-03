@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class MyColor {
+  static Color colorForBellowInCartInDark = Color(0xffA8A29E);
   static Color darkMode = Color(0xffD4AF37);
   static Color mainColor = Color(0xff0C0A09);
   static Color secondTextColor = Color(0xffA8A29E);
@@ -22,7 +23,7 @@ class MyColor {
   static Color colorForBorderInSellInDark = Color(0xff292524);
   static Color colorForTextListAddNewInstrumentInSellInDark = Color(0xffA8A29E);
   static Color colorForTextFormFieldInSellInDark = Color(0xff1C1917);
-  
+
   static Color BackGroundColorForFavpriteInDark = Color(0xff0C0A09);
   static Color appBarColorInDark = Color(0xff0A0A0A);
   static Color drawerColorInDark = Color(0xff000000);
@@ -43,12 +44,17 @@ class MyColor {
     51,
   );
   static Color colorForNameInstrumentInFavoriteInDark = Color(0xffF5F5F4);
+  static Color colorForButtonInMyOrdersInDark = Color(
+    0xffD4AF37,
+  ).withOpacity(0.1);
   static Color colorForPriceInFavoriteInDark = Color(0xffA8A29E);
   static Color colorForBackGrounIconInFavoriteInDark = Color(
     0xff0C0A09,
   ).withOpacity(0.2);
 
   //Light
+  static Color colorForButtonInMyOrdersInLight = Colors.grey.withOpacity(0.1);
+  static Color colorForBellowInCartInLight = Color(0xff57534E);
   static Color colorForBackGroundSellInLight = Color.fromARGB(
     255,
     255,

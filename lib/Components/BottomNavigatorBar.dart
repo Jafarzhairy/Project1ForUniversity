@@ -16,10 +16,10 @@ class Bottomnavigatorbar extends StatefulWidget {
 int index = 0;
 
 class _BottomnavigatorbarState extends State<Bottomnavigatorbar> {
-  ControllerForBottomNavigatorCounter controllerForBottomNavigatorCounter=Get.put(ControllerForBottomNavigatorCounter());
+  ControllerForBottomNavigatorCounter controllerForBottomNavigatorCounter =
+      Get.put(ControllerForBottomNavigatorCounter());
   @override
   Widget build(BuildContext context) {
-   
     return Container(
       // ✅ 1. السماكة المطلوبة للخط الذهبي
       padding: EdgeInsets.only(top: 2.h),
@@ -40,19 +40,20 @@ class _BottomnavigatorbarState extends State<Bottomnavigatorbar> {
           topRight: Radius.circular(28.r),
         ),
 
-        child: GetBuilder<ControllerForBottomNavigatorCounter>(init: controllerForBottomNavigatorCounter,builder: (controller) => 
-           BottomNavigationBar(
+        child: GetBuilder<ControllerForBottomNavigatorCounter>(
+          init: controllerForBottomNavigatorCounter,
+          builder: (controller) => BottomNavigationBar(
             elevation: 0,
             backgroundColor:
                 MyColor.bottomNavigatorBarInDark, // اللون الداكن للشريط هنا
             currentIndex: controller.currentIndex,
             type: BottomNavigationBarType.fixed,
-          
+
             // ... باقي الكود الخاص بك (onTap، الألوان، والعناصر) ...
             onTap: (value) {
-              controller.changeIndex(value);
+              controller.changePage(value);
             },
-          
+
             selectedLabelStyle: TextStyle(color: Color(0xffD4AF37)),
             unselectedLabelStyle: TextStyle(color: Color(0xff9A9088)),
             selectedItemColor: Color(0xffD4AF37),

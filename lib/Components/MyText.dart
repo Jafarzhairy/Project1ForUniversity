@@ -28,6 +28,7 @@ class MyText extends StatelessWidget {
         color: textColor,
         fontSize: fontSize,
         fontWeight: fontWeight,
+        decoration: TextDecoration.none,
       ),
     );
   }
