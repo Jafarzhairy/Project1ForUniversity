@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
@@ -5,6 +7,7 @@ import 'package:get/route_manager.dart';
 import 'package:ouron/Controller/LocalTranslation.dart';
 import 'package:ouron/Controller/translation.dart';
 import 'package:ouron/view/Register.dart';
+import 'package:ouron/view/Settings.dart';
 import 'package:ouron/view/Shop.dart';
 import 'package:get/get.dart';
 import 'package:ouron/view/Log_In.dart';
@@ -34,7 +37,7 @@ class MyApp extends StatelessWidget {
           ), // هاد هو السر اللي بيمنع الرمشة البيضاء!
         ),
         home: SafeArea(
-          child: Container(color: Color(0xff0C0A09), child: Log_In()),
+          child: Container(color: Color(0xff0C0A09), child: Settings()),
         ),
         translations: translation(),
         locale: Localtranslation.initLang,

@@ -10,6 +10,7 @@ import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Controller/Rental_Controller.dart';
 import 'package:ouron/view/RentalDetails.dart';
+import 'package:ouron/view/ShopDetails.dart';
 
 RentalController rentcontroller = Get.put(RentalController());
 
@@ -100,8 +101,9 @@ class FilterButton extends StatelessWidget {
       init: RentalController(),
       builder: (controller) {
         return Container(
-          margin: EdgeInsets.only(left: 24.w, right: 24.w),
+          margin: EdgeInsets.only(left: 22.w, right: 22.w),
           height: 60.h,
+
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: controller.ButtonName.length,
@@ -115,7 +117,7 @@ class FilterButton extends StatelessWidget {
                     : MyColor.mainColor,
               ),
               height: 36.h,
-              width: 100.w,
+              width: 102.w,
               child: MaterialButton(
                 onPressed: () {
                   controller.SelectButton(index);
@@ -367,21 +369,25 @@ class RentalInstrumant extends StatelessWidget {
                 Positioned(
                   top: 628.h,
                   left: 24.w,
-                  child: buttonHelper(
-                    high: 56,
-                    width: 276,
-                    color: MyColor.darkMode,
-                    text: "RENT NOW",
-                    textsize: 16,
-                    BorderColor: MyColor.darkMode,
-                    textcolor: MyColor.mainColor,
-                    onPressed: () {
-                      Get.to(
-                        Rentaldetails(),
-                        transition: Transition.native,
-                        duration: Duration(milliseconds: 300),
-                      );
-                    },
+                  child: GetBuilder<RentalController>(
+                    init: RentalController(),
+                    builder: (controller) => buttonHelper(
+                      high: 56,
+                      width: 276,
+                      color: MyColor.darkMode,
+                      text: "RENT NOW",
+                      textsize: 16,
+                      BorderColor: MyColor.darkMode,
+                      textcolor: MyColor.mainColor,
+                      onPressed: () {
+                        controller.getAllInstrumentsForRent();
+                        // Get.to(
+                        //   Shopdetails(),
+                        //   transition: Transition.native,
+                        //   duration: Duration(milliseconds: 300),
+                        // );
+                      },
+                    ),
                   ),
                 ),
             ],

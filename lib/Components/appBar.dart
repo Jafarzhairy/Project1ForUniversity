@@ -14,13 +14,13 @@ class MyAppBar extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
-              color: MyColor.bottomBorderForAppBarInDark,
+              color: MyColor.bottomBorderForAppBarInDark.withAlpha(180),
               width: 1.w,
             ),
           ),
         ),
         child: AppBar(
-          backgroundColor: MyColor.appBarColorInDark,
+          backgroundColor: MyColor.mainColor,
           flexibleSpace: Container(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -13,7 +13,6 @@ class ShopController extends GetxController {
   int currentIndex = 0;
   late PageController pageController;
 
-
   String searchQuery = "";
 
   @override
@@ -64,19 +63,16 @@ class ShopController extends GetxController {
   void searchInstruments(String query) {
     searchQuery = query;
 
-   
     if (searchQuery.isNotEmpty && currentIndex != 0) {
       changeTab(0);
     } else {
-      update(); 
+      update();
     }
   }
-
 
   List fillter() {
     List currentList = [];
 
-   
     if (currentIndex == 0) {
       currentList = allProducts;
     } else {
@@ -86,13 +82,10 @@ class ShopController extends GetxController {
           .toList();
     }
 
-    
     if (searchQuery.isNotEmpty) {
       currentList = currentList.where((product) {
-        String name = product["name"]
-            .toString()
-            .toLowerCase(); 
-       
+        String name = product["name"].toString().toLowerCase();
+
         return name.startsWith(searchQuery.toLowerCase());
       }).toList();
     }

@@ -107,7 +107,9 @@ class ControllerimagePicker extends GetxController {
   Future<void> pickVideoFromCamera() async {
     final XFile? video = await _picker.pickVideo(
       source: ImageSource.camera,
-      maxDuration: const Duration(seconds: 30), // اختياري: تحديد أقصى مدة للتسجيل
+      maxDuration: const Duration(
+        seconds: 30,
+      ), // اختياري: تحديد أقصى مدة للتسجيل
     );
     if (video != null) {
       selectedVideo.value = File(video.path);
@@ -118,7 +120,9 @@ class ControllerimagePicker extends GetxController {
   Future<void> pickVideoFromGallery() async {
     final XFile? video = await _picker.pickVideo(
       source: ImageSource.gallery,
-      maxDuration: const Duration(seconds: 30), // تحديد المدة الأقصى بـ 30 ثانية
+      maxDuration: const Duration(
+        seconds: 30,
+      ), // تحديد المدة الأقصى بـ 30 ثانية
     );
 
     if (video != null) {
@@ -131,7 +135,7 @@ class ControllerimagePicker extends GetxController {
     selectedVideo.value = null;
   }
 
-// دالة لفتح خيارات رفع الفيديو
+  // دالة لفتح خيارات رفع الفيديو
   void showVideoPickerOptions() {
     Get.bottomSheet(
       Container(
@@ -175,6 +179,4 @@ class ControllerimagePicker extends GetxController {
       ),
     );
   }
-
-
 }
