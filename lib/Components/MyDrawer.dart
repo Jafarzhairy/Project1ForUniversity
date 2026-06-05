@@ -94,109 +94,6 @@ class _MyDrawerState extends State<MyDrawer> {
             Container(margin: EdgeInsets.only(), child: BodyDrawer()),
 
             SizedBox(height: 20.h),
-            Row(
-              children: [
-                Icon(Icons.language, color: Color(0xffA8A29E)),
-                SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MyText(
-                      yourtext: "Change Language",
-                      fontFamily: "Manrope",
-                      textColor: Color(0xffA8A29E),
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      fontStyle: FontStyle.normal,
-                    ),
-                    Row(
-                      children: [
-                        MyText(
-                          yourtext: "Arabic",
-                          fontFamily: "Manrope",
-                          textColor: Color(0xffA8A29E),
-                          fontSize: 12.sp,
-                          fontStyle: FontStyle.normal,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        Transform.scale(
-                          scale: 0.7.r,
-                          child: Switch(
-                            value: isArabic,
-                            onChanged: (value) {
-                              setState(() {
-                                isArabic = value;
-                              });
-                            },
-                          ),
-                        ),
-                        MyText(
-                          yourtext: "English",
-                          fontFamily: "Manrope",
-                          textColor: Color(0xffA8A29E),
-                          fontSize: 12.sp,
-                          fontStyle: FontStyle.normal,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-
-            SizedBox(height: 15.h),
-            Row(
-              children: [
-                Icon(Icons.light_mode_outlined, color: Color(0xffA8A29E)),
-                SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MyText(
-                      yourtext: "Change Mode",
-                      fontFamily: "Manrope",
-                      textColor: Color(0xffA8A29E),
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      fontStyle: FontStyle.normal,
-                    ),
-                    Row(
-                      children: [
-                        MyText(
-                          yourtext: "Light",
-                          fontFamily: "Manrope",
-                          textColor: Color(0xffA8A29E),
-                          fontSize: 12.sp,
-                          fontStyle: FontStyle.normal,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        Transform.scale(
-                          scale: 0.7.r,
-                          child: Switch(
-                            value: isDarkMode,
-                            onChanged: (value) {
-                              setState(() {
-                                isDarkMode = value;
-                              });
-                            },
-                          ),
-                        ),
-                        MyText(
-                          yourtext: "Dark",
-                          fontFamily: "Manrope",
-                          textColor: Color(0xffA8A29E),
-                          fontSize: 12.sp,
-                          fontStyle: FontStyle.normal,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            SizedBox(height: 20.h),
             GestureDetector(
               onTap: () {
                 Get.defaultDialog(
@@ -207,7 +104,7 @@ class _MyDrawerState extends State<MyDrawer> {
                   confirmTextColor: Colors.white,
                   onConfirm: () async {
                     Get.back();
-                    await controllerAPI.Log_Out();
+                    await controllerAPI.Log_Out(); //
                     Get.offNamed("/Login");
                   },
                   onCancel: () => Get.back(),

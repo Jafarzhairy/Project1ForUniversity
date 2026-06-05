@@ -12,18 +12,14 @@ class BodyDrawer extends StatefulWidget {
 }
 
 List items_Drawer = [
-  {"icon": Icons.music_note, "text": "Instruments", "page": "/MyOrders"},
-  {"icon": Icons.class_, "text": "Masterclasses", "page": "/Masterclasses"},
-  {
-    "icon": Icons.padding_outlined,
-    "text": "Sheet Music",
-    "page": "/SheetMusic",
-  },
-  {
-    "icon": Icons.queue_music_outlined,
-    "text": "My Collection",
-    "page": "/MyCollection",
-  },
+  {"icon": Icons.music_note, "text": "My Orders", "page": "/MyOrders"},
+  {"icon": Icons.class_, "text": "Masterclasses", "page": "/Learn"},
+
+  // {
+  //   "icon": Icons.queue_music_outlined,
+  //   "text": "My Collection",
+  //   "page": "/MyCollection",
+  // },
   {"icon": Icons.settings, "text": "Settings", "page": "/Settings"},
   {
     "icon": Icons.quiz_outlined,

@@ -13,7 +13,7 @@ class ControllerAPI extends GetxController {
   var title = "";
   String? token = "";
   bool isFavorite = false;
-bool isLoadingForCart = true;
+  bool isLoadingForCart = true;
   List<dynamic> productsList = [];
   List<dynamic> favoritsList = [];
   List<dynamic> cartList = [];
@@ -72,6 +72,7 @@ bool isLoadingForCart = true;
       if (respone.statusCode == 200) {
         final data = json.decode(respone.body);
         productsList = data['data'];
+        print(productsList);
         print("تم جلب المنتجات بنجاح");
       } else {
         final res = jsonDecode(respone.body);
@@ -279,7 +280,7 @@ bool isLoadingForCart = true;
 
   Future<void> viewCart() async {
     isLoadingForCart = true;
-  update();
+    update();
     try {
       var res = await http.get(
         Uri.parse("$urlForBack/Cart/view"),
@@ -307,10 +308,10 @@ bool isLoadingForCart = true;
     } catch (e) {
       print(e.toString());
       Get.snackbar("error", e.toString(), backgroundColor: Colors.red);
-    }finally {
-    isLoadingForCart = false; // بس يخلص الريكويست بنطفي التحميل
-    update(); // منحدث الواجهة
-  }
+    } finally {
+      isLoadingForCart = false; // بس يخلص الريكويست بنطفي التحميل
+      update(); // منحدث الواجهة
+    }
     update();
   }
 

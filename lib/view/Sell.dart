@@ -99,7 +99,7 @@ class _SellState extends State<Sell> {
       child: Container(
         color: MyColor.colorForBackGroundSellInDark,
         child: Container(
-          margin: EdgeInsets.only(top: 32.h, left: 24.w),
+          margin: EdgeInsets.only(top: 32.h, left: 24.w, right: 24.w),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +123,7 @@ class _SellState extends State<Sell> {
                     Container(
                       height: 120.h,
                       width: 170.w,
-                      margin: EdgeInsets.only(left: 24.w),
+                      margin: EdgeInsets.only(left: 24.w, right: 24.w),
                       child: Column(
                         // mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,7 +212,11 @@ class _SellState extends State<Sell> {
                   ),
                   child: Center(
                     child: Container(
-                      margin: EdgeInsets.only(top: 32.h, left: 32.w),
+                      margin: EdgeInsets.only(
+                        top: 32.h,
+                        left: 32.w,
+                        right: 32.w,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
 
@@ -312,7 +316,7 @@ class _SellState extends State<Sell> {
                           Row(
                             children: [
                               MyText(
-                                yourtext: "I will but it for : ",
+                                yourtext: "I will but it for:",
                                 fontFamily: "Manrope",
                                 fontStyle: FontStyle.normal,
                                 textColor: MyColor

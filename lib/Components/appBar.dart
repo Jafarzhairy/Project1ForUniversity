@@ -16,12 +16,23 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: MyColor.appBarColorInDark,
       iconTheme: IconThemeData(color: MyColor.darkMode),
+
       elevation: 0, // إزالة الظل الافتراضي
       // 🌟 السحر هون: عملنا البوردر السفلي من خصائص الـ AppBar مباشرة
       shape: Border(
         bottom: BorderSide(
           color: MyColor.bottomBorderForAppBarInDark,
           width: 1.w,
+        ),
+      ),
+      flexibleSpace: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color: MyColor.bottomBorderForAppBarInDark.withAlpha(180),
+              width: 1.w,
+            ),
+          ),
         ),
       ),
 
@@ -61,19 +72,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
           },
           icon: Icon(Icons.shopping_cart, color: Color(0xffD4AF37)),
         ),
-        SizedBox(width: 10.w), // مسافة صغيرة بين الجرس والصورة
-        Container(
-          width: 36.w,
-          height: 38.h,
-          margin: EdgeInsets.only(
-            right: 20.w,
-            // left: 20.w,
-          ), // مسافة من حافة الشاشة اليمين
-          child: ClipRRect(
-            borderRadius: BorderRadius.all(Radius.circular(40.r)),
-            child: Image.asset("images/unnamed (2).jpg", fit: BoxFit.cover),
-          ),
-        ),
+        SizedBox(width: 16.w),
       ],
     );
   }

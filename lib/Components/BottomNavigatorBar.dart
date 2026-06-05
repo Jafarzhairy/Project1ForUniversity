@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:get/state_manager.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Controller/ControllerForBottomNavigatorCounter.dart';
@@ -26,7 +27,9 @@ class _BottomnavigatorbarState extends State<Bottomnavigatorbar> {
 
       decoration: BoxDecoration(
         // ✅ 2. السر هنا: نجعل لون الصندوق بالكامل ذهبي! (ليس داكناً)
-        color: const Color(0xffD4AF37),
+        color: MyColor.mainColor.withAlpha(
+          150,
+        ), // اللون الأساسي للصندوق (يمكنك تعديله حسب التصميم)
 
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(30.r),
@@ -59,22 +62,25 @@ class _BottomnavigatorbarState extends State<Bottomnavigatorbar> {
             selectedItemColor: Color(0xffD4AF37),
             unselectedItemColor: Color(0xff9A9088),
             items: [
-              BottomNavigationBarItem(icon: Icon(Icons.shop_2), label: "SHOP"),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.shop_2),
+                label: "Sell".tr,
+              ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.library_music_sharp),
-                label: "LEARN",
+                label: "LEARN".tr,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.backpack_rounded),
-                label: "RENT",
+                label: "RENT".tr,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.backup_table_rounded),
-                label: "SELL",
+                label: "Add".tr,
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.favorite),
-                label: "FAVORITE",
+                label: "FAVORITE".tr,
               ),
             ],
           ),

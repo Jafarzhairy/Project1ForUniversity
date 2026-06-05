@@ -6,7 +6,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:ouron/view/Shared_Pref.dart';
 
 class Localtranslation extends GetxController {
-  static Locale initLang = Shared_Pred.getStringData(key: "lang") == null
+   Locale initLang = Shared_Pred.getStringData(key: "lang") == null
       ? Get.deviceLocale!
       : Locale(Shared_Pred.getStringData(key: "lang")!);
   void changeLanguages(String codeLanguage) {

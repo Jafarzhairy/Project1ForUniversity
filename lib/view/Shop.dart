@@ -64,7 +64,7 @@ class _ShopState extends State<Shop> {
                     return GestureDetector(
                       onTap: () => controller.changeTab(index),
                       child: Container(
-                        margin: EdgeInsets.only(left: 40.w),
+                        margin: EdgeInsets.only(left: 40.w, right: 40.w),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -127,8 +127,7 @@ class _ShopState extends State<Shop> {
                             audioPath: product["audio"],
                             listOfImage: product["image"],
                             isFavorite: product["is_favorite"],
-                            id:product['id'],
-                          
+                            id: product['id'],
                           ),
                         );
                       },

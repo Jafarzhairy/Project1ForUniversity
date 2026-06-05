@@ -133,7 +133,11 @@ class _Log_InState extends State<Log_In> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
-                          margin: EdgeInsets.only(left: 37.h, top: 37.h),
+                          margin: EdgeInsets.only(
+                            left: 37.h,
+                            top: 37.h,
+                            right: 37.h,
+                          ),
                           child: MyText(
                             yourtext: "EMAIL ADDRESS",
                             fontFamily: "Manrope",
@@ -145,7 +149,7 @@ class _Log_InState extends State<Log_In> {
                         ),
                         SizedBox(height: 10.h),
                         Container(
-                          margin: EdgeInsets.only(left: 33.w),
+                          margin: EdgeInsets.only(left: 33.w, right: 33.w),
                           child: textFormField(
                             keyBoardType: TextInputType.text,
                             hint: 'name@example.com',
@@ -159,7 +163,11 @@ class _Log_InState extends State<Log_In> {
                         ),
 
                         Container(
-                          margin: EdgeInsets.only(left: 37.h, top: 15.h),
+                          margin: EdgeInsets.only(
+                            left: 37.h,
+                            top: 15.h,
+                            right: 37.h,
+                          ),
                           child: Row(
                             children: [
                               MyText(
@@ -175,7 +183,11 @@ class _Log_InState extends State<Log_In> {
                         ),
 
                         Container(
-                          margin: EdgeInsets.only(left: 33.w, top: 10.h),
+                          margin: EdgeInsets.only(
+                            left: 33.w,
+                            top: 10.h,
+                            right: 33.w,
+                          ),
                           child: SecureTextForm(
                             hint: 'name@example.com',
                             controller: controllerPassword,
@@ -187,7 +199,11 @@ class _Log_InState extends State<Log_In> {
                         ),
 
                         Container(
-                          margin: EdgeInsets.only(left: 215.w, top: 10.h),
+                          margin: EdgeInsets.only(
+                            left: 215.w,
+                            top: 10.h,
+                            right: 33.w,
+                          ),
                           child: MyText(
                             yourtext: "Forgot Password?",
                             fontFamily: "Manrope",
@@ -204,7 +220,11 @@ class _Log_InState extends State<Log_In> {
                             password: controllerPassword,
                           ),
                           child: Container(
-                            margin: EdgeInsets.only(left: 33.w, top: 24.h),
+                            margin: EdgeInsets.only(
+                              left: 33.w,
+                              top: 24.h,
+                              right: 33.w,
+                            ),
                             child: buttonHelper(
                               high: 52.h,
                               width: 276.w,
@@ -218,11 +238,15 @@ class _Log_InState extends State<Log_In> {
                         ),
 
                         Container(
-                          margin: EdgeInsets.only(left: 33.w, top: 39.h),
+                          margin: EdgeInsets.only(
+                            left: 33.w,
+                            top: 39.h,
+                            right: 33.w,
+                          ),
                           child: Row(
                             children: [
                               SizedBox(
-                                width: 112.w,
+                                width: 100.w,
                                 child: Divider(
                                   color: Color(0xff292524),
                                   thickness: 1.h,
@@ -243,7 +267,7 @@ class _Log_InState extends State<Log_In> {
                                 ),
                               ),
                               SizedBox(
-                                width: 112.w,
+                                width: 120.w,
                                 child: Divider(
                                   color: Color(0xff292524),
                                   thickness: 1.h,
@@ -255,31 +279,43 @@ class _Log_InState extends State<Log_In> {
                         Container(
                           height: 50.h,
                           width: 276.w,
-                          margin: EdgeInsets.only(left: 33.w, top: 32.h),
+                          margin: EdgeInsets.only(
+                            left: 33.w,
+                            top: 32.h,
+                            right: 33.w,
+                          ),
                           decoration: BoxDecoration(
                             color: Color(0xffD8D0C8).withOpacity(0.2),
                             borderRadius: BorderRadius.all(
                               Radius.circular(8).r,
                             ),
                           ),
-                          child: Row(
+                          child: Stack(
                             children: [
-                              Container(
-                                margin: EdgeInsets.only(left: 60.w),
-                                height: 20.h,
-                                width: 20.w,
-                                child: Image.asset("images/Vector@3x.png"),
+                              Positioned(
+                                top: 15.h,
+                                left: 60.w,
+                                child: Container(
+                                  //margin: EdgeInsets.only(left: 60.w),
+                                  height: 20.h,
+                                  width: 20.w,
+                                  child: Image.asset("images/Vector@3x.png"),
+                                ),
                               ),
                               SizedBox(width: 12.w),
-                              Container(
-                                margin: EdgeInsets.only(top: 2.h),
-                                child: MyText(
-                                  yourtext: "Sign in with Apple",
-                                  fontFamily: "Manrope",
-                                  fontStyle: FontStyle.normal,
-                                  textColor: Color(0xffFAF5EE),
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight(1),
+                              Positioned(
+                                top: 12.h,
+                                left: 100.w,
+                                child: Container(
+                                  margin: EdgeInsets.only(top: 2.h),
+                                  child: MyText(
+                                    yourtext: "Sign in with Apple",
+                                    fontFamily: "Manrope",
+                                    fontStyle: FontStyle.normal,
+                                    textColor: Color(0xffFAF5EE),
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight(1),
+                                  ),
                                 ),
                               ),
                             ],
@@ -288,39 +324,51 @@ class _Log_InState extends State<Log_In> {
                         Container(
                           height: 50.h,
                           width: 276.w,
-                          margin: EdgeInsets.only(left: 33.w, top: 12.h),
+                          margin: EdgeInsets.only(
+                            left: 33.w,
+                            top: 12.h,
+                            right: 33.w,
+                          ),
                           decoration: BoxDecoration(
                             color: Color(0xffD8D0C8).withOpacity(0.2),
                             borderRadius: BorderRadius.all(
                               Radius.circular(8.r),
                             ),
                           ),
-                          child: Row(
+                          child: Stack(
                             children: [
-                              Container(
-                                margin: EdgeInsets.only(left: 60.w),
-                                height: 20.h,
-                                width: 20.w,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadiusGeometry.all(
-                                    Radius.circular(60.r),
-                                  ),
-                                  child: Image.asset(
-                                    "images/Gemini_Generated_Image_lslunelslunelslu.png",
-                                    fit: BoxFit.cover,
+                              Positioned(
+                                top: 15.h,
+                                left: 60.w,
+                                child: Container(
+                                  //  margin: EdgeInsets.only(left: 60.w),
+                                  height: 20.h,
+                                  width: 20.w,
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadiusGeometry.all(
+                                      Radius.circular(60.r),
+                                    ),
+                                    child: Image.asset(
+                                      "images/Gemini_Generated_Image_lslunelslunelslu.png",
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                               ),
                               SizedBox(width: 12.w),
-                              Container(
-                                margin: EdgeInsets.only(top: 2.h),
-                                child: MyText(
-                                  yourtext: "Sign in with Apple",
-                                  fontFamily: "Manrope",
-                                  fontStyle: FontStyle.normal,
-                                  textColor: Color(0xffFAF5EE),
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight(1),
+                              Positioned(
+                                top: 10.h,
+                                left: 100.w,
+                                child: Container(
+                                  margin: EdgeInsets.only(top: 2.h),
+                                  child: MyText(
+                                    yourtext: "Sign in with Google",
+                                    fontFamily: "Manrope",
+                                    fontStyle: FontStyle.normal,
+                                    textColor: Color(0xffFAF5EE),
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight(1),
+                                  ),
                                 ),
                               ),
                             ],

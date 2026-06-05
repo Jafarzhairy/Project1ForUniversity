@@ -370,7 +370,7 @@ class Rentaldetails extends StatelessWidget {
                           high: 60.h,
                           width: 276.w,
                           color: MyColor.darkMode,
-                          text: "RENT NOW",
+                          text: "ADD TO CART",
                           textsize: 14.sp,
                           BorderColor: MyColor.darkMode,
                           textcolor: MyColor.ThirdTextColor,

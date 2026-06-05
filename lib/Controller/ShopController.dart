@@ -4,12 +4,15 @@ import 'package:ouron/Controller/ControllerAPI.dart';
 
 class ShopController extends GetxController {
   ControllerAPI controllerAPI = Get.put(ControllerAPI());
-  List<String> listForTypeInstruments = [
-    "ALL",
-    "OUDS",
-    "PIANOS",
-    "GUITARS",
-    "VIOLINS",
+  
+// تحويل القائمة إلى Getter ليتم إعادة ترجمتها مع كل تحديث للغة
+  List<String> get listForTypeInstruments => [
+    "ALL".tr,
+    "OUDS".tr,
+    "PIANOS".tr,
+    "GUITARS".tr,
+    "VIOLINS".tr,
+    "Drums".tr,
   ];
 
   int currentIndex = 0;
@@ -66,7 +69,10 @@ class ShopController extends GetxController {
 
     if (searchQuery.isNotEmpty) {
       currentList = currentList.where((product) {
-        String name = product["title"].toString().toLowerCase();
+
+//title
+        String name = product["name"].toString().toLowerCase();
+
 
         return name.startsWith(searchQuery.toLowerCase());
       }).toList();

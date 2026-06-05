@@ -7,6 +7,9 @@ class MyColor {
   static Color secondTextColor = Color(0xffA8A29E);
   static Color ThirdTextColor = Color(0xffFFFFFF);
   static Color CardColor = Color(0xff171717);
+  static Color CardColorForPalyMusic = Color(0xff1C1917);
+  static Color CardColorForLearnMusic = Color(0xff23201D);
+
   static Color colorForBackGroundSellInDark = Color.fromARGB(
     255,
     0,

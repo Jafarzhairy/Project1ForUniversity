@@ -39,7 +39,7 @@ class _MyinfoinsellpageState extends State<Myinfoinsellpage> {
           borderRadius: BorderRadius.all(Radius.circular(12.r)),
         ),
         child: Container(
-          margin: EdgeInsets.only(top: 15.h, left: 25.w),
+          margin: EdgeInsets.only(top: 15.h, left: 25.w, right: 25.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
