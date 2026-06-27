@@ -127,7 +127,8 @@ class _ShopState extends State<Shop> {
                             audioPath: product["audio"],
                             listOfImage: product["image"],
                             isFavorite: product["is_favorite"],
-                            id: product['id'],
+                            id: product['id'], nameOwner: product["owner_name"], description: product["description"], videoPath: product["video"],
+                            
                           ),
                         );
                       },

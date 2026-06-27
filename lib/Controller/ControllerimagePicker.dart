@@ -9,12 +9,14 @@ class ControllerimagePicker extends GetxController {
   // removed redundant field; use getters below that safely return names
   // المصفوفة اللي رح تحفظ الصور (استخدمنا RxList عشان تتحدث الشاشة تلقائياً)
   RxList<File> selectedImages = <File>[].obs;
-  File? get imageName1 => selectedImages.isNotEmpty ? selectedImages[0] : null;
+  // الصورة الأولى (موجودة إذا كان طول المصفوفة أكبر من 0)
+  File? get imageName1 => selectedImages.length > 0 ? selectedImages[0] : null;
 
-   File? get imageName2 => selectedImages.isNotEmpty ? selectedImages [1] : null;
+  // الصورة الثانية (موجودة فقط إذا كان طول المصفوفة أكبر من 1)
+  File? get imageName2 => selectedImages.length > 1 ? selectedImages[1] : null;
 
- File? get imageName3 => selectedImages.isNotEmpty ? selectedImages[2] : null;
-
+  // الصورة الثالثة (موجودة فقط إذا كان طول المصفوفة أكبر من 2)
+  File? get imageName3 => selectedImages.length > 2 ? selectedImages[2] : null;
   // دالة لفتح الخيارات (مفصولة تماماً عن الـ UI)
   void showImagePickerOptions() {
     // فتح القائمة من الأسفل باستخدام GetX
@@ -82,7 +84,7 @@ class ControllerimagePicker extends GetxController {
 
     if (galleryImages.isNotEmpty) {
       for (var img in galleryImages.take(remainingSlots)) {
-        if (img != null) selectedImages.add(File(img.path));
+        selectedImages.add(File(img.path));
       }
     }
   }

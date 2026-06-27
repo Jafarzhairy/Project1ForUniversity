@@ -17,17 +17,6 @@ class Favorite extends StatefulWidget {
 
 class _FavoriteState extends State<Favorite> {
   ControllerAPI controllerAPI = Get.find<ControllerAPI>();
-  @override
-  initState() {
-    fetchfavorites();
-    super.initState();
-  }
-
-  void fetchfavorites() async {
-    await controllerAPI.apiForShop();
-    await controllerAPI.getFavourits(); // ضفنا await هون ليتأكد إنه جاب الداتا
-    // شلنا الـ setState لأنو الـ update() جوا الكونترولر رح تتكفل بكل شي
-  }
 
   @override
   Widget build(BuildContext context) {

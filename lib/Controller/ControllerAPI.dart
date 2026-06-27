@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:ouron/Components/URLFromBackEnd.dart';
 import 'package:ouron/Controller/ShopController.dart';
@@ -12,12 +13,15 @@ class ControllerAPI extends GetxController {
   String imagePersonal = "";
   var title = "";
   String? token = "";
+  String tokenAG = "";
   bool isFavorite = false;
   bool isLoadingForCart = true;
   List<dynamic> productsList = [];
   List<dynamic> favoritsList = [];
   List<dynamic> cartList = [];
   double totalPriceForCart = 0;
+  bool ifYouHaveAccountWithGoogle = false;
+
   Future<void> apiForLogIn({
     required TextEditingController email,
     required TextEditingController password,
@@ -57,7 +61,11 @@ class ControllerAPI extends GetxController {
 
   //For shop
   Future<void> apiForShop() async {
-    token = Shared_Pred.getStringData(key: "token");
+    token =
+        (Shared_Pred.getStringData(key: "token") == null ||
+            Shared_Pred.getStringData(key: "token") == "")
+        ? (Shared_Pred.getStringData(key: "tokenAG"))
+        : Shared_Pred.getStringData(key: "token");
 
     try {
       var respone = await http.get(
@@ -103,7 +111,11 @@ class ControllerAPI extends GetxController {
     required int announcement,
     required int repricing,
   }) async {
-    token = Shared_Pred.getStringData(key: "token");
+    print(announcement);
+    print(repricing);
+    // token = (Shared_Pred.getStringData(key: "token") == null)
+    //     ? (Shared_Pred.getStringData(key: "tokenAG"))
+    //     : Shared_Pred.getStringData(key: "token");
     try {
       var request = http.MultipartRequest(
         'POST',
@@ -171,9 +183,11 @@ class ControllerAPI extends GetxController {
         if (Get.isRegistered<ShopController>()) {
           Get.find<ShopController>().fetchDataAndShow();
         }
+        await apiForShop();
       } else {
         // حالة الفشل
         final Map<String, dynamic> data = jsonDecode(response.body);
+        print(data["message"]);
         Get.snackbar(
           "Error",
           data["message"] ?? "حدث خطأ غير معروف",
@@ -279,8 +293,12 @@ class ControllerAPI extends GetxController {
   }
 
   Future<void> viewCart() async {
-    isLoadingForCart = true;
-    update();
+    // isLoadingForCart = true;
+    token =
+        (Shared_Pred.getStringData(key: "token") == null ||
+            Shared_Pred.getStringData(key: "token") == "")
+        ? (Shared_Pred.getStringData(key: "tokenAG"))
+        : Shared_Pred.getStringData(key: "token");
     try {
       var res = await http.get(
         Uri.parse("$urlForBack/Cart/view"),
@@ -317,7 +335,6 @@ class ControllerAPI extends GetxController {
 
   Future<void> deleteItem(List<dynamic> id) async {
     try {
-      print("ID to delete: $id");
       var response = await http.delete(
         Uri.parse("$urlForBack/Cart/delete"),
         headers: {
@@ -356,5 +373,306 @@ class ControllerAPI extends GetxController {
 
     // لتحديث الواجهات
     update();
+  }
+
+  // 1. التعريف بالطريقة الحديثة (الإصدار 7.0+)
+  final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+
+  // 2. دالة التهيئة (Initialization) يجب استدعاؤها أولاً
+  Future<void> initGoogleAuth() async {
+    await _googleSignIn.initialize(
+      serverClientId:
+          "698229233381-g4qg2tuifeccohnh2msq1e7hqo42khns.apps.googleusercontent.com",
+    );
+  }
+
+  // 3. دالة تسجيل الدخول الأساسية
+  Future<void> loginWithGoogle() async {
+    try {
+      // يجب استدعاء التهيئة أولاً قبل أي شيء
+      await initGoogleAuth();
+
+      // التحديث الجديد: استخدام authenticate() لفتح نافذة جوجل للمستخدم
+      final GoogleSignInAccount? googleUser = await _googleSignIn.authenticate(
+        scopeHint: ['email', 'profile'],
+      );
+
+      // إذا قام المستخدم بالضغط خارج النافذة
+      if (googleUser == null) {
+        print('تم إلغاء تسجيل الدخول');
+        return;
+      }
+
+      // --- التحديث الجديد: جلب التوكن عبر authorizationClient ---
+      final authClient = await googleUser.authorizationClient.authorizeScopes([
+        'email',
+        'profile',
+      ]);
+
+      final String providerToken = authClient.accessToken;
+      // ---------------------------------------------------------
+
+      // if (providerToken == null) {
+      //   print('فشل الحصول على التوكن من جوجل');
+      //   Get.snackbar(
+      //     "Error",
+      //     "فشل الحصول على مصادقة جوجل",
+      //     backgroundColor: Colors.red,
+      //     colorText: Colors.white,
+      //   );
+      //   return;
+      // }
+
+      // 4. إرسال التوكن إلى سيرفر لارفيل
+      // ملاحظة: استبدل الرابط أدناه بالرابط الخاص بك أو بمتغير urlForBack
+      print("object**************************************************");
+      final Uri apiUrl = Uri.parse('$urlForBack/auth/google');
+
+      var response = await http.post(
+        apiUrl,
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode({'provider_token': providerToken}),
+      );
+
+      final Map<String, dynamic> responseData = jsonDecode(response.body);
+
+      // 5. معالجة الاستجابة القادمة من الباك إند
+      if (response.statusCode == 200) {
+        tokenAG = responseData['token'];
+        Shared_Pred.setStringData(key: 'tokenAG', value: tokenAG);
+        // حفظ التوكن في الذاكرة
+        // حالة النجاح
+        // String sanctumToken = responseData['token'];//
+
+        // هنا تضع كود حفظ التوكن في الجهاز حسب طريقتك
+        // Shared_Pred.setStringData(key: 'token', value: sanctumToken);
+        // token = sanctumToken;
+
+        print('تم الدخول بحساب جوجل بنجاح!');
+
+        Get.snackbar(
+          backgroundColor: const Color.fromARGB(255, 27, 47, 4),
+          "",
+          "",
+          titleText: Text("Success ", style: TextStyle(color: Colors.white)),
+          messageText: Text(
+            "Welcome with us ",
+            style: TextStyle(
+              color: const Color.fromARGB(31, 0, 0, 0),
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        );
+        Get.offAllNamed("/MainScreen");
+        // التوجيه للشاشة الرئيسية
+      } else if (response.statusCode == 403) {
+        // حالة الحساب قيد المراجعة أو معطل
+        print('حالة الحساب: ${responseData['message']}');
+        Get.snackbar(
+          "تنبيه",
+          responseData['message'] ?? "الحساب قيد المراجعة",
+          backgroundColor: const Color.fromARGB(255, 158, 170, 51),
+          colorText: Colors.white,
+        );
+        await _googleSignIn.signOut();
+      } else {
+        // أي خطأ آخر من السيرفر
+        print('خطأ من السيرفر: ${responseData['message']}');
+        Get.snackbar(
+          "Error",
+          responseData['message'] ?? "حدث خطأ أثناء تسجيل الدخول",
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+        await _googleSignIn.signOut();
+      }
+    } catch (e) {
+      print('حدث خطأ غير متوقع: $e');
+
+      String errorString = e.toString().toLowerCase();
+
+      // فحص الإلغاء (تم إصلاح خطأ الـ  هنا)
+      if (errorString.contains('cancel') ||
+          errorString.contains('12501') ||
+          errorString.contains('sign_in_canceled') ||
+          errorString.contains('interrupted')) {
+        print("المستخدم ألغى العملية بنفسه، لا داعي لإظهار خطأ.");
+      } else {
+        Get.snackbar(
+          "تنبيه",
+          "حدث خطأ أثناء الاتصال بجوجل",
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+      }
+    }
+
+    // لتحديث الواجهات إن لزم الأمر
+    update();
+  }
+
+  Future<void> createWithGoogle() async {
+    try {
+      // يجب استدعاء التهيئة أولاً قبل أي شيء
+      await initGoogleAuth();
+
+      // التحديث الجديد: استخدام authenticate() لفتح نافذة جوجل للمستخدم
+      final GoogleSignInAccount? googleUser = await _googleSignIn.authenticate(
+        scopeHint: ['email', 'profile'],
+      );
+
+      // إذا قام المستخدم بالضغط خارج النافذة
+      if (googleUser == null) {
+        print('تم إلغاء تسجيل الدخول');
+        return;
+      }
+
+      // --- التحديث الجديد: جلب التوكن عبر authorizationClient ---
+      final authClient = await googleUser.authorizationClient.authorizeScopes([
+        'email',
+        'profile',
+      ]);
+
+      final String providerToken = authClient.accessToken;
+      // ---------------------------------------------------------
+
+      // if (providerToken == null) {
+      //   print('فشل الحصول على التوكن من جوجل');
+      //   Get.snackbar(
+      //     "Error",
+      //     "فشل الحصول على مصادقة جوجل",
+      //     backgroundColor: Colors.red,
+      //     colorText: Colors.white,
+      //   );
+      //   return;
+      // }
+
+      // 4. إرسال التوكن إلى سيرفر لارفيل
+      // ملاحظة: استبدل الرابط أدناه بالرابط الخاص بك أو بمتغير urlForBack
+      print("object**************************************************");
+      final Uri apiUrl = Uri.parse('$urlForBack/auth/google');
+
+      var response = await http.post(
+        apiUrl,
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode({'provider_token': providerToken}),
+      );
+
+      final Map<String, dynamic> responseData = jsonDecode(response.body);
+
+      // 5. معالجة الاستجابة القادمة من الباك إند
+      if (response.statusCode == 200) {
+        tokenAG = responseData['token'];
+        Shared_Pred.setStringData(key: 'tokenAG', value: tokenAG);
+        // حفظ التوكن في الذاكرة
+        // حالة النجاح
+        // String sanctumToken = responseData['token'];//
+
+        // هنا تضع كود حفظ التوكن في الجهاز حسب طريقتك
+        // Shared_Pred.setStringData(key: 'token', value: sanctumToken);
+        // token = sanctumToken;
+
+        print('تم الدخول بحساب جوجل بنجاح!');
+        Get.snackbar(
+          duration: Duration(seconds: 2),
+          "",
+          "",
+          titleText: Text("Success ", style: TextStyle(color: Colors.white)),
+          messageText: Text(
+            "You have an account right now only sign in ",
+            style: TextStyle(
+              color: const Color.fromARGB(31, 0, 0, 0),
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          backgroundColor: const Color.fromARGB(255, 98, 155, 33),
+        );
+        Get.offAllNamed("/Login");
+        // التوجيه للشاشة الرئيسية
+      } else if (response.statusCode == 403) {
+        // حالة الحساب قيد المراجعة أو معطل
+        print('حالة الحساب: ${responseData['message']}');
+        Get.snackbar(
+          "تنبيه",
+          responseData['message'] ?? "الحساب قيد المراجعة",
+          backgroundColor: const Color.fromARGB(255, 158, 170, 51),
+          colorText: Colors.white,
+        );
+        await _googleSignIn.signOut();
+      } else {
+        // أي خطأ آخر من السيرفر
+        print('خطأ من السيرفر: ${responseData['message']}');
+        Get.snackbar(
+          "Error",
+          responseData['message'] ?? "حدث خطأ أثناء تسجيل الدخول",
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+        await _googleSignIn.signOut();
+      }
+    } catch (e) {
+      print('حدث خطأ غير متوقع: $e');
+
+      String errorString = e.toString().toLowerCase();
+
+      // فحص الإلغاء (تم إصلاح خطأ الـ  هنا)
+      if (errorString.contains('cancel') ||
+          errorString.contains('12501') ||
+          errorString.contains('sign_in_canceled') ||
+          errorString.contains('interrupted')) {
+        print("المستخدم ألغى العملية بنفسه، لا داعي لإظهار خطأ.");
+      } else {
+        Get.snackbar(
+          "تنبيه",
+          "حدث خطأ أثناء الاتصال بجوجل",
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+      }
+    }
+
+    // لتحديث الواجهات إن لزم الأمر
+    update();
+  }
+
+  Future<void> buyCart() async {
+    try {
+      var res = await http.post(
+        Uri.parse("$urlForBack/Cart/checkout"),
+        headers: {
+          "Authorization": "Bearer $token",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+      );
+      if (res.statusCode == 200) {
+        await viewCart();
+        Get.snackbar(
+          duration: Duration(seconds: 2),
+          "",
+          "",
+          titleText: Text("Success ", style: TextStyle(color: Colors.white)),
+          messageText: Text(
+            "Buying successfuly you can tracing it form Orders ",
+            style: TextStyle(
+              color: const Color.fromARGB(31, 0, 0, 0),
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          backgroundColor: const Color.fromARGB(255, 98, 155, 33),
+        );
+      }
+    } catch (e) {
+      print(e.toString());
+    }
   }
 }

@@ -3,18 +3,15 @@ import 'package:get/get.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyDrawer.dart';
 import 'package:ouron/Components/appBar.dart';
-import 'package:ouron/view/Favorite.dart';
-import 'package:ouron/view/Shop.dart';
-import 'package:ouron/view/Learn.dart';
-import 'package:ouron/view/Rental.dart';
-import 'package:ouron/view/Sell.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
+
 
 class MainForInstructions extends StatelessWidget {
   MainForInstructions({super.key});
 
   // متحكم الصفحات
   final PageController pageController = PageController();
-
+  ControllerAPI controllerAPI = Get.find<ControllerAPI>();
   // متحكم محلي بسيط لمعرفة الصفحة الحالية وتغيير لون النقاط
   final RxInt currentIndex = 0.obs;
 
@@ -58,9 +55,12 @@ class MainForInstructions extends StatelessWidget {
             PageView(
               controller: pageController,
               physics: const BouncingScrollPhysics(),
-              onPageChanged: (index) {
+              onPageChanged: (index) async {
                 // تحديث رقم الصفحة مباشرة
                 currentIndex.value = index;
+                if ( currentIndex.value == 4) {
+                  await controllerAPI.getFavourits();
+                }
               },
               children: pages,
             ),

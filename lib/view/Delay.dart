@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:ouron/view/Log_In.dart';
 
 class Delay extends StatefulWidget {
   const Delay({super.key});
@@ -61,8 +63,12 @@ class _DelayState extends State<Delay> with TickerProviderStateMixin {
 
   void delay() async {
     await Future.delayed(Duration(seconds: 4), () {
-      Get.offAllNamed("/Login");
-    });
+      Get.offAll(
+        () => Log_In(),
+        transition: Transition.rightToLeft, // نوع الحركة (مثلاً ظهور تدريجي)
+        duration: const Duration(seconds: 2),
+      );
+    }); // بعد 4 ثواني، انتقل لصفحة Log_In
   }
 
   @override

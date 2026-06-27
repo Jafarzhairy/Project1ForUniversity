@@ -4,26 +4,27 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 // import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import 'package:get/state_manager.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Components/secureTextForm.dart';
 import 'package:ouron/Components/textFormField.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/Controller/ControllerimagePicker.dart';
 import 'package:ouron/Controller/Register_Controller.dart';
+import 'package:ouron/view/Log_In.dart';
 import 'package:ouron/view/Rental.dart';
 import 'package:ouron/view/Sell.dart';
-
-
-RegisterController registerController = Get.put(RegisterController());
-ControllerimagePicker controllerimagePicker = Get.put(ControllerimagePicker());
 
 class Register extends StatelessWidget {
   const Register({super.key});
 
   @override
   Widget build(BuildContext context) {
+    RegisterController registerController = Get.put(RegisterController());
+    ControllerAPI controllerAPI = Get.find<ControllerAPI>();
     final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: MyColor.mainColor,
@@ -94,25 +95,18 @@ class Register extends StatelessWidget {
                   ),
                 ),
                 GetBuilder<RegisterController>(
-                  init: RegisterController(),
-                  builder: (RegisterController) {
-                    return Container(
-                      margin: EdgeInsets.only(
-                        top: 8.h,
-                        left: 30.w,
-                        right: 30.w,
-                      ),
-                      child: textFormField(
-                        hint: "ADAM SMITH",
-                        controller: RegisterController.controllerFullName,
-                        key1: RegisterController.keyFullName,
-                        fontSize: 14.sp,
-                        height: 58.h,
-                        width: 326.w,
-                        color: MyColor.secondTextColor,
-                      ),
-                    );
-                  },
+                  builder: (controller) => Container(
+                    margin: EdgeInsets.only(top: 8.h, left: 30.w, right: 30.w),
+                    child: textFormField(
+                      hint: "ADAM SMITH",
+                      controller: controller.controllerFullName,
+                      key1: controller.keyFullName,
+                      fontSize: 14.sp,
+                      height: 58.h,
+                      width: 326.w,
+                      color: MyColor.secondTextColor,
+                    ),
+                  ),
                 ),
 
                 Container(
@@ -127,25 +121,18 @@ class Register extends StatelessWidget {
                   ),
                 ),
                 GetBuilder<RegisterController>(
-                  init: RegisterController(),
-                  builder: (RegisterController) {
-                    return Container(
-                      margin: EdgeInsets.only(
-                        top: 8.h,
-                        left: 30.w,
-                        right: 30.w,
-                      ),
-                      child: textFormField(
-                        hint: "maestro@symphony.com",
-                        controller: RegisterController.controllerEmail,
-                        key1: RegisterController.keyEmail,
-                        fontSize: 14.sp,
-                        height: 58.h,
-                        width: 326.w,
-                        color: MyColor.secondTextColor,
-                      ),
-                    );
-                  },
+                  builder: (controller) => Container(
+                    margin: EdgeInsets.only(top: 8.h, left: 30.w, right: 30.w),
+                    child: textFormField(
+                      hint: "maestro@symphony.com",
+                      controller: controller.controllerEmail,
+                      key1: controller.keyEmail,
+                      fontSize: 14.sp,
+                      height: 58.h,
+                      width: 326.w,
+                      color: MyColor.secondTextColor,
+                    ),
+                  ),
                 ),
 
                 Container(
@@ -160,157 +147,73 @@ class Register extends StatelessWidget {
                   ),
                 ),
                 GetBuilder<RegisterController>(
-                  init: RegisterController(),
-                  builder: (RegisterController) {
-                    return Container(
-                      margin: EdgeInsets.only(
-                        top: 8.h,
-                        left: 30.w,
-                        right: 30.w,
-                      ),
-                      child: SecureTextForm(
-                        hint: "* * * * * * * * * * *",
-                        controller: RegisterController.controllerPassword,
-                        key1: RegisterController.keyPassword,
-                        fontSize: 14.sp,
-                        height: 58.h,
-                        width: 326.w,
-                      ),
-                    );
-                  },
-                ),
-
-                GetBuilder<ControllerimagePicker>(
-                  init: ControllerimagePicker(),
                   builder: (controller) => Container(
-                    margin: EdgeInsets.only(top: 10.h, left: 24.w, right: 24.w),
-                    child: TextButton(
-                      onPressed: () {
-                        if (controller.selectedImages.length >= 2) {
-                          Get.snackbar(
-                            "Limit Reached",
-                            "You can only select up to 2 images.",
-                            backgroundColor: Colors.redAccent,
-                            colorText: Colors.white,
-                          );
-                          return;
-                        }
-                        controller.showImagePickerOptions();
-                      },
-                      child: MyText(
-                        yourtext:
-                            'Add a personal photo and a photo of your ID card',
-                        fontFamily: 'Manrope',
-                        fontStyle: FontStyle.normal,
-                        textColor: MyColor.darkMode,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.normal,
-                      ),
+                    margin: EdgeInsets.only(top: 8.h, left: 30.w, right: 30.w),
+                    child: SecureTextForm(
+                      hint: "* * * * * * * * * * *",
+                      controller: registerController.controllerPassword,
+                      key1: registerController.keyPassword,
+                      fontSize: 14.sp,
+                      height: 58.h,
+                      width: 326.w,
                     ),
                   ),
                 ),
 
-                Container(
-                  margin: EdgeInsets.only(top: 8.h, left: 24.w, right: 24.w),
-                  child: Obx(() {
-                    if (imageController.selectedImages.isEmpty) {
-                      return SizedBox.shrink();
-                    }
-
-                    return Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: List.generate(
-                        imageController.selectedImages.length,
-                        (index) {
-                          return Stack(
-                            children: [
-                              // الصورة
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.file(
-                                  imageController.selectedImages[index],
-                                  height: 80,
-                                  width: 80,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                              // زر الحذف الصغير فوق الصورة (عشان يقدر يغير رأيه)
-                              Positioned(
-                                top: -5,
-                                right: -5,
-                                child: IconButton(
-                                  icon: Icon(Icons.cancel, color: Colors.red),
-                                  onPressed: () {
-                                    imageController.removeImage(index);
-                                  },
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                    );
-                  }),
-                ),
-
                 GetBuilder<RegisterController>(
-                  init: RegisterController(),
-                  builder: (RegisterController) {
-                    return Container(
-                      margin: EdgeInsets.only(left: 24.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Checkbox(
-                            activeColor: MyColor.darkMode,
-                            value: RegisterController.RulesChecked,
-                            onChanged: (value) {
-                              RegisterController.onRulesCheckedChanged(value);
-                            },
-                          ),
-                          MyText(
-                            yourtext: "I agree to the",
+                  builder: (controller) => Container(
+                    margin: EdgeInsets.only(left: 24.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Checkbox(
+                          activeColor: MyColor.darkMode,
+                          value: controller.RulesChecked,
+                          onChanged: (value) {
+                            controller.onRulesCheckedChanged(value);
+                          },
+                        ),
+                        MyText(
+                          yourtext: "I agree to the",
+                          fontFamily: "Manrope",
+                          fontStyle: FontStyle.normal,
+                          textColor: MyColor.secondTextColor,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.normal,
+                        ),
+                        TextButton(
+                          onPressed: () {},
+                          child: MyText(
+                            yourtext: "Terms of Service",
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
-                            textColor: MyColor.secondTextColor,
+                            textColor: MyColor.darkMode,
                             fontSize: 12.sp,
                             fontWeight: FontWeight.normal,
                           ),
-                          TextButton(
-                            onPressed: () {},
-                            child: MyText(
-                              yourtext: "Terms of Service",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor.darkMode,
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ),
-                          MyText(
-                            yourtext: "and",
+                        ),
+                        MyText(
+                          yourtext: "and",
+                          fontFamily: "Manrope",
+                          fontStyle: FontStyle.normal,
+                          textColor: MyColor.secondTextColor,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.normal,
+                        ),
+                        TextButton(
+                          onPressed: () {},
+                          child: MyText(
+                            yourtext: "Privacy Policy",
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
-                            textColor: MyColor.secondTextColor,
+                            textColor: MyColor.darkMode,
                             fontSize: 12.sp,
                             fontWeight: FontWeight.normal,
                           ),
-                          TextButton(
-                            onPressed: () {},
-                            child: MyText(
-                              yourtext: "Privacy Policy",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor.darkMode,
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
 
                 Container(
@@ -323,13 +226,11 @@ class Register extends StatelessWidget {
                     textsize: 14.sp,
                     BorderColor: MyColor.darkMode,
                     textcolor: MyColor.ThirdTextColor,
-                    onPressed: () {
+                    onPressed: () async {
                       if (!registerController.RulesChecked ||
-                          controllerimagePicker.selectedImages.isEmpty ||
                           registerController.controllerFullName.text.isEmpty ||
                           registerController.controllerEmail.text.isEmpty ||
-                          registerController.controllerPassword.text.isEmpty ||
-                          controllerimagePicker.selectedImages.length < 2) {
+                          registerController.controllerPassword.text.isEmpty) {
                         Get.snackbar(
                           "Incomplete Information",
                           "Please fill in all required fields and agree to the terms to create an account.",
@@ -338,15 +239,103 @@ class Register extends StatelessWidget {
                         );
                         return;
                       } else {
-                        registerController.RegisterApi(
-                          image1:
-                              controllerimagePicker.selectedImages.isNotEmpty
-                              ? controllerimagePicker.selectedImages[0]
-                              : null,
-                          image2: controllerimagePicker.selectedImages[1],
+                        print(
+                          "*******************************************************************",
                         );
+                        await registerController.registerApi();
                       }
                     },
+                  ),
+                ),
+                Container(
+                  height: 50.h,
+                  width: 326.w,
+                  margin: EdgeInsets.only(left: 33.w, top: 20.h, right: 33.w),
+                  decoration: BoxDecoration(
+                    color: Color(0xffD8D0C8).withOpacity(0.2),
+                    borderRadius: BorderRadius.all(Radius.circular(8).r),
+                  ),
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        top: 15.h,
+                        left: 40.w,
+                        child: Container(
+                          //margin: EdgeInsets.only(left: 60.w),
+                          height: 20.h,
+                          width: 20.w,
+                          child: Image.asset("images/Vector@3x.png"),
+                        ),
+                      ),
+                      SizedBox(width: 12.w),
+                      Positioned(
+                        top: 12.h,
+                        left: 80.w,
+                        child: Container(
+                          margin: EdgeInsets.only(top: 2.h),
+                          child: MyText(
+                            yourtext: "Create Account with Apple",
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: Color(0xffFAF5EE),
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight(1),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    controllerAPI.createWithGoogle();
+                  },
+                  child: Container(
+                    height: 50.h,
+                    width: 326.w,
+                    margin: EdgeInsets.only(left: 33.w, top: 12.h, right: 33.w),
+                    decoration: BoxDecoration(
+                      color: Color(0xffD8D0C8).withOpacity(0.2),
+                      borderRadius: BorderRadius.all(Radius.circular(8.r)),
+                    ),
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          top: 15.h,
+                          left: 40.w,
+                          child: Container(
+                            //  margin: EdgeInsets.only(left: 60.w),
+                            height: 20.h,
+                            width: 20.w,
+                            child: ClipRRect(
+                              borderRadius: BorderRadiusGeometry.all(
+                                Radius.circular(60.r),
+                              ),
+                              child: Image.asset(
+                                "images/Gemini_Generated_Image_lslunelslunelslu.png",
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 12.w),
+                        Positioned(
+                          top: 10.h,
+                          left: 80.w,
+                          child: Container(
+                            margin: EdgeInsets.only(top: 2.h),
+                            child: MyText(
+                              yourtext: "Create Account with Google",
+                              fontFamily: "Manrope",
+                              fontStyle: FontStyle.normal,
+                              textColor: Color(0xffFAF5EE),
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight(1),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
 
@@ -366,7 +355,12 @@ class Register extends StatelessWidget {
                       ),
                       TextButton(
                         onPressed: () {
-                          Get.offNamed("/Login");
+                          Get.offAll(
+                            () => Log_In(),
+                            transition: Transition
+                                .fadeIn, // نوع الحركة (مثلاً ظهور تدريجي)
+                            duration: const Duration(milliseconds: 500),
+                          );
                         },
                         child: MyText(
                           yourtext: "Sign In",

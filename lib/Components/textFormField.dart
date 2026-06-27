@@ -34,15 +34,12 @@ class textFormField extends StatelessWidget {
           expands: false,
           maxLines: 6,
           textAlignVertical: TextAlignVertical.center,
-          style: TextStyle(
-            color: Colors.white, 
-            fontSize: 16,
-          ),
+          style: TextStyle(color: Colors.white, fontSize: 16),
           controller: controller,
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.all(Radius.circular(8)),
-              borderSide: BorderSide(color: Color(0xff44403C)),
+              borderSide: BorderSide(color: Color(0xffD4AF37)),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.all(Radius.circular(8)),

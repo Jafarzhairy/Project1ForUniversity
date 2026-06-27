@@ -13,6 +13,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:get/get.dart';
 import 'package:ouron/view/MainScreen.dart';
 import 'package:ouron/view/Register.dart';
+import 'package:ouron/view/Sell.dart';
 
 class Log_In extends StatefulWidget {
   static bool loading = true;
@@ -32,7 +33,7 @@ class _Log_InState extends State<Log_In> {
   ControllerAPI apiforlogin = Get.put(ControllerAPI());
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) {  ControllerAPI controllerAPI = Get.find<ControllerAPI>();
     final screenHeight = MediaQuery.of(context).size.height;
     final screenW = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -171,7 +172,7 @@ class _Log_InState extends State<Log_In> {
                           child: Row(
                             children: [
                               MyText(
-                                yourtext: "EMAIL ADDRESS",
+                                yourtext: "Password",
                                 fontFamily: "Manrope",
                                 fontStyle: FontStyle.normal,
                                 textColor: Color(0xffCEC6BE),
@@ -189,7 +190,7 @@ class _Log_InState extends State<Log_In> {
                             right: 33.w,
                           ),
                           child: SecureTextForm(
-                            hint: 'name@example.com',
+                            hint: 'Enter Password',
                             controller: controllerPassword,
                             key1: keyPassword,
                             fontSize: 16.sp,
@@ -215,10 +216,44 @@ class _Log_InState extends State<Log_In> {
                         ),
 
                         InkWell(
-                          onTap: () => apiforlogin.apiForLogIn(
-                            email: controllerEmail,
-                            password: controllerPassword,
-                          ),
+                          onTap: () {
+                            bool check = true;
+                            String message = "";
+                            if (controllerEmail.text.isEmpty) {
+                              check = false;
+                              message = "please fill of Email field";
+                            } else if (controllerPassword.text.isEmpty) {
+                              check = false;
+                              message = "please fill of Password field";
+                            }
+                            if (check) {
+                              apiforlogin.apiForLogIn(
+                                email: controllerEmail,
+                                password: controllerPassword,
+                              );
+                            } else {
+                              Get.snackbar(
+                                "Error",
+                                message,
+                                titleText: Text(
+                                  "Error",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                messageText: Text(
+                                  message,
+                                  style: TextStyle(
+                                    color: const Color.fromARGB(255, 0, 0, 0),
+                                  ),
+                                ),
+                                backgroundColor: const Color.fromARGB(
+                                  255,
+                                  225,
+                                  77,
+                                  77,
+                                ),
+                              );
+                            }
+                          },
                           child: Container(
                             margin: EdgeInsets.only(
                               left: 33.w,
@@ -321,57 +356,62 @@ class _Log_InState extends State<Log_In> {
                             ],
                           ),
                         ),
-                        Container(
-                          height: 50.h,
-                          width: 276.w,
-                          margin: EdgeInsets.only(
-                            left: 33.w,
-                            top: 12.h,
-                            right: 33.w,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Color(0xffD8D0C8).withOpacity(0.2),
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(8.r),
+                        InkWell(
+                          onTap: () async {
+                            await controllerAPI.loginWithGoogle();
+                          },
+                          child: Container(
+                            height: 50.h,
+                            width: 276.w,
+                            margin: EdgeInsets.only(
+                              left: 33.w,
+                              top: 12.h,
+                              right: 33.w,
                             ),
-                          ),
-                          child: Stack(
-                            children: [
-                              Positioned(
-                                top: 15.h,
-                                left: 60.w,
-                                child: Container(
-                                  //  margin: EdgeInsets.only(left: 60.w),
-                                  height: 20.h,
-                                  width: 20.w,
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadiusGeometry.all(
-                                      Radius.circular(60.r),
-                                    ),
-                                    child: Image.asset(
-                                      "images/Gemini_Generated_Image_lslunelslunelslu.png",
-                                      fit: BoxFit.cover,
+                            decoration: BoxDecoration(
+                              color: Color(0xffD8D0C8).withOpacity(0.2),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(8.r),
+                              ),
+                            ),
+                            child: Stack(
+                              children: [
+                                Positioned(
+                                  top: 15.h,
+                                  left: 60.w,
+                                  child: Container(
+                                    //  margin: EdgeInsets.only(left: 60.w),
+                                    height: 20.h,
+                                    width: 20.w,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadiusGeometry.all(
+                                        Radius.circular(60.r),
+                                      ),
+                                      child: Image.asset(
+                                        "images/Gemini_Generated_Image_lslunelslunelslu.png",
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              SizedBox(width: 12.w),
-                              Positioned(
-                                top: 10.h,
-                                left: 100.w,
-                                child: Container(
-                                  margin: EdgeInsets.only(top: 2.h),
-                                  child: MyText(
-                                    yourtext: "Sign in with Google",
-                                    fontFamily: "Manrope",
-                                    fontStyle: FontStyle.normal,
-                                    textColor: Color(0xffFAF5EE),
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight(1),
+                                SizedBox(width: 12.w),
+                                Positioned(
+                                  top: 10.h,
+                                  left: 100.w,
+                                  child: Container(
+                                    margin: EdgeInsets.only(top: 2.h),
+                                    child: MyText(
+                                      yourtext: "Sign in with Google",
+                                      fontFamily: "Manrope",
+                                      fontStyle: FontStyle.normal,
+                                      textColor: Color(0xffFAF5EE),
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight(1),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -393,7 +433,12 @@ class _Log_InState extends State<Log_In> {
                       ),
                       SizedBox(width: 10.w),
                       InkWell(
-                        onTap: () => Get.offAllNamed("/Regist"),
+                        onTap: () => Get.offAll(
+                          () => Register(),
+                          transition: Transition
+                              .fadeIn, // نوع الحركة (مثلاً ظهور تدريجي)
+                          duration: const Duration(milliseconds: 500),
+                        ),
                         child: MyText(
                           yourtext: "Sign Up ",
                           fontFamily: "Manrope",

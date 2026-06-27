@@ -1,17 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
+import 'package:ouron/Controller/DisplayVideoController.dart';
+import 'package:ouron/Controller/VideoController.dart';
+import 'package:ouron/view/DisplayVideoWidget.dart';
 import 'package:ouron/view/SellerProfile.dart';
+import 'package:video_player/video_player.dart';
 
 class Shopdetails extends StatelessWidget {
-  const Shopdetails({super.key});
+  final String title;
+  final String nameOfOwner;
+  final double price;
+  final String description;
+  final String video;
+  final String image;
+
+  const Shopdetails({
+    super.key,
+    required this.title,
+    required this.nameOfOwner,
+    required this.price,
+    required this.description,
+    required this.video, required this.image,
+  });
 
   @override
   Widget build(BuildContext context) {
+    // VideoController controller = Get.put(VideoController());
     return SafeArea(
       child: Scaffold(
         bottomNavigationBar: NavigationBarTheme(
@@ -55,16 +76,6 @@ class Shopdetails extends StatelessWidget {
         backgroundColor: MyColor.mainColor,
 
         appBar: AppBar(
-          actions: [
-            Container(
-              margin: EdgeInsets.only(right: 8.w, left: 8.w),
-              child: IconButton(
-                onPressed: () {},
-                icon: Icon(Icons.favorite_border),
-                iconSize: 24.r,
-              ),
-            ),
-          ],
           iconTheme: IconThemeData(color: MyColor.darkMode, size: 20.sp),
           shadowColor: MyColor.darkMode,
           backgroundColor: MyColor.mainColor,
@@ -89,8 +100,8 @@ class Shopdetails extends StatelessWidget {
                         height: 530.h,
                         width: 390.w,
                         decoration: BoxDecoration(color: Colors.grey),
-                        child: Image.asset(
-                          "images/Screenshot 2026-04-16 121622.png",
+                        child: Image.network(
+                          image,
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -138,7 +149,7 @@ class Shopdetails extends StatelessWidget {
                           width: 320.w,
                           height: 140.h,
                           child: MyText(
-                            yourtext: "Italian Master Cello",
+                            yourtext: title,
                             fontFamily: "EBGaramond",
                             fontStyle: FontStyle.normal,
                             textColor: MyColor.ThirdTextColor,
@@ -169,7 +180,7 @@ class Shopdetails extends StatelessWidget {
                         },
                         child: Container(
                           child: MyText(
-                            yourtext: "SHARA MUSIC",
+                            yourtext: nameOfOwner,
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
                             textColor: MyColor.darkMode,
@@ -198,7 +209,7 @@ class Shopdetails extends StatelessWidget {
                     margin: EdgeInsets.only(left: 24.w),
 
                     child: MyText(
-                      yourtext: "\$ 4,250.00",
+                      yourtext: "\$ $price",
                       fontFamily: "Mnrope",
                       fontStyle: FontStyle.normal,
                       textColor: MyColor.ThirdTextColor,
@@ -234,7 +245,7 @@ class Shopdetails extends StatelessWidget {
                           margin: EdgeInsets.only(left: 24.w, right: 24.w),
                           child: MyText(
                             yourtext:
-                                "Forged in the golden era of Cremonese lutherie, this instrument carries the whispers of three centuries. Each stroke of the bow awakens a resonance that bridged the gap between the divine and the terrestrial, offering a tonal palette as rich as the history it embodies.",
+                                description,
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
                             textColor: MyColor.secondTextColor,
@@ -245,13 +256,13 @@ class Shopdetails extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Container(
-                    margin: EdgeInsets.only(left: 24.w, top: 48.h),
-                    width: 342.w,
-                    height: 320.h,
-                    color: Colors.grey,
-                  ),
                   SizedBox(height: 48.h),
+                Align(
+                    alignment: Alignment.center,
+                    child: DisplayVideoWidget(
+                      videoUrl: video, 
+                    ),
+                  ),
                 ],
               ),
             ),

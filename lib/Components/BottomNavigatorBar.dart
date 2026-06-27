@@ -6,6 +6,7 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:get/state_manager.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Controller/ControllerForBottomNavigatorCounter.dart';
+import 'package:ouron/Controller/ShopController.dart';
 
 class Bottomnavigatorbar extends StatefulWidget {
   const Bottomnavigatorbar({super.key});
@@ -53,8 +54,17 @@ class _BottomnavigatorbarState extends State<Bottomnavigatorbar> {
             type: BottomNavigationBarType.fixed,
 
             // ... باقي الكود الخاص بك (onTap، الألوان، والعناصر) ...
-            onTap: (value) {
+           onTap: (value) {
+              // 1. تغيير الصفحة كالمعتاد
               controller.changePage(value);
+
+              // 🌟 2. التحديث التلقائي: إذا كان الاندكس هو صفحة المتجر (0)
+              if (value == 0) { 
+                // نتأكد أن الكنترولر موجود بالذاكرة عشان ما يضرب إيرور
+                if (Get.isRegistered<ShopController>()) {
+                  Get.find<ShopController>().fetchDataAndShow();
+                }
+              }
             },
 
             selectedLabelStyle: TextStyle(color: Color(0xffD4AF37)),

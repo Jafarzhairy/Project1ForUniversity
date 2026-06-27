@@ -4,8 +4,8 @@ import 'package:ouron/Controller/ControllerAPI.dart';
 
 class ShopController extends GetxController {
   ControllerAPI controllerAPI = Get.put(ControllerAPI());
-  
-// تحويل القائمة إلى Getter ليتم إعادة ترجمتها مع كل تحديث للغة
+
+  // تحويل القائمة إلى Getter ليتم إعادة ترجمتها مع كل تحديث للغة
   List<String> get listForTypeInstruments => [
     "ALL".tr,
     "OUDS".tr,
@@ -13,6 +13,11 @@ class ShopController extends GetxController {
     "GUITARS".tr,
     "VIOLINS".tr,
     "Drums".tr,
+    "SAXOPHONES".tr,
+    "FLUTES".tr,
+    "BASS_GUITARS".tr,
+    "CELLOS".tr,
+    "Trumpet".tr,
   ];
 
   int currentIndex = 0;
@@ -20,17 +25,17 @@ class ShopController extends GetxController {
 
   String searchQuery = "";
 
- @override
+  @override
   void onInit() {
     super.onInit();
     pageController = PageController(initialPage: currentIndex);
-   
-    fetchDataAndShow(); 
+
+    fetchDataAndShow();
   }
 
   void fetchDataAndShow() async {
     await controllerAPI.apiForShop();
-    update(); 
+    update();
   }
 
   List<dynamic> get allProducts => controllerAPI.productsList;
@@ -50,17 +55,14 @@ class ShopController extends GetxController {
 
     if (currentIndex == 0) {
       currentList = allProducts;
-    } else{
-    
+    } else {
       String currentItem = listForTypeInstruments[currentIndex];
-      
-    
+
       String searchTerm = currentItem.toLowerCase();
       if (searchTerm.endsWith('s')) {
         searchTerm = searchTerm.substring(0, searchTerm.length - 1);
       }
 
-  
       currentList = allProducts.where((product) {
         String title = product["title"].toString().toLowerCase();
         return title.contains(searchTerm);
@@ -69,10 +71,8 @@ class ShopController extends GetxController {
 
     if (searchQuery.isNotEmpty) {
       currentList = currentList.where((product) {
-
-//title
+        //title
         String name = product["name"].toString().toLowerCase();
-
 
         return name.startsWith(searchQuery.toLowerCase());
       }).toList();

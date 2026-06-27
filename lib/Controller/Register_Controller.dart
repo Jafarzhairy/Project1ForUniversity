@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+
 
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -8,6 +8,7 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:http/http.dart' as http;
+import 'package:ouron/Components/URLFromBackEnd.dart';
 import 'package:ouron/Controller/ControllerimagePicker.dart';
 
 GetxController imagePickerController = Get.put(ControllerimagePicker());
@@ -29,41 +30,33 @@ class RegisterController extends GetxController {
     update();
   }
 
-  Future<void> RegisterApi({
-    required File? image1,
-    required File? image2,
-  }) async {
+  void clearTextFormFields() {
+    controllerFullName.clear();
+    controllerEmail.clear();
+    controllerPassword.clear();
+    onRulesCheckedChanged(false);
+  }
+
+  Future<void> registerApi() async {
     try {
-      var request = http.MultipartRequest(
-        'POST',
-        Uri.parse("http://192.168.1.109:8000/api/register"),
+      var request = await http.post(
+        
+        Uri.parse("$urlForBack/register"),body: json.encode({"name": controllerFullName.text, "email": controllerEmail.text,"password": controllerPassword.text}), headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
       );
 
-      request.headers.addAll({"Accept": "application/json"});
-
-      request.fields['name'] = controllerFullName.text;
-      request.fields['email'] = controllerEmail.text;
-      request.fields['password'] = controllerPassword.text;
+    
 
       // 1. تعبئة الصورة الأولى
-      if (image1 != null) {
-        request.files.add(
-          await http.MultipartFile.fromPath('imagePersonal', image1.path),
+
+     
+      if (request.statusCode == 201 || request.statusCode == 200) {
+        print(
+          "*******************************--------------------------------",
         );
-      }
-
-      if (image2 != null) {
-        request.files.add(
-          await http.MultipartFile.fromPath('imageId', image2.path),
-        );
-      }
-
-      var streamedResponse = await request.send();
-
-      var response = await http.Response.fromStream(streamedResponse);
-
-      if (response.statusCode == 201 || response.statusCode == 200) {
-        final Map<String, dynamic> data = jsonDecode(response.body);
+        final Map<String, dynamic> data = jsonDecode(request.body);
 
         Get.snackbar(
           "Success",
@@ -72,11 +65,13 @@ class RegisterController extends GetxController {
           colorText: Colors.white,
           duration: Duration(seconds: 8),
         );
+        clearTextFormFields();
+        Get.offAllNamed("/Login");
       } else {
         print(controllerFullName.text);
         print(controllerEmail.text);
         // حالة الفشل
-        final Map<String, dynamic> data = jsonDecode(response.body);
+        final Map<String, dynamic> data = jsonDecode(request.body);
         Get.snackbar(
           "Error",
           data["message"] ?? "حدث خطأ غير معروف",

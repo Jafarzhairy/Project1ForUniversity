@@ -8,6 +8,7 @@ import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/Controller/ControllerForCart.dart';
 import 'package:ouron/view/Cart.dart';
+import 'package:ouron/Components/ForCart.dart/CartSummaryBox.dart';
 
 class Helperforcart extends StatefulWidget {
   final String image;
@@ -16,6 +17,7 @@ class Helperforcart extends StatefulWidget {
   int index = 0;
   List<dynamic> id;
   int counter;
+  num? itemsCount;
   Helperforcart({
     super.key,
     required this.image,
@@ -24,6 +26,7 @@ class Helperforcart extends StatefulWidget {
     required this.index,
     required this.id,
     required this.counter,
+    required this.itemsCount,
   });
 
   @override
@@ -31,7 +34,24 @@ class Helperforcart extends StatefulWidget {
 }
 
 class _HelperforcartState extends State<Helperforcart> {
-  ControllerAPI controllerforcart = Get.find<ControllerAPI>();
+  ControllerForCart controllerforcart = Get.put(ControllerForCart());
+  ControllerAPI controllerAPI = Get.find<ControllerAPI>();
+  late int currentCounter;
+  @override
+  void initState() {
+    super.initState();
+    currentCounter = widget.counter;
+  }
+
+  @override
+  void didUpdateWidget(covariant Helperforcart oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.counter != widget.counter) {
+      setState(() {
+        currentCounter = widget.counter;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +86,7 @@ class _HelperforcartState extends State<Helperforcart> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               MyText(
-                yourtext: "${widget.name}",
+                yourtext: widget.name,
                 fontFamily: "EB Garamond",
                 fontStyle: FontStyle.normal,
                 textColor: MyColor.colorForTitleInFavoriteInDark,
@@ -75,7 +95,7 @@ class _HelperforcartState extends State<Helperforcart> {
               ),
               IconButton(
                 onPressed: () {
-              controllerforcart.deleteItem(widget.id);
+                  controllerAPI.deleteItem(widget.id);
                 },
                 icon: Icon(Icons.delete_forever, color: Color(0xffD4AF37)),
               ),
@@ -100,21 +120,45 @@ class _HelperforcartState extends State<Helperforcart> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                // 🔴 زر الناقص
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints: BoxConstraints(),
-                  onPressed: () {
-                    setState(() {
-                      if (widget.counter > 1) {
-                        widget.counter--;
+                GetBuilder<ControllerForCart>(
+                  builder: (controller) => IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints(),
+                    icon: Icon(Icons.add),
+                    onPressed: () {
+                      if (currentCounter < (widget.itemsCount ?? 0)) {
+                        print(widget.id);
+                        print(
+                          "7777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+                        );
+                        controller.onQuantityButtonPressed(
+                          action: 'increase',
+                          cartIds: widget.id, // أو مصفوفة كاملة إذا كان إيجار
+                          updateUi: (change) {
+                            setState(() {
+                              currentCounter += 1;
+                            });
+                          },
+                          showError: (errorMessage) {
+                            // عرض رسالة الباك إند في حالة الخطأ (مثل "الكمية غير متوفرة")
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(errorMessage)),
+                            );
+                          },
+                        );
+                      } else {
+                        Get.snackbar(
+                          "warning",
+                          "you can not increase becouse we only have ${widget.itemsCount}",
+                          backgroundColor: const Color.fromARGB(
+                            255,
+                            218,
+                            76,
+                            65,
+                          ),
+                        );
                       }
-                    });
-                  },
-                  icon: Icon(
-                    Icons.remove,
-                    color: Color(0xffD4AF37),
-                    size: 24.r,
+                    },
                   ),
                 ),
                 SizedBox(width: 5.w),
@@ -122,7 +166,7 @@ class _HelperforcartState extends State<Helperforcart> {
                 // 🟡 عرض الرقم
                 MyText(
                   // 👈 هون التعديل السحري لحماية الكود من الكراش
-                  yourtext: "${widget.counter}",
+                  yourtext: "$currentCounter",
 
                   fontFamily: "EB Garamond",
                   fontStyle: FontStyle.normal,
@@ -131,24 +175,61 @@ class _HelperforcartState extends State<Helperforcart> {
                   fontWeight: FontWeight.w300,
                 ),
 
-                IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints: BoxConstraints(),
-                  onPressed: () {
-                    setState(() {
-                      if (widget.counter < 5) {
-                        widget.counter++;
+                GetBuilder<ControllerForCart>(
+                  builder: (controller) => IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints(),
+                    icon: Icon(Icons.remove),
+                    onPressed: () {
+                      if (currentCounter > 1) {
+                        print("==============================================");
+                        print(widget.id);
+                        print(
+                          "7777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+                        );
+                        // print(widget.counter);
+                        controller.onQuantityButtonPressed(
+                          action: 'decrease',
+                          cartIds: widget.id, // أو مصفوفة كاملة إذا كان إيجار
+                          updateUi: (change) {
+                            setState(() {
+                              // تحديث الكمية المعروضة في الشاشة فورا
+                              currentCounter -= 1;
+                              print(widget.counter);
+                              print("---------------------------------");
+                            });
+                          },
+                          showError: (errorMessage) {
+                            // عرض رسالة الباك إند في حالة الخطأ (مثل "الكمية غير متوفرة")
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(errorMessage)),
+                            );
+                          },
+                        );
+                      } else {
+                        Get.snackbar(
+                          "warning",
+                          "if you want to delete use icon on the right you can not let it 0",
+                          backgroundColor: const Color.fromARGB(
+                            255,
+                            218,
+                            76,
+                            65,
+                          ),
+                        );
                       }
-                    });
-                  },
-                  icon: Icon(Icons.add, color: Color(0xffD4AF37), size: 24.r),
+                    },
+                  ),
                 ),
                 SizedBox(width: 5.w),
               ],
             ),
           ),
+          SizedBox(height: 20.h),
+         
         ],
       ),
+      
     );
   }
 }

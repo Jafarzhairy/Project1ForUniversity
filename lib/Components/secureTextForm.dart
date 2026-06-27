@@ -27,18 +27,26 @@ class _SecureTextFormState extends State<SecureTextForm> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: widget.height,
-      width: widget.width,
+      height: widget.height.h,
+      width: widget.width.w,
       child: Form(
         key: widget.key1,
         child: TextFormField(
           obscureText: _isObscure,
           style: TextStyle(
-            color: Colors.white, // 👈 لون النص اللي بتكتبه
-            fontSize: 16,
+            color: Colors.white, 
+            fontSize: 16.sp,
           ),
           controller: widget.controller,
           decoration: InputDecoration(
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8.r)),
+              borderSide: BorderSide(color: Color(0xffD4AF37)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(8.r)),
+              borderSide: BorderSide(color: Color(0xff44403C)),
+            ),
             suffixIcon: IconButton(
               icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility),
               onPressed: () {
@@ -55,12 +63,9 @@ class _SecureTextFormState extends State<SecureTextForm> {
 
               color: Color(0xff57534E),
             ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              borderSide: BorderSide(color: Color(0xff44403C)),
-            ),
+
             filled: true,
-            fillColor: Color(0xff1C1917).withValues(alpha: 50),
+            fillColor: Color(0xff1C1917).withValues(alpha: 50.r),
           ),
         ),
       ),

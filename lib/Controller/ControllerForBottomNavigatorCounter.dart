@@ -6,7 +6,7 @@ import 'package:ouron/Controller/ControllerAPI.dart';
 
 class ControllerForBottomNavigatorCounter extends GetxController {
   int currentIndex = 0;
-
+ ControllerAPI controllerAPI= Get.find<ControllerAPI>();
   void changePage(int index) {
     currentIndex = index;
     // لتحديث واجهة Mainscreen
@@ -14,10 +14,18 @@ class ControllerForBottomNavigatorCounter extends GetxController {
     // 👈 التعديل الجديد:
     // إذا كان الإندكس 0 (وهو إندكس صفحة Shop حسب مصفوفتك)
     if (index == 0) {
+     
+      try {
+       controllerAPI.apiForShop();
+      } catch (e) {
+        print("الكنترولر مو شغال بعد"); 
+      }
+    }
+    if (index == 4) {
       // قم باستدعاء الكنترولر الخاص بالصوت وتحديث البيانات
       // استخدم Get.find عشان تجيب نفس النسخة الموجودة بالذاكرة
       try {
-        Get.find<ControllerAPI>().apiForShop();
+       controllerAPI.getFavourits();
       } catch (e) {
         print("الكنترولر مو شغال بعد");
       }
