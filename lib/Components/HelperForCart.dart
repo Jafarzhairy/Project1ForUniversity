@@ -89,7 +89,7 @@ class _HelperforcartState extends State<Helperforcart> {
                 yourtext: widget.name,
                 fontFamily: "EB Garamond",
                 fontStyle: FontStyle.normal,
-                textColor: MyColor.colorForTitleInFavoriteInDark,
+                textColor: MyColor.colorForTitleInFavorite,
                 fontSize: 24.sp,
                 fontWeight: FontWeight.w200,
               ),
@@ -170,7 +170,7 @@ class _HelperforcartState extends State<Helperforcart> {
 
                   fontFamily: "EB Garamond",
                   fontStyle: FontStyle.normal,
-                  textColor: MyColor.colorForTitleInFavoriteInDark,
+                  textColor: MyColor.colorForTitleInFavorite,
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w300,
                 ),

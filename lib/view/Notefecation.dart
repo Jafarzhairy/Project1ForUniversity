@@ -1,36 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:ouron/Components/MyColor.dart';
-import 'package:ouron/view/Sell.dart';
-import 'package:ouron/view/Shop.dart';
 import 'package:get/get.dart';
+import 'package:ouron/Components/HelperForNotefecation.dart';
+import 'package:ouron/Components/MyColor.dart';
+// import 'package:ouron/Components/button_helper.dart'; // إذا ما بتلزم احذفها
+import 'package:ouron/Controller/ControllerNotefecation.dart';
 
-class Notefecation extends StatefulWidget {
-  const Notefecation({super.key});
+class Notefecation extends StatelessWidget {
+  Notefecation({super.key});
 
-  @override
-  State<Notefecation> createState() => _NotefecationState();
-}
-List type=[{"Status":"Pending","image":"assets/images/notification1.png","title":"You have a new order from John Doe."},
-{"Status":"reached Order  ","image":"assets/images/notification1.png","title":"You have a new order from John Doe."},
-{"Status":"Create Account","image":"assets/images/notification1.png","title":"You have a new order from John Doe."},
-{"Status":"Verify Email","image":"assets/images/notification3.png","title":"Get 20% off on your next purchase!"},
-{"Status":"Add Instrument","image":"assets/images/notification4.png","title":"You have received a new message from Jane."},
-{"Status":"Instrument Selling ","image":"assets/images/notification6.png","title":"Don't forget the meeting tomorrow at 10 AM."},
-{"Status":"Instrument Renting","image":"assets/images/notification7.png","title":"You have a new friend request from Alex."},
-{"Status":"Payment Confirmation","image":"assets/images/notification9.png","title":"Your payment of \$50 has been successfully processed."},
-];
-class _NotefecationState extends State<Notefecation> {
+  // 🌟 2. استخدمنا Get.find لأن الكونترولر تم إنشاؤه وصار دائم بالخلفية
+  final NotificationController notifCtrl = Get.find<NotificationController>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 60.h,
-        backgroundColor: MyColor.appBarColorInDark,
+        backgroundColor: MyColor.appBarColor,
         title: Text(
-          "Notefecation",
+          "44".tr,
           style: TextStyle(
             color: Color(0xffD4AF37),
             fontWeight: FontWeight.bold,
@@ -40,11 +29,63 @@ class _NotefecationState extends State<Notefecation> {
           onPressed: () {
             Get.back();
           },
-          icon: Icon(Icons.arrow_back, color: Color(0xffD4AF37)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xffD4AF37)),
         ),
       ),
-      backgroundColor: MyColor.BackGroundColorForFavpriteInDark,
-      // body: ,
+      backgroundColor: MyColor.BackGroundColorForFavprite,
+      body: Container(
+        color: MyColor.BackGroundColorForFavprite,
+        child: Obx(() {
+          if (notifCtrl.isInitialLoading.value) {
+            return const Center(
+              child: CircularProgressIndicator(color: Color(0xffD4AF37)),
+            );
+          }
+
+          if (notifCtrl.notificationsList.isEmpty) {
+            return Center(
+              child: Text(
+                "No Notifications yet",
+                style: TextStyle(color: Colors.white, fontSize: 16.sp),
+              ),
+            );
+          }
+
+          return ListView.separated(
+            controller: notifCtrl.scrollController,
+            itemCount: notifCtrl.notificationsList.length + 1,
+            separatorBuilder: (context, index) => SizedBox(height: 15.h),
+            itemBuilder: (context, index) {
+              if (index == notifCtrl.notificationsList.length) {
+                return notifCtrl.isLoadMore.value
+                    ? Padding(
+                        padding: EdgeInsets.all(16.r),
+                        child: const Center(
+                          child: CircularProgressIndicator(
+                            color: Color(0xffD4AF37),
+                          ),
+                        ),
+                      )
+                    : SizedBox(height: 20.h);
+              }
+
+              var currentNotif = notifCtrl.notificationsList[index];
+
+              return Helperfornotefecation(
+                title: currentNotif["title"] ?? "Notification",
+                status: currentNotif["type"] ?? "normal",
+                image: "",
+                
+                
+                content: currentNotif["body"] ?? "",
+
+                oldPrice: 0.0,
+                newPrice: 0.0, notificationId: currentNotif["transaction_id"] ?? 0, offerStatus: currentNotif["offer_status"] ?? "pending",
+              );
+            },
+          );
+        }),
+      ),
     );
   }
 }

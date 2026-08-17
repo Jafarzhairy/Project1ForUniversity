@@ -32,10 +32,10 @@ class _MyinfoinsellpageState extends State<Myinfoinsellpage> {
         width: 342.w,
         decoration: BoxDecoration(
           border: BoxBorder.all(
-            color: MyColor.colorForBorderInSellInDark,
+            color: MyColor.colorForBorderInSell,
             width: 1.w,
           ),
-          color: MyColor.colorForCardInSellInDark,
+          color: MyColor.colorForCardInSell,
           borderRadius: BorderRadius.all(Radius.circular(12.r)),
         ),
         child: Container(
@@ -60,7 +60,7 @@ class _MyinfoinsellpageState extends State<Myinfoinsellpage> {
                     : widget.number,
                 fontFamily: "Manrope",
                 fontStyle: FontStyle.normal,
-                textColor: MyColor.colorForTextInSellInDark,
+                textColor: MyColor.colorForTextInSell,
                 fontSize: 14.sp,
                 fontWeight: FontWeight.bold,
               ),

@@ -32,7 +32,7 @@ class Shopdetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // VideoController controller = Get.put(VideoController());
+
     return SafeArea(
       child: Scaffold(
         bottomNavigationBar: NavigationBarTheme(

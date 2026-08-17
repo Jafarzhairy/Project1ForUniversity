@@ -31,9 +31,9 @@ class Mainscreen extends StatelessWidget {
         FocusManager.instance.primaryFocus?.unfocus();
       },
       child: Scaffold(
-        backgroundColor: MyColor.homePagebackgroundInDark,
+        backgroundColor: MyColor.homePagebackground,
         drawer: MyDrawer(),
-        appBar: const MyAppBar(),
+        appBar:  MyAppBar(),
         
 
         body: GetBuilder<ControllerForBottomNavigatorCounter>(

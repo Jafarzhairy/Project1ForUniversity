@@ -30,10 +30,42 @@ class Helperformyorders extends StatefulWidget {
 }
 
 List MyListForExpanded = [
-  {"image": "images/images (1).jpg", "price": "320", "name": "Omar"},
-  {"image": "images/images (1).jpg", "price": "320", "name": "Omar"},
-  {"image": "images/images (1).jpg", "price": "320", "name": "Omar"},
-  {"image": "images/images (1).jpg", "price": "320", "name": "Omar"},
+  {
+    "image": "images/images (1).jpg",
+    "price": "320",
+    "name": "Omar",
+    "date": "12-1-2021",
+  },
+  {
+    "image": "images/images (1).jpg",
+    "price": "320",
+    "name": "Omar",
+    "date": "12-1-2021",
+  },
+  {
+    "image": "images/images (1).jpg",
+    "price": "320",
+    "name": "Omar",
+    "date": "12-1-2021",
+  },
+  {
+    "image": "images/images (1).jpg",
+    "price": "320",
+    "name": "Omar",
+    "date": "12-1-2021",
+  },
+  {
+    "image": "images/images (1).jpg",
+    "price": "320",
+    "name": "Omar",
+    "date": "12-1-2021",
+  },
+  {
+    "image": "images/images (1).jpg",
+    "price": "320",
+    "name": "Omar",
+    "date": "12-1-2021",
+  },
 ];
 
 class _HelperformyordersState extends State<Helperformyorders> {
@@ -145,7 +177,7 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         yourtext: "Order  ${widget.index}",
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
-                        textColor: MyColor.ColorForTextInShopInDark,
+                        textColor: MyColor.ColorForTextInShop,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -178,10 +210,10 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         child: buttonHelper(
                           high: 30,
                           width: 80,
-                          color: MyColor.colorForButtonInMyOrdersInDark,
+                          color: MyColor.colorForButtonInMyOrders,
                           text: "Buying",
                           textsize: 12.r,
-                          BorderColor: MyColor.colorForButtonInMyOrdersInDark,
+                          BorderColor: MyColor.colorForButtonInMyOrders,
                           textcolor: const Color(0xffD4AF37),
                         ),
                       ),
@@ -191,10 +223,10 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         child: buttonHelper(
                           high: 30,
                           width: 80,
-                          color: MyColor.colorForButtonInMyOrdersInDark,
+                          color: MyColor.colorForButtonInMyOrders,
                           text: "Renting",
                           textsize: 12.r,
-                          BorderColor: MyColor.colorForButtonInMyOrdersInDark,
+                          BorderColor: MyColor.colorForButtonInMyOrders,
                           textcolor: const Color(0xffD4AF37),
                         ),
                       ),
@@ -207,7 +239,7 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         yourtext: widget.date,
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
-                        textColor: MyColor.ColorForTextInShopInDark,
+                        textColor: MyColor.ColorForTextInShop,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w300,
                       ),
@@ -216,7 +248,7 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         yourtext: "Status :",
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
-                        textColor: MyColor.ColorForTextInShopInDark,
+                        textColor: MyColor.ColorForTextInShop,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w300,
                       ),
@@ -224,7 +256,7 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         yourtext: widget.status,
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
-                        textColor: MyColor.ColorForTextInShopInDark,
+                        textColor: MyColor.ColorForTextInShop,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w300,
                       ),
@@ -259,6 +291,7 @@ class _HelperformyordersState extends State<Helperformyorders> {
                           price: double.parse(
                             MyListForExpanded[index]['price'],
                           ),
+                          endDate: MyListForExpanded[index]['date'].toString(),
                         );
                       },
                       separatorBuilder: (context, index) =>

@@ -32,7 +32,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
       width: 342.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.all(Radius.circular(12.r)),
-        color: MyColor.textFormFieldForHomePageInDark,
+        color: MyColor.textFormFieldForHomePage,
       ),
       child: TextFormField(
         keyboardType: TextInputType.text,
@@ -52,7 +52,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
           hint: Container(
             margin: EdgeInsets.only(top: 12.h),
             child: MyText(
-              yourtext: "Find your sound...",
+              yourtext: "Find your sound...".tr,
               fontFamily: "Manrope",
               fontStyle: FontStyle.normal,
               textColor: Color(0xff57534E),
@@ -75,7 +75,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
               onPressed: () {
                 Future.delayed(const Duration(milliseconds: 300), () {
                   Get.defaultDialog(
-                    backgroundColor: MyColor.colorForBackGroundGialogInDark,
+                    backgroundColor: MyColor.colorForBackGroundGialog,
 
                     title: "",
                     // 2. منلغي المسافة الفاضية تبع التايتل القديم مشان ما ياخد مساحة عالفاضي
@@ -89,57 +89,65 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Row(
+                              //   children: [
                               Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Container(
-                                        padding: EdgeInsets.only(
-                                          left: 16.w,
-                                          top: 0,
-                                          bottom: 16,
-                                        ),
-                                        child: MyText(
-                                          yourtext: 'Filter Collection',
-                                          fontFamily: "EB Garamond",
-                                          fontStyle: FontStyle.normal,
-                                          textColor: MyColor
-                                              .colorForTextInGialogInDark,
-                                          fontSize: 30.sp,
-                                          fontWeight: FontWeight.w300,
-                                        ),
+                                  Container(
+                                    margin: EdgeInsets.only(
+                                      left: 16.w,
+                                      right: 16.w,
+                                      top: 0,
+                                      bottom: 16,
+                                    ),
+                                    // padding: EdgeInsets.only(
+                                    //   left: 16.w,
+                                    //   right: 16.w,
+                                    //   top: 0,
+                                    //   bottom: 16,
+                                    // ),
+                                    child: MyText(
+                                      yourtext: 'Filter Collection'.tr,
+                                      fontFamily: "EB Garamond",
+                                      fontStyle: FontStyle.normal,
+                                      textColor:
+                                          MyColor.colorForTextInGialog,
+                                      fontSize: 25.sp,
+                                      fontWeight: FontWeight.w300,
+                                    ),
+                                  ),
+                                  Container(
+                                    margin: EdgeInsets.only(
+                                      left: 15.w,
+                                      right: 15.w,
+                                      bottom: 16.h,
+                                    ),
+                                    height: 35,
+                                    width: 35,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(40.r),
                                       ),
-                                      Container(
-                                        margin: EdgeInsets.only(
-                                          left: 30.w,
-                                          bottom: 16.h,
-                                        ),
-                                        height: 35,
-                                        width: 35,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.all(
-                                            Radius.circular(40.r),
-                                          ),
-                                          color: MyColor
-                                              .colorForContainerCancelIconInGialogInDark,
-                                        ),
-                                        child: IconButton(
-                                          onPressed: () {
-                                            Get.back();
-                                          },
-                                          icon: Icon(
-                                            Icons.close,
-                                            color: Color(0xff78706A),
-                                            size: 20.r,
-                                          ),
-                                        ),
+                                      color: MyColor
+                                          .colorForContainerCancelIconInGialog,
+                                    ),
+                                    child: IconButton(
+                                      onPressed: () {
+                                        Get.back();
+                                      },
+                                      icon: Icon(
+                                        Icons.close,
+                                        color: Color(0xff78706A),
+                                        size: 20.r,
                                       ),
-                                    ],
+                                    ),
                                   ),
                                 ],
                               ),
+                              //   ],
+                              // ),
                               SizedBox(
                                 width: double.infinity,
                                 child: Divider(
@@ -149,16 +157,19 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                               ),
                               SizedBox(height: 10.h),
                               Container(
-                                margin: EdgeInsets.only(left: 16.w),
+                                margin: EdgeInsets.only(
+                                  left: 16.w,
+                                  right: 16.w,
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     MyText(
-                                      yourtext: "PRICE RANGE",
+                                      yourtext: "PRICE RANGE".tr,
                                       fontFamily: "Manrope",
                                       fontStyle: FontStyle.normal,
                                       textColor:
-                                          MyColor.colorForTextInGialogInDark,
+                                          MyColor.colorForTextInGialog,
                                       fontSize: 20.sp,
                                       fontWeight: FontWeight.w300,
                                     ),
@@ -166,14 +177,14 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                     SizedBox(height: 30.h),
                                     Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.start,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         MyText(
-                                          yourtext: "Least Price :",
+                                          yourtext: "Least Price :".tr,
                                           fontFamily: "EB Garamond",
                                           fontStyle: FontStyle.normal,
                                           textColor: MyColor
-                                              .colorForTextInGialogInDark,
+                                              .colorForTextInGialog,
                                           fontSize: 24.sp,
                                           fontWeight: FontWeight(1),
                                         ),
@@ -183,7 +194,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                           fontFamily: "EB Garamond",
                                           fontStyle: FontStyle.italic,
                                           textColor: MyColor
-                                              .colorForTextInGialogInDark,
+                                              .colorForTextInGialog,
                                           fontSize: 24.sp,
                                           fontWeight: FontWeight(1),
                                         ),
@@ -192,14 +203,14 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
 
                                     Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.start,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         MyText(
-                                          yourtext: "Highest Price :",
+                                          yourtext: "Highest Price :".tr,
                                           fontFamily: "EB Garamond",
                                           fontStyle: FontStyle.normal,
                                           textColor: MyColor
-                                              .colorForTextInGialogInDark,
+                                              .colorForTextInGialog,
                                           fontSize: 24.sp,
                                           fontWeight: FontWeight(1),
                                         ),
@@ -209,7 +220,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                           fontFamily: "EB Garamond",
                                           fontStyle: FontStyle.italic,
                                           textColor: MyColor
-                                              .colorForTextInGialogInDark,
+                                              .colorForTextInGialog,
                                           fontSize: 24.sp,
                                           fontWeight: FontWeight(1),
                                         ),
@@ -281,14 +292,20 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                       ],
                                     ),
                                     SizedBox(height: 30.h),
-                                    InkWell(
+                                  InkWell(
                                       onTap: () {
+                                        // 🌟 السحر هون: منبعت أقل سعر وأعلى سعر للكنترولر لحتى يفلتر المنتجات
+                                        shopController.filterByPrice(
+                                            myRange.start, myRange.end);
+                                            
+                                        // بعدين منسكر النافذة
                                         Get.back();
                                       },
                                       child: Container(
-                                        margin: EdgeInsets.only(right: 16.w),
+                                        alignment: Alignment.center,
                                         child: buttonHelper(
-                                          high: 60.h,
+                                        // ... باقي كود الزر عندك
+                                          high: 55.h,
                                           width: 270.h,
                                           color: const Color.fromARGB(
                                             255,
@@ -296,7 +313,7 @@ class _TextformfieldforhomepageState extends State<Textformfieldforhomepage> {
                                             145,
                                             8,
                                           ),
-                                          text: 'SHOW RESULTS',
+                                          text: 'SHOW RESULTS'.tr,
                                           textsize: 14.r,
                                           BorderColor: const Color(0xffD4AF37),
                                           textcolor: Colors.white,

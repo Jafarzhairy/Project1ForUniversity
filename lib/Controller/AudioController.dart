@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AudioController extends GetxController {
-  final AudioPlayer Player = AudioPlayer(); 
+  final AudioPlayer Player = AudioPlayer();
   String audioPath = "";
   File? selectedAudioFile;
   bool isDisposed = false;
@@ -18,10 +18,10 @@ class AudioController extends GetxController {
   void onInit() {
     super.onInit();
     isDisposed = false;
-    
+
     // 2. قمنا بإسناد الاستماع للمتغير
     _playerCompleteSubscription = Player.onPlayerComplete.listen((event) {
-      if (isDisposed) return; 
+      if (isDisposed) return;
       audioPath = "";
       update();
     });
@@ -31,7 +31,7 @@ class AudioController extends GetxController {
     print("============== الرابط اللي عم يوصل للمشغل هو: ==============");
     print(path);
     print("==========================================================");
-    
+
     if (path.isEmpty) {
       Get.snackbar("تنبيه", "لا يوجد ملف صوتي متاح لهذا المنتج");
       return;
@@ -45,7 +45,7 @@ class AudioController extends GetxController {
         if (isDisposed) return;
 
         if (audioPath.isNotEmpty) {
-           await Player.stop();
+          await Player.stop();
         }
 
         if (path.startsWith('http') || path.startsWith('https')) {
@@ -55,14 +55,14 @@ class AudioController extends GetxController {
         } else {
           await Player.play(AssetSource(path));
         }
-        
+
         audioPath = path;
       }
       update();
     } catch (e) {
       audioPath = "";
       update();
-      
+
       Get.snackbar(
         "خطأ في التشغيل",
         "حدثت مشكلة في مشغل الصوت، يرجى المحاولة مرة أخرى.",
@@ -85,24 +85,25 @@ class AudioController extends GetxController {
         await Player.release();
         Duration? duration;
 
-       try {
-        await Player.setSourceDeviceFile(filePath);
-        duration = await Player.getDuration();
-      } catch (e) {
-        print("======== Error Details ========");
-        print(e.toString());
-        print("===============================");
+        try {
+          await Player.setSourceDeviceFile(filePath);
+          duration = await Player.getDuration();
+        } catch (e) {
+          print("======== Error Details ========");
+          print(e.toString());
+          print("===============================");
 
-        Get.snackbar(
-          "تنبيه",
-          "عذراً، لا يمكن قراءة هذا الملف. قد يكون معطوباً أو بصيغة غير مدعومة.",
-          backgroundColor: Colors.orange,
-          colorText: Colors.white,
-        );
-        return; 
-      }
+          Get.snackbar(
+            "تنبيه",
+            "عذراً، لا يمكن قراءة هذا الملف. قد يكون معطوباً أو بصيغة غير مدعومة.",
+            backgroundColor: Colors.orange,
+            colorText: Colors.white,
+          );
+          return;
+        }
 
-        if (duration != null && duration.inSeconds > 30) { // أضفنا التحقق من null للأمان
+        if (duration != null && duration.inSeconds > 30) {
+          // أضفنا التحقق من null للأمان
           Get.snackbar(
             "WARNING",
             "you can only upload audio files up to 30 seconds long. This file is ${duration.inSeconds} seconds.",
@@ -136,21 +137,35 @@ class AudioController extends GetxController {
   @override
   void onClose() {
     // 1. إذا تم التخلص منه مسبقاً، لا تفعل شيئاً (حماية من استدعاء GetX المزدوج)
-    if (isDisposed) return; 
-    isDisposed = true; 
-    
+    if (isDisposed) return;
+    isDisposed = true;
+
     // 2. إلغاء الاستماع
     _playerCompleteSubscription?.cancel();
-    
+
     // 3. نستخدم try-catch لتجاهل الخطأ إذا كان المشغل قد تم تدميره مسبقاً في الخلفية
     try {
       Player.dispose(); // التخلص المباشر بدون await stop
     } catch (e) {
       print("تم التخلص من المشغل مسبقاً أو حدث خطأ أثناء التخلص: $e");
     }
-    
+
     super.onClose();
   }
 
+  // ==========================================
+  // دالة لتفريغ الصوت بعد التنفيذ بنجاح
+  // ==========================================
+  void clearAudio() async {
+    // 1. إيقاف المشغل إذا كان في صوت شغال حالياً
+    await Player.stop();
+
+    // 2. تفريغ المسار والملف المختار
+    audioPath = "";
+    selectedAudioFile = null;
+
+    // 3. تحديث الواجهة لتختفي أيقونة الصوت المختار
+    update();
+  }
   void apiForShop() {}
 }

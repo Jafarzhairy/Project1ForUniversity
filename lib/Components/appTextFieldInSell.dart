@@ -34,7 +34,7 @@ class _AppTextFieldInSellState extends State<AppTextFieldInSell> {
           widget.title,
           style: TextStyle(
             fontWeight: FontWeight.w800,
-            color: MyColor.colorForTextListAddNewInstrumentInSellInDark,
+            color: MyColor.colorForTextListAddNewInstrumentInSell,
           ),
         ),
         SizedBox(height: 5.h),
@@ -44,7 +44,8 @@ class _AppTextFieldInSellState extends State<AppTextFieldInSell> {
             border: Border.all(color: Color(0xff44403C)),
           ),
           child: TextFormField(
-            style: TextStyle(color: MyColor.colorForTextInSellInDark),
+            
+            style: TextStyle(color: MyColor.colorForTextInSell),
             controller: widget.textEditingController,
             cursorColor: Colors.black,
             readOnly: widget.isReadOnly,
@@ -56,7 +57,7 @@ class _AppTextFieldInSellState extends State<AppTextFieldInSell> {
                 : null,
             decoration: InputDecoration(
               filled: true,
-              fillColor: MyColor.colorForTextFormFieldInSellInDark,
+              fillColor: MyColor.colorForTextFormFieldInSell,
               contentPadding: EdgeInsets.only(
                 left: 8.w,
                 bottom: 0.h,
@@ -66,7 +67,7 @@ class _AppTextFieldInSellState extends State<AppTextFieldInSell> {
               hintText: widget.hint,
 
               hintStyle: TextStyle(
-                color: MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                color: MyColor.colorForTextListAddNewInstrumentInSell,
               ),
               border: OutlineInputBorder(
                 borderSide: BorderSide(width: 0.w, style: BorderStyle.none),

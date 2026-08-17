@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
+import 'package:ouron/Components/MyColor.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart';
 
 class textFormField extends StatelessWidget {
   final String hint;
@@ -24,41 +27,44 @@ class textFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      width: width,
-      child: Form(
-        key: key1,
-        child: TextFormField(
-          keyboardType: keyBoardType,
-          expands: false,
-          maxLines: 6,
-          textAlignVertical: TextAlignVertical.center,
-          style: TextStyle(color: Colors.white, fontSize: 16),
-          controller: controller,
-          decoration: InputDecoration(
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              borderSide: BorderSide(color: Color(0xffD4AF37)),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              borderSide: BorderSide(color: Color(0xff44403C)),
-            ),
+    return GetBuilder<SettingsController1>(
+      builder: (controller1) => SizedBox(
+        height: height,
+        width: width,
+        child: Form(
+          key: key1,
+          child: TextFormField(
+            cursorColor: const Color(0xffD4AF37),
+            keyboardType: keyBoardType,
+            expands: false,
+            maxLines: 6,
+            textAlignVertical: TextAlignVertical.center,
+            style: TextStyle(color: MyColor.colorForTextInSell, fontSize: 16),
+            controller: controller,
+            decoration: InputDecoration(
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                borderSide: BorderSide(color: Color(0xffD4AF37)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                borderSide: BorderSide(color: Color(0xff44403C)),
+              ),
 
-            hintText: hint,
+              hintText: hint,
 
-            hintStyle: TextStyle(
-              fontFamily: "Manrope",
-              fontSize: fontSize,
-              color: color,
+              hintStyle: TextStyle(
+                fontFamily: "Manrope",
+                fontSize: fontSize,
+                color: color,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                borderSide: BorderSide(color: Color(0xff44403C)),
+              ),
+              filled: true,
+              fillColor: MyColor.colorForTextFormFieldInSell,
             ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              borderSide: BorderSide(color: Color(0xff44403C)),
-            ),
-            filled: true,
-            fillColor: Color(0xff1C1917).withValues(alpha: 50),
           ),
         ),
       ),

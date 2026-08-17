@@ -1,7 +1,6 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
@@ -156,7 +155,7 @@ class _DelayState extends State<Delay> with TickerProviderStateMixin {
                     ),
                   ),
                   Text(
-                    " Welcome With SYMPHONY  ",
+                    " Welcome With SYMPHONY",
                     style: TextStyle(
                       fontSize: 24.sp,
                       fontWeight: FontWeight.bold,
@@ -164,18 +163,8 @@ class _DelayState extends State<Delay> with TickerProviderStateMixin {
                       color: Color.fromARGB(255, 179, 155, 76),
                     ),
                   ),
-                  SizedBox(height: 10.h),
-                  Center(
-                    child: Text(
-                      "Please Read The Instructions Carefully",
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: "Manrope",
-                        color: Color.fromARGB(255, 117, 104, 62),
-                      ),
-                    ),
-                  ),
+                
+                 
                   SizedBox(height: 20.h),
                 ],
               ),

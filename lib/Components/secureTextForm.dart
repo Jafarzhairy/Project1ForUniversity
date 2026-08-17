@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:ouron/Components/MyColor.dart';
 
 class SecureTextForm extends StatefulWidget {
   final String hint;
@@ -8,6 +9,7 @@ class SecureTextForm extends StatefulWidget {
   final double fontSize;
   final double height;
   final double width;
+  final Color color;
   const SecureTextForm({
     super.key,
     required this.hint,
@@ -16,6 +18,7 @@ class SecureTextForm extends StatefulWidget {
     required this.fontSize,
     required this.height,
     required this.width,
+    required this.color,
   });
 
   @override
@@ -32,11 +35,9 @@ class _SecureTextFormState extends State<SecureTextForm> {
       child: Form(
         key: widget.key1,
         child: TextFormField(
+          cursorColor: const Color(0xffD4AF37),
           obscureText: _isObscure,
-          style: TextStyle(
-            color: Colors.white, 
-            fontSize: 16.sp,
-          ),
+          style: TextStyle(color: MyColor.colorForTextInSell, fontSize: 16.sp),
           controller: widget.controller,
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
@@ -65,7 +66,7 @@ class _SecureTextFormState extends State<SecureTextForm> {
             ),
 
             filled: true,
-            fillColor: Color(0xff1C1917).withValues(alpha: 50.r),
+            fillColor: widget.color,
           ),
         ),
       ),

@@ -11,9 +11,8 @@ import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Controller/AudioController.dart';
 import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/view/ShopDetails.dart';
-
 @immutable
-class Helperclassforshop extends StatefulWidget {
+ class Helperclassforshop extends StatefulWidget {
 
   final List listOfImage;
   final String name;
@@ -167,7 +166,7 @@ class _HelperclassforshopState extends State<Helperclassforshop> {
                     yourtext: widget.name,
                     fontFamily: "EBGaramond",
                     fontStyle: FontStyle.normal,
-                    textColor: MyColor.ColorForTextInShopInDark,
+                    textColor: MyColor.ColorForTextInShop,
                     fontSize: 20.sp,
                     fontWeight: FontWeight(1),
                   ),
@@ -192,8 +191,8 @@ class _HelperclassforshopState extends State<Helperclassforshop> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: currentImage == index
-                          ? MyColor.ColorForTextInShopInDark
-                          : MyColor.ColorForTextInShopInDark.withOpacity(0.5),
+                          ? MyColor.ColorForTextInShop
+                          : MyColor.ColorForTextInShop.withOpacity(0.5),
                     ),
                     duration: Duration(milliseconds: 300),
                   ),

@@ -31,10 +31,10 @@ class AddAudio extends StatelessWidget {
         // ==========================================
         MyText(
           yourtext:
-              "Instrument's Audio (Not More Than 30 Seconds)", // 💡 صلحتلك الإملاء (Instrument)
+              "Instrument's Audio (Not More Than 30 Seconds)".tr, // 💡 صلحتلك الإملاء (Instrument)
           fontFamily: "Manrope",
           fontStyle: FontStyle.normal,
-          textColor: MyColor.colorForTextListAddNewInstrumentInSellInDark,
+          textColor: MyColor.colorForTextListAddNewInstrumentInSell,
           fontSize: 15.sp,
           fontWeight: FontWeight.w800,
         ),
@@ -54,7 +54,7 @@ class AddAudio extends StatelessWidget {
                   high: 50.h,
                   width: 280.w,
                   color: const Color(0xffD4AF37),
-                  text: "Add Audio",
+                  text: "Add Audio".tr,
                   textsize: 16.sp,
                   BorderColor: const Color(0xffD4AF37),
                   textcolor: Colors.white,
@@ -98,7 +98,7 @@ class AddAudio extends StatelessWidget {
                               child: Text(
                                 fileName,
                                 style: TextStyle(
-                                  color: MyColor.colorForTextInSellInDark,
+                                  color: MyColor.colorForTextInSell,
                                   fontSize: 14.sp,
                                 ),
                                 maxLines: 1,
@@ -125,10 +125,10 @@ class AddAudio extends StatelessWidget {
               // 2. قسم إضافة الفيديو
               // ==========================================
               MyText(
-                yourtext: "Instrument's video (Not More Than 30 Seconds)",
+                yourtext: "Instrument's video (Not More Than 30 Seconds)".tr,
                 fontFamily: "Manrope",
                 fontStyle: FontStyle.normal,
-                textColor: MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                textColor: MyColor.colorForTextListAddNewInstrumentInSell,
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w800,
               ),
@@ -146,7 +146,7 @@ class AddAudio extends StatelessWidget {
                       high: 50.h,
                       width: 280.w,
                       color: const Color(0xffD4AF37),
-                      text: "Add Video",
+                      text: "Add Video".tr,
                       textsize: 16.sp,
                       BorderColor: const Color(0xffD4AF37),
                       textcolor: Colors.white,

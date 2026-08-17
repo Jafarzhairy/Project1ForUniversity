@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:get/get_navigation/src/root/get_material
 import 'package:get/route_manager.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart';
+
 import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/Controller/LocalTranslation.dart';
 import 'package:ouron/Controller/translation.dart';
@@ -20,6 +22,7 @@ import 'package:ouron/view/Log_In.dart';
 import 'package:ouron/view/MainScreen.dart';
 import 'package:ouron/view/Shared_Pref.dart';
 import 'package:ouron/view/ShopDetails.dart';
+import 'package:ouron/view/VerifyAccount.dart';
 
 import 'Controller/LocalTranslation.dart';
 import 'Controller/translation.dart';
@@ -29,11 +32,13 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Shared_Pred.SharedPrefer();
+  SettingsController1 controller = Get.put(SettingsController1());
   String? token =
       (Shared_Pred.getStringData(key: "token") == null ||
           Shared_Pred.getStringData(key: "token") == "")
       ? Shared_Pred.getStringData(key: "tokenAG")
       : Shared_Pred.getStringData(key: "token");
+
   runApp(MyApp(token: token));
 }
 
@@ -46,35 +51,43 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(ControllerAPI());
     Localtranslation localtranslation = Get.put(Localtranslation());
-    return ScreenUtilInit(
-      designSize: Size(390, 934),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) => GetMaterialApp(
-        translations: translation(),
-        theme: ThemeData(
-          scaffoldBackgroundColor: const Color(0xff0C0A09),
-          canvasColor: const Color(
-            0xff0C0A09,
-          ), // هاد هو السر اللي بيمنع الرمشة البيضاء!
-        ),
+    return GetBuilder<SettingsController1>(
+      init: SettingsController1(),
+      builder: (themController) {
+        return ScreenUtilInit(
+          designSize: Size(390, 934),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (context, child) => GetMaterialApp(
+            themeMode: themController.them == "Dark"
+                ? ThemeMode.dark
+                : ThemeMode.light,
+            translations: Translation(),
 
-          // home: Shopdetails(),
-        home: 
-        (token == "" || token == null) ? Delay() : Mainscreen(),
-        locale: localtranslation.initLang,
-        debugShowCheckedModeBanner: false,
-        getPages: [
-          GetPage(name: "/Shop", page: () => Shop()),
-          GetPage(name: "/Login", page: () => Log_In()),
-          GetPage(name: "/Regist", page: () => Register()),
-          GetPage(name: "/MainScreen", page: () => Mainscreen()),
-          GetPage(name: "/Cart", page: () => Cart()),
-          GetPage(name: "/MyOrders", page: () => MyOrders()),
-          GetPage(name: "/Learn", page: () => Learn()),
-          GetPage(name: "/Settings", page: () => Settings()),
-        ],
-      ),
+            theme: ThemeData.light(),
+            // ثيم الدارك الافتراضي
+            darkTheme: ThemeData.dark(),
+            // الوضع اللي رح يشتغل عليه التطبيق أول ما يفتح
+
+            // home: Shopdetails(),
+            home:Mainscreen(),
+            // (token == "" || token == null) ? Delay() : Mainscreen(),
+            locale: localtranslation.initLang,
+            debugShowCheckedModeBanner: false,
+            getPages: [
+              GetPage(name: "/Shop", page: () => Shop()),
+              GetPage(name: "/Login", page: () => Log_In()),
+              GetPage(name: "/Regist", page: () => Register()),
+              GetPage(name: "/MainScreen", page: () => Mainscreen()),
+              GetPage(name: "/Cart", page: () => Cart()),
+              GetPage(name: "/MyOrders", page: () => MyOrders()),
+              GetPage(name: "/Learn", page: () => Learn()),
+              GetPage(name: "/Settings", page: () => Settings()),
+              GetPage(name: "/Verify", page: () => VerifyAccount()),
+            ],
+          ),
+        );
+      },
     );
   }
 }

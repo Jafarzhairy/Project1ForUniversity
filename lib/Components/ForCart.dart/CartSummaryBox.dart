@@ -29,9 +29,9 @@ class CartSummaryBox extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               MyText(
-                yourtext: "Subtotal",
+                yourtext: "Subtotal".tr,
                 fontFamily: "Manrope",
-                textColor: MyColor.colorForBellowInCartInDark,
+                textColor: MyColor.colorForBellowInCart,
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w500,
                 fontStyle: FontStyle.normal,
@@ -40,7 +40,7 @@ class CartSummaryBox extends StatelessWidget {
                 builder: (controller) => MyText(
                   yourtext: "${controller.totalPriceForCart}\$",
                   fontFamily: "Manrope",
-                  textColor: MyColor.colorForBellowInCartInDark,
+                  textColor: MyColor.colorForBellowInCart,
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w500,
                   fontStyle: FontStyle.normal,
@@ -53,17 +53,17 @@ class CartSummaryBox extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               MyText(
-                yourtext: "Shipping",
+                yourtext: "Shopping",
                 fontFamily: "Manrope",
-                textColor: MyColor.colorForBellowInCartInDark,
+                textColor: MyColor.colorForBellowInCart,
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w500,
                 fontStyle: FontStyle.normal,
               ),
               MyText(
-                yourtext: "      Free",
+                yourtext: "      Free".tr,
                 fontFamily: "Manrope",
-                textColor: MyColor.colorForBellowInCartInDark,
+                textColor: MyColor.colorForBellowInCart,
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w500,
                 fontStyle: FontStyle.normal,
@@ -77,9 +77,9 @@ class CartSummaryBox extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               MyText(
-                yourtext: "Total",
+                yourtext: "22".tr,
                 fontFamily: "Manrope",
-                textColor: MyColor.colorForBellowInCartInDark,
+                textColor: MyColor.colorForBellowInCart,
                 fontSize: 18.sp,
                 fontWeight: FontWeight.bold,
                 fontStyle: FontStyle.normal,
@@ -88,7 +88,7 @@ class CartSummaryBox extends StatelessWidget {
                 builder: (controller) => MyText(
                   yourtext: "${controller.totalPriceForCart}\$",
                   fontFamily: "Manrope",
-                  textColor: MyColor.colorForBellowInCartInDark,
+                  textColor: MyColor.colorForBellowInCart,
                   fontSize: 18.sp,
                   fontWeight: FontWeight.bold,
                   fontStyle: FontStyle.normal,
@@ -107,7 +107,7 @@ class CartSummaryBox extends StatelessWidget {
                 high: 45.h,
                 width: 230.w,
                 color: const Color(0xffD4AF37),
-                text: " PROCEED TO CHECKOUT",
+                text: " PROCEED TO CHECKOUT".tr,
                 textsize: 16.r,
                 BorderColor: const Color(0xffD4AF37),
                 textcolor: const Color(0xffffffff),

@@ -4,24 +4,43 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
+import 'package:ouron/Components/ForgetPassword/ForOTP.dart';
+import 'package:ouron/Components/ForgetPassword/NewPassswordDialog.dart';
+import 'package:ouron/Components/HelperForNotefecation.dart';
 import 'package:ouron/Components/URLFromBackEnd.dart';
+import 'package:ouron/Controller/AudioController.dart';
+import 'package:ouron/Controller/ControllerNotefecation.dart';
+import 'package:ouron/Controller/ControllerimagePicker.dart';
+import 'package:ouron/Controller/SellController.dart';
 import 'package:ouron/Controller/ShopController.dart';
+import 'package:ouron/view/Log_In.dart';
 import 'package:ouron/view/Shared_Pref.dart';
 
 class ControllerAPI extends GetxController {
+  var notificationsList = <Helperfornotefecation>[].obs;
+  NotificationController con = Get.put(NotificationController());
+  // int unreadCount = 0;
+  File? idCardImage;
+  File? personalImage;
   String name = "";
   String imagePersonal = "";
   var title = "";
   String? token = "";
+  String email1 = "";
   String tokenAG = "";
   bool isFavorite = false;
   bool isLoadingForCart = true;
   List<dynamic> productsList = [];
   List<dynamic> favoritsList = [];
   List<dynamic> cartList = [];
+  List<dynamic> infoSeller1 = [];
+  String emailPassword = "";
+  bool isLoadingSellerInfo = true; // 🌟 ضفنا هاد المتغير
   double totalPriceForCart = 0;
   bool ifYouHaveAccountWithGoogle = false;
-
+  SellController sellController = Get.put(SellController());
+  ControllerimagePicker imagesAndVideos = Get.put(ControllerimagePicker());
+  AudioController clearAudio = Get.put(AudioController());
   Future<void> apiForLogIn({
     required TextEditingController email,
     required TextEditingController password,
@@ -39,13 +58,26 @@ class ControllerAPI extends GetxController {
       if (respone.statusCode == 200) {
         final data = json.decode(respone.body);
         final Map<String, dynamic> infoLogIn = data;
-
+        print(infoLogIn);
         // 🌟 بناخذ التوكن وبنحفظه فوراً بالذاكرة
         String fetchedToken = infoLogIn["token"];
         Shared_Pred.setStringData(key: 'token', value: fetchedToken);
-
+        Shared_Pred.setStringData(
+          key: "user_id",
+          value: data['user']['id'].toString(),
+        );
+        print(
+          "888888888888888888888888888888888888888888888888888888888888888888888888",
+        );
+        print(Shared_Pred.getStringData(key: "user_id"));
+        print(
+          "888888888888888888888888888888888888888888888888888888888888888888888888",
+        );
         name = infoLogIn["user"]["name"];
-        imagePersonal = infoLogIn["user"]["imagePersonal"];
+        email1 = infoLogIn["user"]["email"];
+        Shared_Pred.setStringData(key: 'name', value: name);
+        Shared_Pred.setStringData(key: 'email', value: email1);
+        imagePersonal = "";
 
         Get.offAllNamed("/MainScreen");
       } else {
@@ -71,6 +103,9 @@ class ControllerAPI extends GetxController {
       var respone = await http.get(
         Uri.parse("$urlForBack/products-for-sale"),
         headers: {
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
           "Authorization": "Bearer $token",
           "Content-Type": "application/json",
           "Accept": "application/json",
@@ -123,6 +158,9 @@ class ControllerAPI extends GetxController {
       );
 
       request.headers.addAll({
+        "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+            ? "ar"
+            : "en",
         "Authorization": "Bearer $token",
         "Accept": "application/json",
       });
@@ -183,6 +221,10 @@ class ControllerAPI extends GetxController {
         if (Get.isRegistered<ShopController>()) {
           Get.find<ShopController>().fetchDataAndShow();
         }
+        sellController.clearAllFields();
+        imagesAndVideos.clearMedia();
+        clearAudio.clearAudio();
+        // 🌟 بعد نجاح الرفع، نفضي الحقول فوراً
         await apiForShop();
       } else {
         // حالة الفشل
@@ -208,6 +250,9 @@ class ControllerAPI extends GetxController {
       var response = await http.post(
         Uri.parse("$urlForBack/favorite"),
         headers: {
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
           "Authorization": "Bearer $token",
           "Content-Type": "application/json",
           "Accept": "application/json",
@@ -242,21 +287,39 @@ class ControllerAPI extends GetxController {
     try {
       var respon = await http.post(
         Uri.parse("$urlForBack/logout"),
-        headers: {"Authorization": "Bearer $token"},
+        headers: {
+          "Authorization": "Bearer $token",
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
       );
+
       if (respon.statusCode == 200) {
+        // 1. مسح الداتا من الذاكرة المحلية
+        Shared_Pred.setStringData(key: 'token', value: "");
+        Shared_Pred.setStringData(key: 'user_id', value: "");
+
+        // 2. 🌟 تدمير الكنترولرات بالقوة (force: true) لحتى نضمن إنهم انحذفوا حتى لو كانوا Permanent
+        Get.delete<NotificationController>(force: true);
+        // Get.delete<ControllerAPI>(force: true);
+        Get.delete<ShopController>(force: true);
+
+        // 3. إظهار رسالة النجاح
         Get.snackbar(
-          "LogOut ",
+          "LogOut",
           "Logged out successfully",
           backgroundColor: Colors.green,
+          colorText: Colors.white,
         );
-        Shared_Pred.setStringData(key: 'token', value: ""); // Clear token
-        // Handle successful logout
+
+        // 4. 🌟 إجباري: فك التعليق عن هاد السطر! (حط اسم شاشة تسجيل الدخول تبعك بدال LoginScreen)
+        Get.offAll(() => Log_In());
       }
     } catch (e) {
       Get.snackbar("Error", e.toString(), backgroundColor: Colors.red);
     }
-    update();
+    // update();
   }
 
   Future<void> getFavourits() async {
@@ -267,6 +330,9 @@ class ControllerAPI extends GetxController {
         headers: {
           "Authorization": "Bearer $token",
           "Accept": "application/json",
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
         },
       );
       if (respo.statusCode == 200) {
@@ -305,6 +371,9 @@ class ControllerAPI extends GetxController {
         headers: {
           "Authorization": "Bearer $token",
           "Accept": "application/json",
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
         },
       );
 
@@ -338,6 +407,9 @@ class ControllerAPI extends GetxController {
       var response = await http.delete(
         Uri.parse("$urlForBack/Cart/delete"),
         headers: {
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
           "Authorization": "Bearer $token",
           "Accept": "application/json",
           "Content-Type": "application/json",
@@ -431,6 +503,9 @@ class ControllerAPI extends GetxController {
       var response = await http.post(
         apiUrl,
         headers: {
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
           'Accept': 'application/json',
           'Content-Type': 'application/json',
         },
@@ -561,6 +636,9 @@ class ControllerAPI extends GetxController {
         headers: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
+          'Accept-Language': Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
         },
         body: jsonEncode({'provider_token': providerToken}),
       );
@@ -648,11 +726,15 @@ class ControllerAPI extends GetxController {
       var res = await http.post(
         Uri.parse("$urlForBack/Cart/checkout"),
         headers: {
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
           "Authorization": "Bearer $token",
           'Accept': 'application/json',
           'Content-Type': 'application/json',
         },
       );
+
       if (res.statusCode == 200) {
         await viewCart();
         Get.snackbar(
@@ -661,7 +743,7 @@ class ControllerAPI extends GetxController {
           "",
           titleText: Text("Success ", style: TextStyle(color: Colors.white)),
           messageText: Text(
-            "Buying successfuly you can tracing it form Orders ",
+            " ",
             style: TextStyle(
               color: const Color.fromARGB(31, 0, 0, 0),
               fontSize: 16,
@@ -673,6 +755,625 @@ class ControllerAPI extends GetxController {
       }
     } catch (e) {
       print(e.toString());
+    }
+  }
+
+  Future<void> verifyOtpCode(String pinCode, String userEmail) async {
+    // سحب الإيميل من الكونترولر تبع الشاشة الأولى
+
+    // رابط الـ API تبع لارافل (تأكد من اسم المسار عندك بملف api.php)
+    var url = Uri.parse('$urlForBack/password/verify-code');
+
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          'Accept': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+        body: {
+          'email': userEmail,
+          'key': pinCode, // الكود اللي اجا من المربعات
+        },
+      );
+
+      if (response.statusCode == 200) {
+        // 🌟 الكود صحيح!
+        Get.snackbar(
+          "نجاح",
+          "تم التحقق بنجاح",
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+
+        // هون بتسكر الديالوج وبتنقله لشاشة إدخال كلمة المرور الجديدة
+        NewPasswordDialog.show();
+
+        // Get.to(() => ResetPasswordScreen());
+      } else {
+        // الكود غلط أو منتهي الصلاحية
+        Get.snackbar(
+          "خطأ",
+          "الكود غير صحيح أو منتهي الصلاحية",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar("مشكلة بالاتصال", "تأكد من تشغيل السيرفر المحلي");
+    }
+  }
+
+  Future<void> sendEmail(String userEmail) async {
+    // سحب الإيميل من الكونترولر تبع الشاشة الأولى
+
+    // رابط الـ API تبع لارافل (تأكد من اسم المسار عندك بملف api.php)
+    var url = Uri.parse('$urlForBack/password/forget');
+
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          'Accept': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+        body: {
+          'email': userEmail,
+          // الكود اللي اجا من المربعات
+        },
+      );
+
+      if (response.statusCode == 200) {
+        emailPassword = userEmail;
+        // 🌟 الكود صحيح!
+        Get.snackbar(
+          "نجاح",
+          "تم التحقق بنجاح",
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+
+        // هون بتسكر الديالوج وبتنقله لشاشة إدخال كلمة المرور الجديدة
+        Get.back();
+        OtpDialog.show();
+        // Get.to(() => ResetPasswordScreen());
+      } else {
+        // الكود غلط أو منتهي الصلاحية
+        Get.snackbar(
+          "خطأ",
+          "الكود غير صحيح أو منتهي الصلاحية",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar("مشكلة بالاتصال", "تأكد من تشغيل السيرفر المحلي");
+    }
+  }
+
+  Future<void> newPassword(String newPassword, String email) async {
+    var url = Uri.parse('$urlForBack/password/reset');
+
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          'Accept': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+        body: {'email': email, 'password': newPassword},
+      );
+
+      if (response.statusCode == 200) {
+        Get.back();
+        print("hghjghjgjhgjhgjhgjh");
+        // 🌟 الكود صحيح!
+        Get.snackbar(
+          "نجاح",
+          "تم تغيير كلمة المرور بنجاح",
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+      } else {
+        // 🌟 التعديل السحري هون: فك تشفير الـ JSON أولاً
+        var responseBody = jsonDecode(response.body);
+        String message1 = responseBody['message'];
+
+        Get.snackbar(
+          "خطأ",
+          message1,
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      // 🌟 هون رح يطبعلك الخطأ الحقيقي بالـ Terminal لحتى ما تضيع
+      print("========= الخطأ الحقيقي هو =========");
+      print(e);
+
+      Get.snackbar("مشكلة بالاتصال", "تأكد من تشغيل السيرفر المحلي والواي فاي");
+    }
+  }
+
+  Future<void> sendTokenForVerify(String tokenVerify) async {
+    // سحب الإيميل من الكونترولر تبع الشاشة الأولى
+
+    // رابط الـ API تبع لارافل (تأكد من اسم المسار عندك بملف api.php)
+    var url = Uri.parse('$urlForBack/verification1');
+
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          "Authorization": "Bearer $tokenVerify",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+      );
+
+      if (response.statusCode == 200) {
+        // 🌟 الكود صحيح!
+        Get.snackbar(
+          "8".tr,
+          "9".tr,
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+
+        // هون بتسكر الديالوج وبتنقله لشاشة إدخال كلمة المرور الجديدة
+
+        // Get.to(() => ResetPasswordScreen());
+      } else {
+        // الكود غلط أو منتهي الصلاحية
+        Get.snackbar(
+          "10".tr,
+          "11".tr,
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar("مشكلة بالاتصال", "تأكد من تشغيل السيرفر المحلي");
+    }
+    update();
+  }
+
+  Future<void> sendTokenForVerifyandCode(
+    String tokenVerify,
+    String code,
+  ) async {
+    var url = Uri.parse('$urlForBack/verification2');
+
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          "Authorization": "Bearer $tokenVerify",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+        body: jsonEncode({'key': code}),
+      );
+
+      if (response.statusCode == 200) {
+        // 🌟 إذا الكود صح، منكمل لرفع الصور ومنرجع نتيجة الرفع
+        await verify(tokenVerify);
+      } else {
+        Get.snackbar(
+          "10".tr,
+          "11".tr,
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+        // 🌟 فشل
+      }
+    } catch (e) {
+      Get.snackbar("مشكلة بالاتصال", "تأكد من تشغيل السيرفر المحلي");
+      // 🌟 فشل
+    }
+    update();
+  }
+
+  Future<void> verify(String tokenVerify) async {
+    var url = Uri.parse('$urlForBack/verification3');
+
+    try {
+      var request = http.MultipartRequest('POST', url);
+      request.headers.addAll({
+        "Authorization": "Bearer $tokenVerify",
+        'Accept': 'application/json',
+        "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+            ? "ar"
+            : "en",
+      });
+
+      request.files.add(
+        await http.MultipartFile.fromPath('imagePersonal', idCardImage!.path),
+      );
+      request.files.add(
+        await http.MultipartFile.fromPath('imageId', personalImage!.path),
+      );
+
+      var streamedResponse = await request.send();
+      var response = await http.Response.fromStream(streamedResponse);
+
+      if (response.statusCode == 200) {
+        Get.snackbar(
+          "نجاح",
+          "تم إرسال بيانات التوثيق بنجاح",
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+        idCardImage = null;
+        personalImage = null;
+        update();
+        // 🌟 نجاح كامل!
+      } else {
+        print("❌ Error from Backend: ${response.statusCode}");
+        print("❌ Error Body: ${response.body}");
+        Get.snackbar(
+          "خطأ",
+          "jjjjjjjjjjjjjjjjjjjjj",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+        // 🌟 فشل
+      }
+    } catch (e) {
+      Get.snackbar("مشكلة بالاتصال", "تأكد من اتصالك بالإنترنت");
+      // 🌟 فشل
+    }
+    update();
+  }
+
+  Future<void> changePassword(
+    String currentPassword,
+    String newPassword,
+  ) async {
+    var url = Uri.parse('$urlForBack/password/change');
+    String? token1 =
+        (Shared_Pred.getStringData(key: "token") ??
+        Shared_Pred.getStringData(key: "tokenAG"));
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+          "Authorization": "Bearer $token1",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode({
+          'old_password': currentPassword,
+          'new_password': newPassword,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        Get.snackbar(
+          "نجاح",
+          "تم تغيير كلمة المرور بنجاح",
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+      } else {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        Get.snackbar(
+          "خطأ",
+          data["message"] ?? "حدث خطأ أثناء تغيير كلمة المرور",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar("مشكلة بالاتصال", "تأكد من اتصالك بالإنترنت");
+    }
+    update();
+  }
+
+  Future<void> buyingCart() async {
+    var url = Uri.parse('$urlForBack/Cart/checkout');
+    String? token1 =
+        (Shared_Pred.getStringData(key: "token") ??
+        Shared_Pred.getStringData(key: "tokenAG"));
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+          "Authorization": "Bearer $token1",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        await viewCart();
+        Get.snackbar(
+          "نجاح",
+          data["message"],
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+      } else {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        Get.snackbar(
+          "خطأ",
+          data["error"],
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar("مشكلة بالاتصال", "تأكد من اتصالك بالإنترنت");
+    }
+    update();
+  }
+
+  Future<void> infoSeller() async {
+    isLoadingSellerInfo = true; // 🌟 بدأنا التحميل
+    update(); // تحديث الشاشة لتعرض الدائرة
+
+    var url = Uri.parse('$urlForBack/seller/my-stats');
+    String? token1 =
+        (Shared_Pred.getStringData(key: "token") ??
+        Shared_Pred.getStringData(key: "tokenAG"));
+
+    print("🌐 جاري الاتصال بـ: $url");
+    print("🔑 التوكن: $token1");
+
+    try {
+      var response = await http.get(
+        url,
+        headers: {
+          "Authorization": "Bearer $token1",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+      );
+
+      print("📦 حالة السيرفر: ${response.statusCode}");
+      print("📄 الرد: ${response.body}");
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        infoSeller1 = [data['data']]; // 🌟 تفادينا مشكلة الـ null
+      } else {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        Get.snackbar(
+          "خطأ",
+          data["error"] ?? "مشكلة بالسيرفر",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      print("❌ خطأ بالاتصال: $e");
+      Get.snackbar("مشكلة بالاتصال", "تأكد من اتصالك بالإنترنت");
+    } finally {
+      isLoadingSellerInfo = false; // 🌟 بكل الأحوال (نجح أو فشل) منوقف التحميل
+      update(); // تحديث الشاشة لتختفي الدائرة
+    }
+  }
+
+  // Future<void> unread() async {
+  //   // 🌟 بدأنا التحميل
+  //   // تحديث الشاشة لتعرض الدائرة
+
+  //   var url = Uri.parse('$urlForBack/notifications/unread-count');
+  //   String? token1 =
+  //       (Shared_Pred.getStringData(key: "token") ??
+  //       Shared_Pred.getStringData(key: "tokenAG"));
+
+  //   print("🌐 جاري الاتصال بـ: $url");
+  //   print("🔑 التوكن: $token1");
+
+  //   try {
+  //     var response = await http.get(
+  //       url,
+  //       headers: {
+  //         "Authorization": "Bearer $token1",
+  //         'Accept': 'application/json',
+  //         'Content-Type': 'application/json',
+  //         "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+  //             ? "ar"
+  //             : "en",
+  //       },
+  //     );
+
+  //     print("📦 حالة السيرفر: ${response.statusCode}");
+  //     print("📄 الرد: ${response.body}");
+  //     print("988888888888889999999999999999999999999999999999999999999999");
+  //     if (response.statusCode == 200) {
+  //       print("*****************************************");
+  //       final Map<String, dynamic> data = jsonDecode(response.body);
+  //       unreadCount = data['unread_count'];
+  //       print("unreadCount: $unreadCount");
+  //       print(
+  //         "988888888888889999999999999999999999999999999999999999999999",
+  //       ); // 🌟 تفادينا مشكلة الـ null
+  //     } else {
+  //       final Map<String, dynamic> data = jsonDecode(response.body);
+  //       Get.snackbar(
+  //         "خطأ",
+  //         data["error"] ?? "مشكلة بالسيرفر",
+  //         backgroundColor: Colors.redAccent,
+  //         colorText: Colors.white,
+  //       );
+  //     }
+  //   } catch (e) {
+  //     print("❌ خطأ بالاتصال: $e");
+  //     Get.snackbar("مشكلة بالاتصال", "تأكد من اتصالك بالإنترنت");
+  //   } finally {
+  //     isLoadingSellerInfo = false; // 🌟 بكل الأحوال (نجح أو فشل) منوقف التحميل
+  //     update(); // تحديث الشاشة لتختفي الدائرة
+  //   }
+  // }
+
+  Future<void> makeItRead() async {
+    // 🌟 السحر هون: نصفّر العداد فوراً بالواجهة لحتى تختفي النقطة الحمراء بدون أي تأخير
+    Get.find<NotificationController>().unreadCount.value = 0;
+
+    var url = Uri.parse('$urlForBack/notifications/mark-as-read');
+    String? token1 =
+        (Shared_Pred.getStringData(key: "token") ??
+        Shared_Pred.getStringData(key: "tokenAG"));
+
+    try {
+      var response = await http.post(
+        url,
+        headers: {
+          "Authorization": "Bearer $token1",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+      );
+
+      if (response.statusCode == 200) {
+        await con.initWebSocket();
+        // تمت القراءة بنجاح بالسيرفر
+        print("✅ تمت قراءة الإشعارات بالسيرفر");
+      } else {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        Get.snackbar(
+          "خطأ",
+          data["error"] ?? "مشكلة بالسيرفر",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      print("❌ خطأ بالاتصال: $e");
+    }
+    // شلنا الـ update() لأنها ما بتلزم مع الـ Obx
+  }
+
+  Future<void> acceptOffer(int offerId) async {
+    print("9999999999999999999999999999999999999999999");
+    print("🌟 offerId: $offerId");
+
+    var url = Uri.parse('$urlForBack/offers/$offerId/accept');
+    String? token1 =
+        (Shared_Pred.getStringData(key: "token") ??
+        Shared_Pred.getStringData(key: "tokenAG"));
+
+    try {
+      var response = await http.patch(
+        url,
+        headers: {
+          "Authorization": "Bearer $token1",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+      );
+
+      if (response.statusCode == 200) {
+        // 👈 1. نجلب كونترولر الإشعارات للوصول للقائمة
+        final notifCtrl = Get.find<NotificationController>();
+
+        // 👈 2. نستخدم الأقواس المربعة [''] لأن الداتا هي Map
+        final index = notifCtrl.notificationsList.indexWhere(
+          (n) => n['transaction_id'] == offerId,
+        );
+
+        if (index != -1) {
+          // 👈 3. نعدل الحالة ونعمل ريفريش للقائمة
+          notifCtrl.notificationsList[index]['offer_status'] = 'accepted';
+          notifCtrl.notificationsList.refresh();
+        }
+
+        print("✅ تم قبول العرض وتحديث الواجهة");
+        // await notifCtrl.initWebSocket(); // استخدمنا notifCtrl بدلاً من con هنا
+      } else {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        Get.snackbar(
+          "خطأ",
+          data["message"] ?? "مشكلة بالسيرفر",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      print("❌ خطأ بالاتصال: $e");
+    }
+  }
+
+  Future<void> cancelOffer(int offerId) async {
+    print("9999999999999999999999999999999999999999999");
+    print("🌟 offerId: $offerId");
+
+    var url = Uri.parse('$urlForBack/offers/$offerId/reject');
+    String? token1 =
+        (Shared_Pred.getStringData(key: "token") ??
+        Shared_Pred.getStringData(key: "tokenAG"));
+
+    try {
+      var response = await http.patch(
+        url,
+        headers: {
+          "Authorization": "Bearer $token1",
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          "Accept-Language": Shared_Pred.getStringData(key: "lanapp") == "ar"
+              ? "ar"
+              : "en",
+        },
+      );
+
+      if (response.statusCode == 200) {
+        // 👈 1. نجلب كونترولر الإشعارات للوصول للقائمة
+        final notifCtrl = Get.find<NotificationController>();
+
+        // 👈 2. نستخدم الأقواس المربعة [''] لأن الداتا هي Map
+        final index = notifCtrl.notificationsList.indexWhere(
+          (n) => n['transaction_id'] == offerId,
+        );
+
+        if (index != -1) {
+          // 👈 3. نعدل الحالة ونعمل ريفريش للقائمة
+          notifCtrl.notificationsList[index]['offer_status'] = 'rejected';
+          notifCtrl.notificationsList.refresh();
+        }
+
+        print("✅ تم قبول العرض وتحديث الواجهة");
+        // await notifCtrl.initWebSocket(); // استخدمنا notifCtrl بدلاً من con هنا
+      } else {
+        final Map<String, dynamic> data = jsonDecode(response.body);
+        Get.snackbar(
+          "خطأ",
+          data["message"] ?? "مشكلة بالسيرفر",
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      print("❌ خطأ بالاتصال: $e");
     }
   }
 }

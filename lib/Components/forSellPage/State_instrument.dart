@@ -31,11 +31,10 @@ class StateInstrument extends StatelessWidget {
             Row(
               children: [
                 MyText(
-                  yourtext: "I will buy it for:", // 💡 تصحيح إملائي
+                  yourtext: "I will put it for:".tr, // 💡 تصحيح إملائي
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
-                  textColor:
-                      MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                  textColor: MyColor.colorForTextListAddNewInstrumentInSell,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
                 ),
@@ -49,11 +48,10 @@ class StateInstrument extends StatelessWidget {
                 ),
                 // SizedBox(width: 5.w),
                 MyText(
-                  yourtext: "Renting", // 💡 تصحيح إملائي
+                  yourtext: "Renting".tr, // 💡 تصحيح إملائي
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
-                  textColor:
-                      MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                  textColor: MyColor.colorForTextListAddNewInstrumentInSell,
                   fontSize: 14.sp,
                   fontWeight: FontWeight(1),
                 ),
@@ -67,11 +65,10 @@ class StateInstrument extends StatelessWidget {
                 ),
                 SizedBox(width: 5.w),
                 MyText(
-                  yourtext: "Selling",
+                  yourtext: "Selling".tr,
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
-                  textColor:
-                      MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                  textColor: MyColor.colorForTextListAddNewInstrumentInSell,
                   fontSize: 14.sp,
                   fontWeight: FontWeight(1),
                 ),
@@ -85,11 +82,10 @@ class StateInstrument extends StatelessWidget {
             Row(
               children: [
                 MyText(
-                  yourtext: "Instrument State :", // 💡 ترتيب الكلمات
+                  yourtext: "Instrument State :".tr, // 💡 ترتيب الكلمات
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
-                  textColor:
-                      MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                  textColor: MyColor.colorForTextListAddNewInstrumentInSell,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w800,
                 ),
@@ -106,11 +102,10 @@ class StateInstrument extends StatelessWidget {
                 ),
                 // SizedBox(width: 5.w),
                 MyText(
-                  yourtext: "New",
+                  yourtext: "New".tr,
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
-                  textColor:
-                      MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                  textColor: MyColor.colorForTextListAddNewInstrumentInSell,
                   fontSize: 14.sp,
                   fontWeight: FontWeight(1),
                 ),
@@ -127,11 +122,10 @@ class StateInstrument extends StatelessWidget {
                 ),
                 // SizedBox(width: 5.w),
                 MyText(
-                  yourtext: "Used",
+                  yourtext: "Used".tr,
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
-                  textColor:
-                      MyColor.colorForTextListAddNewInstrumentInSellInDark,
+                  textColor: MyColor.colorForTextListAddNewInstrumentInSell,
                   fontSize: 14.sp,
                   fontWeight: FontWeight(1),
                 ),
@@ -147,11 +141,11 @@ class StateInstrument extends StatelessWidget {
                     children: [
                       SizedBox(height: 20.h),
                       MyText(
-                        yourtext: "Rent / Day (\$)",
+                        yourtext: "Rent / Day (\$)".tr,
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
-                        textColor: MyColor
-                            .colorForTextListAddNewInstrumentInSellInDark,
+                        textColor:
+                            MyColor.colorForTextListAddNewInstrumentInSell,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w800,
                       ),
@@ -159,7 +153,7 @@ class StateInstrument extends StatelessWidget {
                       textFormField(
                         keyBoardType: TextInputType
                             .number, // 💡 ضفتلك كيبورد أرقام هون كمان لسهولة الاستخدام
-                        hint: "Rent price",
+                        hint: "Rent price".tr,
                         controller:
                             controller.rentController, // 👈 من الكنترولر
                         key1: controller.keyForRent, // 👈 من الكنترولر
@@ -175,25 +169,25 @@ class StateInstrument extends StatelessWidget {
                     children: [
                       SizedBox(height: 20.h),
                       MyText(
-                        yourtext: "Selling Price (\$)",
+                        yourtext: "Selling Price (\$)".tr,
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
-                        textColor: MyColor
-                            .colorForTextListAddNewInstrumentInSellInDark,
+                        textColor:
+                            MyColor.colorForTextListAddNewInstrumentInSell,
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w800,
                       ),
                       SizedBox(height: 8.h),
                       textFormField(
                         keyBoardType: TextInputType.number,
-                        hint: "Sell price",
+                        hint: "Sell price".tr,
                         controller:
                             controller.sellController, // 👈 من الكنترولر
                         key1: controller.keyForSell, // 👈 من الكنترولر
                         fontSize: 16.sp,
                         height: 60.h,
                         width: 130.w,
-                        color: Colors.white.withOpacity(0.5),
+                        color: MyColor.colorForTextListAddNewInstrumentInSell,
                       ),
                     ],
                   ),
@@ -204,23 +198,23 @@ class StateInstrument extends StatelessWidget {
             // 4. قسم عدد الآلات
             // ==========================================
             MyText(
-              yourtext:
-                  "How many instruments do you have of this type?", // 💡 تصحيح إملائي
+              yourtext: "How many instruments do you have of this type?"
+                  .tr, // 💡 تصحيح إملائي
               fontFamily: "Manrope",
               fontStyle: FontStyle.normal,
-              textColor: MyColor.colorForTextListAddNewInstrumentInSellInDark,
+              textColor: MyColor.colorForTextListAddNewInstrumentInSell,
               fontSize: 15.sp,
               fontWeight: FontWeight.w800,
             ),
             SizedBox(height: 10.h),
             textFormField(
-              hint: 'Input Number',
+              hint: 'Input Number'.tr,
               controller: controller.numController, // 👈 من الكنترولر
               key1: controller.numberOfInstrumentKey, // 👈 من الكنترولر
               fontSize: 16.sp,
               height: 60.h,
               width: 280.w,
-              color: Colors.white.withOpacity(0.5),
+              color: MyColor.colorForTextListAddNewInstrumentInSell,
               keyBoardType: TextInputType.number,
             ),
           ],

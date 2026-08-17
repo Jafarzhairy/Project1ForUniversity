@@ -71,4 +71,23 @@ class SellController extends GetxController {
     numController.dispose();
     super.onClose();
   }
+  // ==========================================
+  // 6. تفريغ الحقول بعد التنفيذ بنجاح
+  // ==========================================
+  void clearAllFields() {
+    titleController.clear();
+    descController.clear();
+    sellController.clear();
+    rentController.clear();
+    numController.clear();
+
+    // تصفير أزرار الراديو كمان لترجع للحالة الافتراضية
+    myState = 0;
+    instrumentType1 = 0;
+    instrumentType2 = 0;
+    stateInstrument = 0;
+    instrumentCondition = "";
+
+    update(); // 🌟 تحديث الواجهة عشان تفضى الحقول فوراً
+  }
 }

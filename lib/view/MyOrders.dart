@@ -41,6 +41,12 @@ List MyListForInstr = [
     "price": "320",
     "status": "pending",
   },
+   {
+    "image": "images/images (1).jpg",
+    "date": "12-1-2021",
+    "price": "320",
+    "status": "pending",
+  },
 ];
 
 class _MyOrdersState extends State<MyOrders> {
@@ -56,7 +62,7 @@ class _MyOrdersState extends State<MyOrders> {
           size: 32,
           color: Color(0xffD4AF37), // حطيتلك لونك الذهبي، فيك تحطه Colors.white
         ),
-        backgroundColor: MyColor.appBarColorInDark,
+        backgroundColor: MyColor.appBarColor  ,
         flexibleSpace: Container(
           margin: EdgeInsets.only(top: 20.h),
           child: ListTile(

@@ -53,9 +53,7 @@ class RegisterController extends GetxController {
 
      
       if (request.statusCode == 201 || request.statusCode == 200) {
-        print(
-          "*******************************--------------------------------",
-        );
+       
         final Map<String, dynamic> data = jsonDecode(request.body);
 
         Get.snackbar(

@@ -32,7 +32,7 @@ class _CardforfavoriteState extends State<Cardforfavorite> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: MyColor.colorForCardBackGroundInFavoriteInDark,
+        color: MyColor.colorForCardBackGroundInFavorite,
         borderRadius: BorderRadius.all(Radius.circular(12.r)),
       ),
       child: Column(
@@ -66,10 +66,10 @@ class _CardforfavoriteState extends State<Cardforfavorite> {
                       boxShadow: [
                         BoxShadow(
                           blurRadius: 4,
-                          color: MyColor.colorForBackGrounIconInFavoriteInDark,
+                          color: MyColor.colorForBackGrounIconInFavorite,
                         ),
                       ],
-                      color: MyColor.colorForBackGrounIconInFavoriteInDark,
+                      color: MyColor.colorForBackGrounIconInFavorite,
                       borderRadius: BorderRadius.all(Radius.circular(36.r)),
                     ),
                     child: Icon(Icons.favorite, color: Colors.red, size: 24.sp),
@@ -88,7 +88,7 @@ class _CardforfavoriteState extends State<Cardforfavorite> {
                   yourtext: widget.nameINstrument,
                   fontFamily: "EB Garamond",
                   fontStyle: FontStyle.normal,
-                  textColor: MyColor.colorForNameInstrumentInFavoriteInDark,
+                  textColor: MyColor.colorForNameInstrumentInFavorite,
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w400,
                 ),
@@ -100,7 +100,7 @@ class _CardforfavoriteState extends State<Cardforfavorite> {
                   yourtext: "\$${widget.price.toStringAsFixed(2)}",
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
-                  textColor: MyColor.colorForPriceInFavoriteInDark,
+                  textColor: MyColor.colorForPriceInFavorite,
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w400,
                 ),

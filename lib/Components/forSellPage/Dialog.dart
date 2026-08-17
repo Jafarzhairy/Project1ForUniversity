@@ -10,8 +10,9 @@ import 'package:ouron/Components/button_helper.dart';
 class ConfirmUploadDialog {
   // عملناها دالة Static لحتى نستدعيها باسم الكلاس مباشرة
   // حطينا بقلبها دالة onConfirm لحتى ترجعلنا الخيارات اللي اختارها المستخدم
-  static void show({required Function(int announcement, int repricing) onConfirm}) {
-    
+  static void show({
+    required Function(int announcement, int repricing) onConfirm,
+  }) {
     // هدول المتغيرات صاروا خاصين بالديالوج لحاله وما عاد يخربطوا الصفحة الأساسية
     int stateOrder = 0;
     int statePricer = 0;
@@ -35,7 +36,7 @@ class ConfirmUploadDialog {
                 // ------------------ السؤال الأول ------------------
                 ListTile(
                   title: MyText(
-                    yourtext: "Do You Want To Publish That For All User : That's Cost 5 \$",
+                    yourtext: 'publish_cost_msg'.tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: const Color.fromARGB(115, 210, 196, 196),
@@ -46,7 +47,7 @@ class ConfirmUploadDialog {
                 Row(
                   children: [
                     Container(
-                      margin: const EdgeInsets.only(left: 10),
+                      margin: EdgeInsets.only(left: 10.w, right: 10.w),
                       child: Radiolist(
                         number: 1,
                         groupValue: stateOrder,
@@ -59,7 +60,7 @@ class ConfirmUploadDialog {
                       ),
                     ),
                     MyText(
-                      yourtext: "Yes",
+                      yourtext: "Yes".tr,
                       fontFamily: "Manrope",
                       fontStyle: FontStyle.normal,
                       textColor: const Color.fromARGB(255, 255, 255, 253),
@@ -67,7 +68,7 @@ class ConfirmUploadDialog {
                       fontWeight: FontWeight(1),
                     ),
                     Container(
-                      margin: const EdgeInsets.only(left: 30),
+                      margin: EdgeInsets.only(left: 30.w, right: 30.w),
                       child: Radiolist(
                         number: 2,
                         groupValue: stateOrder,
@@ -80,7 +81,7 @@ class ConfirmUploadDialog {
                       ),
                     ),
                     MyText(
-                      yourtext: "No",
+                      yourtext: "No".tr,
                       fontFamily: "Manrope",
                       fontStyle: FontStyle.normal,
                       textColor: const Color.fromARGB(255, 255, 255, 253),
@@ -94,7 +95,9 @@ class ConfirmUploadDialog {
                 // ------------------ السؤال الثاني ------------------
                 ListTile(
                   title: MyText(
-                    yourtext: "Do You Want To Let Users Discuss With you about Price For This Instrument",
+                    yourtext:
+                        "Do You Want To Let Users Discuss With you about Price For This Instrument"
+                            .tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: const Color.fromARGB(115, 210, 196, 196),
@@ -105,7 +108,7 @@ class ConfirmUploadDialog {
                 Row(
                   children: [
                     Container(
-                      margin: const EdgeInsets.only(left: 10),
+                      margin: EdgeInsets.only(left: 10.w, right: 10.w),
                       child: Radiolist(
                         number: 1,
                         groupValue: statePricer,
@@ -118,7 +121,7 @@ class ConfirmUploadDialog {
                       ),
                     ),
                     MyText(
-                      yourtext: "Yes",
+                      yourtext: "Yes".tr,
                       fontFamily: "Manrope",
                       fontStyle: FontStyle.normal,
                       textColor: const Color.fromARGB(255, 255, 255, 253),
@@ -126,7 +129,7 @@ class ConfirmUploadDialog {
                       fontWeight: FontWeight(1),
                     ),
                     Container(
-                      margin: const EdgeInsets.only(left: 30),
+                      margin: EdgeInsets.only(left: 30.w, right: 30.w),
                       child: Radiolist(
                         number: 2,
                         groupValue: statePricer,
@@ -139,7 +142,7 @@ class ConfirmUploadDialog {
                       ),
                     ),
                     MyText(
-                      yourtext: "No",
+                      yourtext: "No".tr,
                       fontFamily: "Manrope",
                       fontStyle: FontStyle.normal,
                       textColor: const Color.fromARGB(255, 255, 255, 253),
@@ -157,11 +160,12 @@ class ConfirmUploadDialog {
                     onConfirm(announcement, repricing);
                   },
                   child: Center(
-                    child: buttonHelper( // تأكد إنك عامل import للـ buttonHelper
+                    child: buttonHelper(
+                      // تأكد إنك عامل import للـ buttonHelper
                       high: 50.h,
                       width: 280.w,
                       color: const Color(0xffD4AF37),
-                      text: "Confirm",
+                      text: "Confirm".tr,
                       textsize: 16.sp,
                       BorderColor: const Color(0xffD4AF37),
                       textcolor: Colors.white,

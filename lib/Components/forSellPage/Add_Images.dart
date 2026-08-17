@@ -20,10 +20,10 @@ class AddImages extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MyText(
-          yourtext: "Instrument's Photos (Up to 3)", // 💡 تصليح الإملاء
+          yourtext: "Instrument's Photos (Up to 3)".tr, // 💡 تصليح الإملاء
           fontFamily: "Manrope",
           fontStyle: FontStyle.normal,
-          textColor: MyColor.colorForTextListAddNewInstrumentInSellInDark,
+          textColor: MyColor.colorForTextListAddNewInstrumentInSell,
           fontSize: 15.sp,
           fontWeight: FontWeight.w800, // خليتها 800 لتتناسق مع باقي العناوين (اختياري)
         ),

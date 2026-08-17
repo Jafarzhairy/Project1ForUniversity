@@ -25,12 +25,12 @@ class Cart extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         iconTheme: IconThemeData(color: const Color(0xffD4AF37), size: 30.r),
-        backgroundColor: MyColor.drawerColorInDark,
+        backgroundColor: MyColor.drawerColor,
         title: MyText(
-          yourtext: "Your Cart",
+          yourtext: "14".tr, // 🌟 استخدمنا الترجمة هنا
           fontFamily: "EB Garamond",
           fontStyle: FontStyle.normal,
-          textColor: MyColor.colorForTitleInFavoriteInDark,
+          textColor: MyColor.colorForTitleInFavorite,
           fontSize: 24.sp,
           fontWeight: FontWeight.bold,
         ),
@@ -57,7 +57,7 @@ class Cart extends StatelessWidget {
           if (controller.cartList.isEmpty) {
             return Center(
               child: MyText(
-                yourtext: "Empty Cart",
+                yourtext: "Empty Cart".tr,
                 fontFamily: "Manrope",
                 textColor: const Color(0xffD4AF37),
                 fontSize: 36.sp,

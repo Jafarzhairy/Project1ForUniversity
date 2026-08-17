@@ -178,4 +178,11 @@ class ControllerimagePicker extends GetxController {
       ),
     );
   }
+  // ==========================================
+  // دالة لتفريغ الصور والفيديو بعد التنفيذ بنجاح
+  // ==========================================
+  void clearMedia() {
+    selectedImages.clear(); // بتمسح كل الصور من المصفوفة
+    selectedVideo.value = null; // بترجع قيمة الفيديو لفارغ
+  }
 }

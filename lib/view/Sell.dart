@@ -29,7 +29,7 @@ class Sell extends StatelessWidget {
     Get.put(VideoController());
     return Center(
       child: Container(
-        color: MyColor.colorForBackGroundSellInDark,
+        color: MyColor.colorForBackGroundSell,
         child: Container(
           margin: EdgeInsets.only(top: 32.h, left: 24.w, right: 24.w),
           child: SingleChildScrollView(
@@ -55,7 +55,7 @@ class Sell extends StatelessWidget {
                   width: 342.w,
                   // شلنا الـ height: 1800 لحتى الفورم ياخد الطول اللي بيحتاجه بس (أفضل للـ UI)
                   decoration: BoxDecoration(
-                    color: MyColor.colorForCardInSellInDark,
+                    color: MyColor.colorForCardInSell,
                     borderRadius: BorderRadius.all(Radius.circular(12.r)),
                   ),
                   child: Padding(

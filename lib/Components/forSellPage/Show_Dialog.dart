@@ -109,7 +109,7 @@ class ShowDialog extends StatelessWidget {
             high: 50.h,
             width: 280.w,
             color: const Color(0xffD4AF37),
-            text: "Upload Instrument",
+            text: "Upload Instrument".tr,
             textsize: 16.sp,
             BorderColor: const Color(0xffD4AF37),
             textcolor: Colors.white,

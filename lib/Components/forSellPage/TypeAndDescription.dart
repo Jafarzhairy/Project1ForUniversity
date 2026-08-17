@@ -8,7 +8,7 @@ import 'package:ouron/Components/appTextFieldInSell.dart';
 import 'package:ouron/Components/textFormField.dart';
 
 // 🌟 تأكد من مسار الكنترولر عندك
-import 'package:ouron/Controller/SellController.dart'; 
+import 'package:ouron/Controller/SellController.dart';
 
 // 🌟 حولناها لـ StatelessWidget
 class Type_And_Description extends StatelessWidget {
@@ -36,10 +36,10 @@ class Type_And_Description extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MyText(
-          yourtext: "List New Instrument",
+          yourtext: "List New Instrument".tr,
           fontFamily: "Manrope",
           fontStyle: FontStyle.normal,
-          textColor: MyColor.colorForTextInSellInDark,
+          textColor: MyColor.colorForTextInSell,
           fontSize: 24.sp,
           fontWeight: FontWeight.w800,
         ),
@@ -47,8 +47,10 @@ class Type_And_Description extends StatelessWidget {
         SizedBox(
           child: AppTextFieldInSell(
             textEditingController: sellCtrl.titleController, // 👈 من الكنترولر
-            title: "Instrument Type",
-            hint: "Choose Your Instrument Type", // 💡 تصحيح إملائي
+            title: "Instrument Type".tr,
+            hint: "Choose Your Instrument Type".tr,
+
+            // 💡 تصحيح إملائي
             isReadOnly: true,
             onTextFieldTap: () {
               showModalBottomSheet(
@@ -78,12 +80,13 @@ class Type_And_Description extends StatelessWidget {
                             instrumentTypes[index],
                             style: TextStyle(
                               fontSize: 16.sp,
-                              color: MyColor.colorForTextInSellInDark,
+                              color: MyColor.colorForTextInSell,
                             ),
                           ),
                           onTap: () {
                             // 👈 تحديث القيمة بالكنترولر
-                            sellCtrl.titleController.text = instrumentTypes[index];
+                            sellCtrl.titleController.text =
+                                instrumentTypes[index];
                             Navigator.pop(context);
                           },
                         );
@@ -95,25 +98,26 @@ class Type_And_Description extends StatelessWidget {
             },
           ),
         ),
-        
+
         MyText(
-          yourtext: "Description",
+          yourtext: "Description".tr,
           fontFamily: "Manrope",
           fontStyle: FontStyle.normal,
-          textColor: MyColor.colorForTextListAddNewInstrumentInSellInDark,
+          textColor: MyColor.colorForTextListAddNewInstrumentInSell,
           fontSize: 16.sp,
           fontWeight: FontWeight.w800,
         ),
         SizedBox(height: 8.h),
 
         textFormField(
-          hint: "Describe the condition, history, and tone...", // 💡 ترتيب النص بشكل أجمل
+          hint: "Describe the condition, history, and tone..."
+              .tr, // 💡 ترتيب النص بشكل أجمل
           controller: sellCtrl.descController, // 👈 من الكنترولر
-          key1: sellCtrl.keyForDescription,   // 👈 من الكنترولر
+          key1: sellCtrl.keyForDescription, // 👈 من الكنترولر
           fontSize: 16.sp,
           height: 100.h,
           width: 280.w,
-          color: Colors.white.withOpacity(0.5),
+          color: MyColor.colorForTextListAddNewInstrumentInSell,
         ),
       ],
     );
