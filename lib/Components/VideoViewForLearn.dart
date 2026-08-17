@@ -7,6 +7,7 @@ import 'package:video_player/video_player.dart';
 
 class VideoView extends StatelessWidget {
   
+  late final String videoUrl;
   final VideoController controller = Get.put(VideoController());
 
   @override

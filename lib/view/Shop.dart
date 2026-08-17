@@ -144,7 +144,7 @@ class _ShopState extends State<Shop> {
                                 id: product['id'],
                                 nameOwner: product["owner_name"],
                                 description: product["description"],
-                                videoPath: product["video"],
+                                videoPath: product["video"], idSeller:product["owner_id"] ,
                               ),
                             );
                           },

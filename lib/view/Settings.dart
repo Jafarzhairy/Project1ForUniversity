@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
+import 'package:ouron/Controller/ControllerimagePicker.dart';
 import 'package:ouron/Controller/SettingController/settingController.dart';
 import 'package:ouron/Components/Verify/OtpForVerify.dart';
 import 'package:ouron/Components/button_helper.dart';
@@ -18,6 +19,7 @@ import 'package:ouron/Controller/SettingsController.dart';
 import 'package:ouron/view/Shared_Pref.dart';
 
 GetxController settingsController = Get.put(SettingsController());
+final ControllerimagePicker imageController = Get.find<ControllerimagePicker>();
 
 class Settings extends StatefulWidget {
   // 🌟 حذفت متحولات الثيم من هون (them و newThem)
@@ -88,7 +90,7 @@ class _Settings extends State<Settings> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(
+                       Icon(
                         Icons.cloud_upload_outlined,
                         color: Color(0xffD4AF37),
                         size: 40,
@@ -126,7 +128,7 @@ class _Settings extends State<Settings> {
                     radius: 15,
                     child: IconButton(
                       padding: EdgeInsets.zero,
-                      icon: const Icon(
+                      icon:  Icon(
                         Icons.close,
                         color: Colors.red,
                         size: 20,

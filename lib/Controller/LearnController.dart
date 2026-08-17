@@ -1,90 +1,89 @@
 import 'dart:convert';
-
+import 'package:audioplayers/audioplayers.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:ouron/Components/URLFromBackEnd.dart' as URLForBackEnd;
+import 'package:ouron/Controller/ControllerAPI.dart';
 
 class Learncontroller extends GetxController {
+  // 1. إنشاء نسخة واحدة وثابتة لمشغل الصوت لمنع تسريب الذاكرة وتداخل الأصوات
+  final AudioPlayer _audioPlayer = AudioPlayer();
+
   List<bool> isSelected = [true, false];
   int? currentlyPlayingIndex;
+  bool isVideoAvailable = false;
+  Map<String, dynamic> listOfLessons = {};
 
-  List<Map> MusicList = [
-    {
-      "type": "ARABIC CLASSICAL",
-      "audioPath": "arabic_classical.m4a",
-      "name": "Ya Habibi Ta'ala",
-      "instrument": "OUD",
-      "difficulty": "EASY",
-      "nameOfArtist": "UMM KULTHUM",
-    },
-    {
-      "type": "ARABIC CLASSICAL",
-      "audioPath": "international_hits.m4a",
-      "name": "Shape of You",
-      "instrument": "PIANO",
-      "difficulty": "MEDIUM",
-      "nameOfArtist": "DUALIPA",
-    },
-  ];
+  // جلب الـ token بأمان من الـ API Controller
+  final ControllerAPI apiController = Get.find<ControllerAPI>();
+  late String token;
+
+  @override
+  void onInit() {
+    super.onInit();
+    token = apiController.token ?? '';
+    // 2. استدعاء الدالة تلقائياً بمجرد تشغيل الـ Controller لجلب البيانات فوراً
+    getAllLessons();
+  }
+
+  @override
+  void onClose() {
+    // إغلاق مشغل الصوت وتنظيف الذاكرة عند مغادرة الصفحة
+    _audioPlayer.dispose();
+    super.onClose();
+  }
 
   void selectMusicType(int index) {
     for (int i = 0; i < isSelected.length; i++) {
-      if (i == index) {
-        isSelected[i] = true;
+      isSelected[i] = (i == index);
+    }
+    update();
+  }
+
+  Future<void> togglePlay(String audioPath, int index) async {
+    // التأكد أولاً من أن البيانات متوفرة وليست فارغة
+    // if (listOfLessons['data'] == null || listOfLessons['data'].isEmpty) return;
+
+    try {
+      if (currentlyPlayingIndex == index) {
+        // إذا ضغط على نفس الأغنية -> قم بإيقافها مؤقتاً أو نهائياً
+        currentlyPlayingIndex = null;
+        await _audioPlayer.stop();
       } else {
-        isSelected[i] = false;
+        // إذا ضغط على أغنية جديدة -> حدد الفهرس الجديد
+        currentlyPlayingIndex = index;
+
+        // String path = listOfLessons[index]["audio"];
+
+        if (audioPath.isNotEmpty) {
+          // 3. استخدام UrlSource لأن الرابط قادم من الإنترنت وليس من ملفات التطبيق المحلية
+          await _audioPlayer.play(UrlSource(audioPath));
+        }
       }
-    }
-    update();
-  }
-
-  void togglePlay(int index) {
-    if (currentlyPlayingIndex == index) {
-      // الحالة الأولى: المستخدم ضغط على نفس الأغنية التي تعمل حالياً
-      // إذن نقوم بإيقافها
-      currentlyPlayingIndex = null;
-
-      // الكود الفعلي لإيقاف الصوت (إذا كنت تستخدم مكتبة صوتيات)
-      // audioPlayer.pause();
-    } else {
-      // الحالة الثانية: المستخدم ضغط على أغنية جديدة
-      currentlyPlayingIndex = index;
-
-      // جلب مسار الصوت للأغنية المطلوبة
-      // String path = MusicList[index]["audioPath"];
-
-      // الكود الفعلي لتشغيل الصوت (إذا كنت تستخدم مكتبة صوتيات)
-      // audioPlayer.play(AssetSource(path));
+    } catch (e) {
+      print("Error during audio playback: $e");
     }
 
-    // الأهم: تحديث واجهة المستخدم (تخبر GetBuilder أن يعيد رسم الـ UI)
-    update();
+    update(); // تحديث الـ GetBuilder في الواجهات
   }
-
-  bool isVideoAvailable = false;
-
-  Map<String, dynamic> listOfLessons = {};
 
   Future<void> getAllLessons() async {
     try {
       var response = await http.get(
-        Uri.parse("http://192.168.10.114:8000/api/get-lessons"),
+        Uri.parse("${URLForBackEnd.urlForBack}/get-lessons"),
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          'Authorization':
-              'Bearer 2|msB1YFzeZbmA5whC6ZW6BIE3HqcWMD1gGCCNLrCk3f110578',
+          'Authorization': 'Bearer $token',
         },
       );
 
       if (response.statusCode == 200) {
         listOfLessons = jsonDecode(response.body) as Map<String, dynamic>;
-        print(
-          "Lessons fetched successfully: ${response.body} + ${listOfLessons['data']}",
-        );
+        print("Lessons fetched successfully: ${listOfLessons['data']}");
+        update(); // 4. تحديث الواجهة بعد نجاح جلب البيانات من السيرفر ليظهر الـ ListView
       } else {
-        print(
-          "Failed to fetch lessons. Status code: ${response.statusCode} ${response.body}",
-        );
+        print("Failed to fetch lessons. Status code: ${response.statusCode}");
       }
     } catch (e) {
       print("Error fetching lessons: $e");

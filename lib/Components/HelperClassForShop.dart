@@ -10,10 +10,15 @@ import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Controller/AudioController.dart';
 import 'package:ouron/Controller/ControllerAPI.dart';
+import 'package:ouron/Controller/SellerProfileController.dart';
 import 'package:ouron/view/ShopDetails.dart';
-@immutable
- class Helperclassforshop extends StatefulWidget {
 
+Sellerprofilecontroller sellerProfileController = Get.put(
+  Sellerprofilecontroller(),
+);
+@immutable
+class Helperclassforshop extends StatefulWidget {
+  final int idSeller;
   final List listOfImage;
   final String name;
   final String description;
@@ -33,7 +38,7 @@ import 'package:ouron/view/ShopDetails.dart';
     required this.id,
     required this.nameOwner,
     required this.description,
-    required this.videoPath,
+    required this.videoPath, required this.idSeller,
   });
 
   @override
@@ -48,8 +53,11 @@ class _HelperclassforshopState extends State<Helperclassforshop> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
+        sellerProfileController.getSellerProfile(widget.idSeller);
         Get.to(
           Shopdetails(
+            idSeller: widget.idSeller,
+            productId: widget.id,
             title: widget.name,
             nameOfOwner: widget.nameOwner,
             price: widget.price,
