@@ -5,6 +5,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 // import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:get/state_manager.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
@@ -40,7 +41,7 @@ class Register extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 16.h, left: 32.w, right: 32.w),
                   child: MyText(
-                    yourtext: "Symphony",
+                    yourtext: "appName".tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.italic,
                     textColor: MyColor.darkMode,
@@ -51,7 +52,7 @@ class Register extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 12.h, left: 32.w, right: 32.w),
                   child: MyText(
-                    yourtext: "THE ARTISAN'S INSTRUMENT EXCHANGE",
+                    yourtext: "1Register".tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.secondTextColor,
@@ -62,7 +63,7 @@ class Register extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 30.h, left: 32.w, right: 32.w),
                   child: MyText(
-                    yourtext: "Create Account",
+                    yourtext: "2Register".tr,
                     fontFamily: "EBGaramond",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.ThirdTextColor,
@@ -73,8 +74,7 @@ class Register extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 8.h, left: 32.w, right: 32.w),
                   child: MyText(
-                    yourtext:
-                        "Join a global community of master musicians and \n collectors",
+                    yourtext: "3Register".tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.secondTextColor,
@@ -86,7 +86,7 @@ class Register extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 32.h, left: 32.w, right: 32.w),
                   child: MyText(
-                    yourtext: "FULL NAME",
+                    yourtext: "4Register".tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.secondTextColor,
@@ -112,7 +112,7 @@ class Register extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 32.h, left: 32.w, right: 32.w),
                   child: MyText(
-                    yourtext: "EMAIL ADDRESS",
+                    yourtext: "5Register".tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.secondTextColor,
@@ -138,7 +138,7 @@ class Register extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 32.h, left: 32.w, right: 32.w),
                   child: MyText(
-                    yourtext: "PASSWORD",
+                    yourtext: "6Register".tr,
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.secondTextColor,
@@ -174,7 +174,7 @@ class Register extends StatelessWidget {
                           },
                         ),
                         MyText(
-                          yourtext: "I agree to the",
+                          yourtext: "7Register".tr,
                           fontFamily: "Manrope",
                           fontStyle: FontStyle.normal,
                           textColor: MyColor.secondTextColor,
@@ -184,7 +184,7 @@ class Register extends StatelessWidget {
                         TextButton(
                           onPressed: () {},
                           child: MyText(
-                            yourtext: "Terms of Service",
+                            yourtext: "8Register".tr,
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
                             textColor: MyColor.darkMode,
@@ -193,7 +193,7 @@ class Register extends StatelessWidget {
                           ),
                         ),
                         MyText(
-                          yourtext: "and",
+                          yourtext: "9Register".tr,
                           fontFamily: "Manrope",
                           fontStyle: FontStyle.normal,
                           textColor: MyColor.secondTextColor,
@@ -203,7 +203,7 @@ class Register extends StatelessWidget {
                         TextButton(
                           onPressed: () {},
                           child: MyText(
-                            yourtext: "Privacy Policy",
+                            yourtext: "10Register".tr,
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
                             textColor: MyColor.darkMode,
@@ -222,7 +222,7 @@ class Register extends StatelessWidget {
                     high: 60.h,
                     width: 326.w,
                     color: MyColor.darkMode,
-                    text: "CREATE ACCOUNT",
+                    text: "2Register".tr,
                     textsize: 14.sp,
                     BorderColor: MyColor.darkMode,
                     textcolor: MyColor.ThirdTextColor,
@@ -274,7 +274,7 @@ class Register extends StatelessWidget {
                         child: Container(
                           margin: EdgeInsets.only(top: 2.h),
                           child: MyText(
-                            yourtext: "Create Account with Apple",
+                            yourtext: "13Register".tr,
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
                             textColor: Color(0xffFAF5EE),
@@ -325,7 +325,7 @@ class Register extends StatelessWidget {
                           child: Container(
                             margin: EdgeInsets.only(top: 2.h),
                             child: MyText(
-                              yourtext: "Create Account with Google",
+                              yourtext: "14Register".tr,
                               fontFamily: "Manrope",
                               fontStyle: FontStyle.normal,
                               textColor: Color(0xffFAF5EE),
@@ -345,7 +345,7 @@ class Register extends StatelessWidget {
                     children: [
                       Container(
                         child: MyText(
-                          yourtext: "Alrady have an account?",
+                          yourtext: "11Register".tr,
                           fontFamily: "Manrope",
                           fontStyle: FontStyle.normal,
                           textColor: MyColor.secondTextColor,
@@ -363,7 +363,7 @@ class Register extends StatelessWidget {
                           );
                         },
                         child: MyText(
-                          yourtext: "Sign In",
+                          yourtext: "12Register".tr,
                           fontFamily: "Manrope",
                           fontStyle: FontStyle.normal,
                           textColor: MyColor.darkMode,

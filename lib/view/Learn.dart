@@ -6,8 +6,7 @@ import 'package:ouron/Components/MusicPlayCard.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Controller/LearnController.dart';
-
-Learncontroller learnController = Get.put(Learncontroller());
+import 'package:ouron/Controller/translation.dart';
 
 class Learn extends StatefulWidget {
   const Learn({super.key});
@@ -17,6 +16,9 @@ class Learn extends StatefulWidget {
 }
 
 class _LearnState extends State<Learn> {
+  // الأفضل استخدام Get.put داخل initState أو مباشرة هنا، وحذف المتغير العام خارج الكلاس
+  final Learncontroller controller = Get.put(Learncontroller());
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,9 +29,25 @@ class _LearnState extends State<Learn> {
         child: Column(
           children: [
             Container(
-              margin: EdgeInsets.only(left: 24.w, top: 24.h, right: 24.w),
+              margin: EdgeInsets.only(
+                left:
+                    translation().keys[Get.locale?.languageCode ??
+                            'en']?['1Learn'] !=
+                        null
+                    ? 128.w
+                    : 24.w,
+                top: 24.h,
+                right:
+                    translation().keys[Get.locale?.languageCode ??
+                            'en']?['1Learn'] !=
+                        null
+                    ? 24.w
+                    : 24.w,
+              ),
+
+              // 124.w, top: 24.h, right: 24.w),
               child: MyText(
-                yourtext: "Mastery & Tradition",
+                yourtext: "1Learn".tr,
                 fontFamily: "EBGaramond",
                 fontStyle: FontStyle.normal,
                 textColor: MyColor.ThirdTextColor,
@@ -38,10 +56,9 @@ class _LearnState extends State<Learn> {
               ),
             ),
             Container(
-              margin: EdgeInsets.only(left: 8.w, top: 14.h, right: 24.w),
+              margin: EdgeInsets.only(left: 24.w, top: 14.h, right: 24.w),
               child: MyText(
-                yourtext:
-                    "Journey through the delicate nuances of\nclassical composition. From the intricate\nmaqams of the Orient to the structured\nelegance of Western masterpieces.",
+                yourtext: "2Learn".tr,
                 fontFamily: "Manrope",
                 fontStyle: FontStyle.normal,
                 textColor: MyColor.secondTextColor,
@@ -49,75 +66,98 @@ class _LearnState extends State<Learn> {
                 fontWeight: FontWeight.normal,
               ),
             ),
+
+            // 1. توحيد الـ GetBuilder للأزرار لمنع التكرار
             Container(
               margin: EdgeInsets.only(top: 56.h),
-              child: Row(
-                spacing: 0.w,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  GetBuilder<Learncontroller>(
-                    init: Learncontroller(),
-                    builder: (controller) {
-                      return MusicTypeButton(
+              child: GetBuilder<Learncontroller>(
+                builder: (controller) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      MusicTypeButton(
                         index: 0,
-                        type: "ARABIC CLASSICAL",
-                        onPressed: () {
-                          controller.getAllLessons();
-                          controller.selectMusicType(0);
-                        },
-                      );
-                    },
-                  ),
-                  GetBuilder<Learncontroller>(
-                    builder: (controller) {
-                      return MusicTypeButton(
+                        type: "3Learn".tr,
+                        isSelected: controller.isSelected[0],
+                        onPressed: () => controller.selectMusicType(0),
+                      ),
+                      MusicTypeButton(
                         index: 1,
-                        type: "INTERNATIONAL HITS",
-                        onPressed: () {
-                          controller.selectMusicType(1);
-                        },
-                      );
-                    },
-                  ),
-                ],
+                        type: "4Learn".tr,
+                        isSelected: controller.isSelected[1],
+                        onPressed: () => controller.selectMusicType(1),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
+
+            // 2. إصلاح حاوي القائمة (تم حذف Expanded الخاطئ)
             Container(
               height: 429.h,
-              child: Expanded(
-                child: GetBuilder<Learncontroller>(
-                  builder: (controller) => Center(
-                    child: Padding(
-                      padding: EdgeInsets.only(
-                        left: 24.0.w,
-                        right: 24.0.w,
-                        top: 24.0.h,
-                      ),
-                      child: ListView.builder(
-                        itemBuilder: (context, index) => Column(
+              padding: EdgeInsets.only(left: 24.w, right: 24.w, top: 24.h),
+              child: GetBuilder<Learncontroller>(
+                builder: (controller) {
+                  final listData =
+                      controller.listOfLessons["data"] as List? ?? [];
+                  return ListView.builder(
+                    itemCount: listData.length,
+                    itemBuilder: (context, index) {
+                      final item = listData[index];
+
+                      if (controller.isSelected[0] == true &&
+                          item["type"] == "Arabic") {
+                        return Column(
                           children: [
                             Musicplaycard(
                               index: index,
-                              nameOfMusic: controller.MusicList[index]["name"],
-                              audioPath:
-                                  controller.MusicList[index]["audioPath"],
-                              instrument:
-                                  controller.MusicList[index]["instrument"],
-                              difficulty:
-                                  controller.MusicList[index]["difficulty"],
+                              nameOfMusic: item["song"] ?? '',
+                              audioPath: item["audio"] ?? '',
+                              instrument: item["instrument"] ?? '',
+                              difficulty: item["level"] ?? '',
                             ),
                             SizedBox(height: 16.h),
                           ],
-                        ),
-                        itemCount: controller.MusicList.length,
-                      ),
-                    ),
-                  ),
-                ),
+                        );
+                      } else if (controller.isSelected[1] == true &&
+                          item["type"] == "International") {
+                        return Column(
+                          children: [
+                            Musicplaycard(
+                              index: index,
+                              nameOfMusic: item["song"] ?? '',
+                              audioPath: item["audio"] ?? '',
+                              instrument: item["instrument"] ?? '',
+                              difficulty: item["level"] ?? '',
+                            ),
+                            SizedBox(height: 16.h),
+                          ],
+                        );
+                      } else {
+                        return SizedBox.shrink(); // Return an empty widget for items that don't match the selected type
+                      }
+                      // Column(
+                      //   children: [
+                      //     Musicplaycard(
+                      //       index: index,
+                      //       nameOfMusic: item["song"] ?? '',
+                      //       audioPath: item["audio"] ?? '',
+                      //       instrument: item["instrument"] ?? '',
+                      //       difficulty: item["level"] ?? '',
+                      //     ),
+                      //     SizedBox(height: 16.h),
+                      //   ],
+                      // );
+                    },
+                  );
+                },
               ),
             ),
+
             SizedBox(height: 24.h),
 
+            // 3. عرض كارت التعلم عند تشغيل الموسيقى
             GetBuilder<Learncontroller>(
               builder: (controller) {
                 if (controller.currentlyPlayingIndex != null) {
@@ -135,53 +175,44 @@ class _LearnState extends State<Learn> {
   }
 }
 
+// تعديل ويدجت الزر ليكون غبي (Stateless pure) يأخذ حالته من الخارج ومستقل عن الـ GetBuilder داخلياً
 class MusicTypeButton extends StatelessWidget {
   final int index;
   final String type;
+  final bool isSelected;
   final VoidCallback onPressed;
+
   const MusicTypeButton({
     super.key,
     required this.type,
     required this.onPressed,
     required this.index,
+    required this.isSelected,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<Learncontroller>(
-      builder: (controller) {
-        return MaterialButton(
-          padding: EdgeInsets.zero,
-          onPressed: onPressed,
-          child: Column(
-            children: [
-              Container(
-                child: MyText(
-                  yourtext: type,
-                  fontFamily: 'Manrope',
-                  fontStyle: FontStyle.normal,
-                  textColor: controller.isSelected[index]
-                      ? MyColor.darkMode
-                      : MyColor.ThirdTextColor,
-                  fontSize: 12.sp,
-                  fontWeight: controller.isSelected[index]
-                      ? FontWeight.bold
-                      : FontWeight.normal,
-                ),
-              ),
-
-              Container(
-                margin: EdgeInsets.only(top: 12.h),
-                width: 174.w,
-                height: 2.h,
-                color: controller.isSelected[index]
-                    ? MyColor.darkMode
-                    : MyColor.secondTextColor,
-              ),
-            ],
+    return MaterialButton(
+      padding: EdgeInsets.zero,
+      onPressed: onPressed,
+      child: Column(
+        children: [
+          MyText(
+            yourtext: type,
+            fontFamily: 'Manrope',
+            fontStyle: FontStyle.normal,
+            textColor: isSelected ? MyColor.darkMode : MyColor.ThirdTextColor,
+            fontSize: 12.sp,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
-        );
-      },
+          Container(
+            margin: EdgeInsets.only(top: 12.h),
+            width: 174.w,
+            height: 2.h,
+            color: isSelected ? MyColor.darkMode : MyColor.secondTextColor,
+          ),
+        ],
+      ),
     );
   }
 }

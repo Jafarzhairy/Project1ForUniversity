@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -5,11 +6,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
+import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Components/textFormField.dart';
+import 'package:ouron/Controller/ControllerimagePicker.dart';
 import 'package:ouron/Controller/LocalTranslation.dart';
 import 'package:ouron/Controller/SettingsController.dart';
 
 GetxController settingsController = Get.put(SettingsController());
+final ControllerimagePicker imageController = Get.find<ControllerimagePicker>();
 
 class Settings extends StatelessWidget {
   const Settings({super.key});
@@ -23,7 +27,7 @@ class Settings extends StatelessWidget {
         shadowColor: MyColor.darkMode,
         backgroundColor: MyColor.mainColor,
         title: MyText(
-          yourtext: "Synphony",
+          yourtext: "appName".tr,
           fontFamily: "EBGaramond",
           fontStyle: FontStyle.italic,
           textColor: MyColor.darkMode,
@@ -89,7 +93,7 @@ class Settings extends StatelessWidget {
             ),
             SizedBox(height: 48.h),
             MyText(
-              yourtext: 'Security & Access',
+              yourtext: '1Settings'.tr,
               fontFamily: 'EBGaramond',
               fontStyle: FontStyle.normal,
               textColor: MyColor.darkMode,
@@ -110,7 +114,7 @@ class Settings extends StatelessWidget {
                           width: 340.w,
                           height: 400.h,
                           decoration: BoxDecoration(
-                            color: MyColor.CardColor,
+                            color: Colors.white,
 
                             borderRadius: BorderRadius.all(
                               Radius.circular(12.r),
@@ -126,7 +130,7 @@ class Settings extends StatelessWidget {
                                   yourtext: 'Enter your current password',
                                   fontFamily: 'EBGaramond',
                                   fontStyle: FontStyle.normal,
-                                  textColor: MyColor.darkMode,
+                                  textColor: Colors.black,
                                   fontSize: 20.sp,
                                   fontWeight: FontWeight.normal,
                                 ),
@@ -137,7 +141,7 @@ class Settings extends StatelessWidget {
                                   fontSize: 12.sp,
                                   height: 64.h,
                                   width: 300.w,
-                                  color: MyColor.secondTextColor,
+                                  color: Colors.white,
                                   controller:
                                       controller.currentPasswordController,
                                 ),
@@ -146,7 +150,7 @@ class Settings extends StatelessWidget {
                                   yourtext: 'Enter your new password',
                                   fontFamily: 'EBGaramond',
                                   fontStyle: FontStyle.normal,
-                                  textColor: MyColor.darkMode,
+                                  textColor: Colors.black,
                                   fontSize: 20.sp,
                                   fontWeight: FontWeight.normal,
                                 ),
@@ -157,8 +161,20 @@ class Settings extends StatelessWidget {
                                   fontSize: 12.sp,
                                   height: 64.h,
                                   width: 300.w,
-                                  color: MyColor.secondTextColor,
+                                  color: Colors.white,
                                   controller: controller.newPasswordController,
+                                ),
+                                SizedBox(height: 48.h),
+                                Center(
+                                  child: buttonHelper(
+                                    high: 48.h,
+                                    width: 164.w,
+                                    color: MyColor.darkMode,
+                                    text: 'Save Changes',
+                                    textsize: 14.sp,
+                                    BorderColor: MyColor.darkMode,
+                                    textcolor: Colors.white,
+                                  ),
                                 ),
                               ],
                             ),
@@ -174,23 +190,94 @@ class Settings extends StatelessWidget {
                 color: MyColor.darkMode,
                 size: 20.sp,
               ),
-              text: "Change Password",
+              text: "2Settings".tr,
               tile: "Change",
             ),
             SizedBox(height: 8.h),
             SettingButtonHelper(
-              ontap: () {},
+              ontap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => GetBuilder<SettingsController>(
+                    init: SettingsController(),
+                    builder: (controller) => Center(
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Container(
+                          width: 340.w,
+                          height: 200.h,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(12.r),
+                            ),
+                          ),
+                          child: Container(
+                            margin: EdgeInsets.all(24.r),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                MyText(
+                                  yourtext:
+                                      'Upload a profile picture and a photo of your ID to verify your account.',
+                                  fontFamily: 'EBGaramond',
+                                  fontStyle: FontStyle.normal,
+                                  textColor: Colors.black,
+                                  fontSize: 20.sp,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                                SizedBox(height: 38.h),
+
+                                Row(
+                                  children: [
+                                    buttonHelper(
+                                      onPressed: () {
+                                        imageController
+                                            .showImagePickerOptions();
+                                      },
+                                      high: 48.h,
+                                      width: 140.w,
+                                      color: Colors.grey,
+                                      text: 'select Photos',
+                                      textsize: 14.sp,
+                                      BorderColor: Colors.grey,
+                                      textcolor: Colors.white,
+                                    ),
+                                    SizedBox(width: 16.w),
+                                    buttonHelper(
+                                      onPressed: () {},
+                                      high: 48.h,
+                                      width: 140.w,
+                                      color: MyColor.darkMode,
+                                      text: 'Confirm',
+                                      textsize: 14.sp,
+                                      BorderColor: MyColor.darkMode,
+                                      textcolor: Colors.white,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
               icon: Icon(
                 Icons.safety_check_outlined,
                 color: MyColor.darkMode,
                 size: 20.sp,
               ),
-              text: "Confirm Your Account",
+              text: "4Settings".tr,
               tile: "not Confirmed",
             ),
             SizedBox(height: 32.h),
             MyText(
-              yourtext: 'App Preferences',
+              yourtext: '5Settings'.tr,
               fontFamily: 'EBGaramond',
               fontStyle: FontStyle.normal,
               textColor: MyColor.darkMode,
@@ -206,7 +293,7 @@ class Settings extends StatelessWidget {
                 color: MyColor.darkMode,
                 size: 20.sp,
               ),
-              text: "App Language",
+              text: "6Settings".tr,
               tile: "English",
             ),
             SizedBox(height: 8.h),
@@ -218,12 +305,12 @@ class Settings extends StatelessWidget {
                 color: MyColor.darkMode,
                 size: 20.sp,
               ),
-              text: "Theme",
+              text: "7Settings".tr,
               tile: "Dark",
             ),
             SizedBox(height: 32.h),
             MyText(
-              yourtext: 'Support',
+              yourtext: '8Settings'.tr,
               fontFamily: 'EBGaramond',
               fontStyle: FontStyle.normal,
               textColor: MyColor.darkMode,
@@ -231,7 +318,10 @@ class Settings extends StatelessWidget {
               fontWeight: FontWeight.normal,
             ),
             SizedBox(height: 16.h),
-            InkWell(onTap: () {localtranslation.changeLanguages("en");}, 
+            InkWell(
+              onTap: () {
+                localtranslation.changeLanguages("en");
+              },
               child: Text(
                 "english:",
                 style: TextStyle(
@@ -245,7 +335,10 @@ class Settings extends StatelessWidget {
             ),
             SizedBox(height: 20.h),
 
-            InkWell(onTap: () {localtranslation.changeLanguages("ar");}, 
+            InkWell(
+              onTap: () {
+                localtranslation.changeLanguages("ar");
+              },
               child: Text(
                 "arabic:",
                 style: TextStyle(
@@ -264,7 +357,7 @@ class Settings extends StatelessWidget {
                 color: MyColor.darkMode,
                 size: 20.sp,
               ),
-              text: "Contact Us",
+              text: "9Settings".tr,
               tile: "",
             ),
           ],

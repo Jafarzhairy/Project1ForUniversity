@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
+import 'package:ouron/Controller/RentalDetails_Controller.dart';
+import 'package:ouron/Controller/SellerProfileController.dart';
+import 'package:ouron/view/SellerProfile.dart';
+
+Sellerprofilecontroller sellerProfileController = Get.put(
+  Sellerprofilecontroller(),
+);
 
 class Rentaldetails extends StatelessWidget {
-  const Rentaldetails({super.key});
+  final Map<String, dynamic> productData;
+  const Rentaldetails({super.key, required this.productData});
 
   @override
   Widget build(BuildContext context) {
@@ -16,13 +25,22 @@ class Rentaldetails extends StatelessWidget {
         iconTheme: IconThemeData(color: MyColor.darkMode, size: 20.sp),
         shadowColor: MyColor.darkMode,
         backgroundColor: MyColor.mainColor,
-        title: MyText(
-          yourtext: "Sahara Music",
-          fontFamily: "EBGaramond",
-          fontStyle: FontStyle.italic,
-          textColor: MyColor.darkMode,
-          fontSize: 24.sp,
-          fontWeight: FontWeight.normal,
+        title: InkWell(
+          onTap: () {
+            Get.to(
+              () => Sellerprofile(
+                sellerProfile: sellerProfileController.listSellerProfile,
+              ),
+            );
+          },
+          child: MyText(
+            yourtext: "${productData["owner_name"]}",
+            fontFamily: "EBGaramond",
+            fontStyle: FontStyle.italic,
+            textColor: MyColor.darkMode,
+            fontSize: 24.sp,
+            fontWeight: FontWeight.normal,
+          ),
         ),
       ),
       body: SafeArea(
@@ -37,9 +55,11 @@ class Rentaldetails extends StatelessWidget {
                       height: 530.h,
                       width: 390.w,
                       decoration: BoxDecoration(color: Colors.grey),
-                      child: Image.asset(
-                        "images/Screenshot 2026-04-16 121622.png",
-                        fit: BoxFit.cover,
+                      child: Image.network(
+                        productData["image"].length > 1
+                            ? productData["image"][1]
+                            : productData["image"][0],
+                        fit: BoxFit.fitHeight,
                       ),
                     ),
 
@@ -94,7 +114,7 @@ class Rentaldetails extends StatelessWidget {
                         width: 320.w,
                         height: 140.h,
                         child: MyText(
-                          yourtext: "Italian Master Cello",
+                          yourtext: "${productData['title']}",
                           fontFamily: "EBGaramond",
                           fontStyle: FontStyle.normal,
                           textColor: MyColor.ThirdTextColor,
@@ -119,8 +139,7 @@ class Rentaldetails extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 14.h, left: 24.w, right: 24.w),
                   child: MyText(
-                    yourtext:
-                        "Experience the rich, warm tones of our Italian Master Cello. Crafted by renowned luthiers, this instrument offers unparalleled sound quality and playability. Perfect for both professional performances and passionate practice sessions.",
+                    yourtext: "${productData['description']}",
                     fontFamily: "Manrope",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.secondTextColor,
@@ -148,7 +167,7 @@ class Rentaldetails extends StatelessWidget {
                 Container(
                   margin: EdgeInsets.only(top: 24.h, left: 24.w, right: 24.w),
                   child: MyText(
-                    yourtext: "Terms & Conditions",
+                    yourtext: "1RentalDetails".tr,
                     fontFamily: "EBGaramond",
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.ThirdTextColor,
@@ -165,28 +184,25 @@ class Rentaldetails extends StatelessWidget {
                   ),
                 ),
                 Terms(
-                  title: "Premium Insurance",
-                  description:
-                      "Full coverage for accidental damage and environmental wear included in the daily rate.",
+                  title: "2RentalDetails".tr,
+                  description: "3RentalDetails".tr,
                   icon: Icons.shield_outlined,
                 ),
 
                 Terms(
-                  title: "Bi-Weekly Maintenance",
-                  description:
-                      "Complimentary bridge adjustment and string replacement by our in-house luthiers.",
+                  title: "4RentalDetails".tr,
+                  description: "5RentalDetails".tr,
                   icon: Icons.build_outlined,
                 ),
                 Terms(
-                  title: "Secure Delivery",
-                  description:
-                      "Temperature-controlled white-glove shipping worldwide with custom carbon fiber flight case.",
+                  title: "6RentalDetails".tr,
+                  description: "7RentalDetails".tr,
                   icon: Icons.local_shipping_outlined,
                 ),
                 Container(
                   margin: EdgeInsets.only(top: 24.h, left: 24.w, right: 24.w),
                   width: 342.w,
-                  height: 560.h,
+                  height: 520.h,
                   decoration: BoxDecoration(
                     border: Border.all(
                       color: MyColor.darkMode.withAlpha(80),
@@ -206,7 +222,7 @@ class Rentaldetails extends StatelessWidget {
                           right: 32.w,
                         ),
                         child: MyText(
-                          yourtext: "RENTAL INVESTMENT",
+                          yourtext: "8RentalDetails".tr,
                           fontFamily: "Manrope",
                           fontStyle: FontStyle.normal,
                           textColor: MyColor.secondTextColor,
@@ -225,7 +241,8 @@ class Rentaldetails extends StatelessWidget {
                           children: [
                             Container(
                               child: MyText(
-                                yourtext: "\$500",
+                                yourtext:
+                                    "\$${productData['rent_price_daily']}",
                                 fontFamily: "Manrope",
                                 fontStyle: FontStyle.normal,
                                 textColor: MyColor.ThirdTextColor,
@@ -240,7 +257,7 @@ class Rentaldetails extends StatelessWidget {
                                 right: 8.w,
                               ),
                               child: MyText(
-                                yourtext: "/ DAY",
+                                yourtext: "/ " + "9RentalDetails".tr,
                                 fontFamily: "Manrope",
                                 fontStyle: FontStyle.normal,
                                 textColor: MyColor.secondTextColor,
@@ -251,34 +268,7 @@ class Rentaldetails extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Container(
-                        margin: EdgeInsets.only(
-                          top: 32.h,
-                          left: 32.w,
-                          right: 32.w,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            MyText(
-                              yourtext: "Minimum Duration",
-                              fontFamily: "MAnrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor.secondTextColor,
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.normal,
-                            ),
-                            MyText(
-                              yourtext: "3 Days",
-                              fontFamily: "MAnrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor.ThirdTextColor,
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ],
-                        ),
-                      ),
+
                       Center(
                         child: Container(
                           margin: EdgeInsets.only(
@@ -301,7 +291,7 @@ class Rentaldetails extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             MyText(
-                              yourtext: "Security Deposit",
+                              yourtext: "10RentalDetails".tr,
                               fontFamily: "MAnrope",
                               fontStyle: FontStyle.normal,
                               textColor: MyColor.secondTextColor,
@@ -319,18 +309,7 @@ class Rentaldetails extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Center(
-                        child: Container(
-                          margin: EdgeInsets.only(
-                            top: 14.h,
-                            left: 24.w,
-                            right: 24.w,
-                          ),
-                          height: 1.h,
-                          width: 340.w,
-                          color: MyColor.secondTextColor.withAlpha(100),
-                        ),
-                      ),
+
                       Container(
                         margin: EdgeInsets.only(
                           top: 32.h,
@@ -341,7 +320,7 @@ class Rentaldetails extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             MyText(
-                              yourtext: "Booking Fee",
+                              yourtext: "11RentalDetails".tr,
                               fontFamily: "MAnrope",
                               fontStyle: FontStyle.normal,
                               textColor: MyColor.secondTextColor,
@@ -349,7 +328,7 @@ class Rentaldetails extends StatelessWidget {
                               fontWeight: FontWeight.normal,
                             ),
                             MyText(
-                              yourtext: "Included",
+                              yourtext: "12RentalDetails".tr,
                               fontFamily: "MAnrope",
                               fontStyle: FontStyle.normal,
                               textColor: MyColor.ThirdTextColor,
@@ -362,7 +341,7 @@ class Rentaldetails extends StatelessWidget {
 
                       Container(
                         margin: EdgeInsets.only(
-                          top: 32.h,
+                          top: 52.h,
                           left: 32.w,
                           right: 32.w,
                         ),
@@ -370,28 +349,192 @@ class Rentaldetails extends StatelessWidget {
                           high: 60.h,
                           width: 276.w,
                           color: MyColor.darkMode,
-                          text: "ADD TO CART",
+                          text: "13RentalDetails".tr,
                           textsize: 14.sp,
                           BorderColor: MyColor.darkMode,
                           textcolor: MyColor.ThirdTextColor,
-                          onPressed: () {},
-                        ),
-                      ),
-                      Container(
-                        margin: EdgeInsets.only(
-                          top: 32.h,
-                          left: 32.w,
-                          right: 32.w,
-                        ),
-                        child: buttonHelper(
-                          high: 60.h,
-                          width: 276.w,
-                          color: MyColor.mainColor,
-                          text: "Schedule Viewing",
-                          textsize: 14.sp,
-                          BorderColor: MyColor.secondTextColor,
-                          textcolor: MyColor.ThirdTextColor,
-                          onPressed: () {},
+                          onPressed: () {
+                            final controller = RentalDetailsController();
+                            final quantityController = TextEditingController(
+                              text: '1',
+                            );
+                            DateTime? startDate;
+                            DateTime? endDate;
+
+                            showDialog(
+                              context: context,
+                              builder: (dialogContext) {
+                                return StatefulBuilder(
+                                  builder: (context, setDialogState) {
+                                    return AlertDialog(
+                                      backgroundColor: Colors.white,
+                                      title: const Text('Add to Cart'),
+                                      content: SingleChildScrollView(
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            TextField(
+                                              controller: quantityController,
+                                              keyboardType:
+                                                  TextInputType.number,
+                                              decoration: const InputDecoration(
+                                                labelText: 'Quantity',
+                                                border: OutlineInputBorder(),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 12),
+                                            ListTile(
+                                              contentPadding: EdgeInsets.zero,
+                                              title: const Text('Start Date'),
+                                              subtitle: Text(
+                                                startDate == null
+                                                    ? 'Select start date'
+                                                    : '${startDate!.day.toString().padLeft(2, '0')}/${startDate!.month.toString().padLeft(2, '0')}/${startDate!.year}',
+                                              ),
+                                              trailing: const Icon(
+                                                Icons.calendar_today,
+                                              ),
+                                              onTap: () async {
+                                                final picked =
+                                                    await showDatePicker(
+                                                      context: dialogContext,
+                                                      initialDate:
+                                                          DateTime.now(),
+                                                      firstDate: DateTime.now(),
+                                                      lastDate: DateTime.now()
+                                                          .add(
+                                                            const Duration(
+                                                              days: 365,
+                                                            ),
+                                                          ),
+                                                    );
+                                                if (picked != null) {
+                                                  setDialogState(() {
+                                                    startDate = picked;
+                                                  });
+                                                }
+                                              },
+                                            ),
+                                            ListTile(
+                                              contentPadding: EdgeInsets.zero,
+                                              title: const Text('End Date'),
+                                              subtitle: Text(
+                                                endDate == null
+                                                    ? 'Select end date'
+                                                    : '${endDate!.day.toString().padLeft(2, '0')}/${endDate!.month.toString().padLeft(2, '0')}/${endDate!.year}',
+                                              ),
+                                              trailing: const Icon(
+                                                Icons.calendar_today,
+                                              ),
+                                              onTap: () async {
+                                                final picked =
+                                                    await showDatePicker(
+                                                      context: dialogContext,
+                                                      initialDate:
+                                                          DateTime.now(),
+                                                      firstDate: DateTime.now(),
+                                                      lastDate: DateTime.now()
+                                                          .add(
+                                                            const Duration(
+                                                              days: 365,
+                                                            ),
+                                                          ),
+                                                    );
+                                                if (picked != null) {
+                                                  setDialogState(() {
+                                                    endDate = picked;
+                                                  });
+                                                }
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.of(dialogContext).pop(),
+                                          child: const Text('Cancel'),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed: () async {
+                                            final quantity = int.tryParse(
+                                              quantityController.text.trim(),
+                                            );
+
+                                            if (quantity == null ||
+                                                quantity <= 0) {
+                                              Get.snackbar(
+                                                'Error',
+                                                'Please enter a valid quantity',
+                                                backgroundColor: Colors.red,
+                                                colorText: Colors.white,
+                                              );
+                                              return;
+                                            }
+
+                                            if (startDate == null ||
+                                                endDate == null) {
+                                              Get.snackbar(
+                                                'Error',
+                                                'Please select start and end dates',
+                                                backgroundColor: Colors.red,
+                                                colorText: Colors.white,
+                                              );
+                                              return;
+                                            }
+
+                                            if (endDate!.isBefore(startDate!)) {
+                                              Get.snackbar(
+                                                'Error',
+                                                'End date cannot be before start date',
+                                                backgroundColor: Colors.red,
+                                                colorText: Colors.white,
+                                              );
+                                              return;
+                                            }
+
+                                            final productId = productData['id'];
+
+                                            // final productType =
+                                            //     productData['type'];
+
+                                            final startDateValue =
+                                                '${startDate!.year}/${startDate!.month}/${startDate!.day}';
+                                            final endDateValue =
+                                                '${endDate!.year}/${endDate!.month}/${endDate!.day}';
+
+                                            // if (productId == null) {
+                                            //   Get.snackbar(
+                                            //     'Error',
+                                            //     'Invalid product id',
+                                            //     backgroundColor: Colors.red,
+                                            //     colorText: Colors.white,
+                                            //   );
+                                            //   return;
+                                            // }
+
+                                            Navigator.of(dialogContext).pop();
+                                            // print(productId);
+                                            // print(productType);
+                                            // print(quantity);
+                                            await controller.addToCart(
+                                              productId,
+                                              "rent",
+                                              quantity,
+                                              startDateValue,
+                                              endDateValue,
+                                            );
+                                          },
+                                          child: const Text('Add'),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                            );
+                          },
                         ),
                       ),
                     ],

@@ -25,6 +25,8 @@ class RegisterController extends GetxController {
 
   bool RulesChecked = false;
 
+
+
   void onRulesCheckedChanged(bool? value) {
     RulesChecked = value!;
     update();

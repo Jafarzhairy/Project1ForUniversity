@@ -122,6 +122,7 @@ class _ShopState extends State<Shop> {
                             bottom: 20.h,
                           ),
                           child: Helperclassforshop(
+                            idSeller: product["owner_id"],
                             name: product["title"],
                             price: (product["sale_price"] as num).toDouble(),
                             audioPath: product["audio"],

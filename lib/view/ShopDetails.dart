@@ -8,26 +8,37 @@ import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Controller/DisplayVideoController.dart';
+import 'package:ouron/Controller/RentalDetails_Controller.dart';
+import 'package:ouron/Controller/SellerProfileController.dart';
 import 'package:ouron/Controller/VideoController.dart';
 import 'package:ouron/view/DisplayVideoWidget.dart';
 import 'package:ouron/view/SellerProfile.dart';
 import 'package:video_player/video_player.dart';
 
+Sellerprofilecontroller sellerProfileController = Get.put(
+  Sellerprofilecontroller(),
+);
+
 class Shopdetails extends StatelessWidget {
+  final int productId;
   final String title;
   final String nameOfOwner;
   final double price;
   final String description;
   final String video;
   final String image;
+  final int idSeller;
 
   const Shopdetails({
     super.key,
+    required this.productId,
     required this.title,
     required this.nameOfOwner,
     required this.price,
     required this.description,
-    required this.video, required this.image,
+    required this.video,
+    required this.image,
+    required this.idSeller,
   });
 
   @override
@@ -61,6 +72,88 @@ class Shopdetails extends StatelessWidget {
                 ),
                 SizedBox(width: 16.w),
                 buttonHelper(
+                  onPressed: () {
+                    DateTime? startDate;
+                    DateTime? endDate;
+                    final controller = RentalDetailsController();
+                    final quantityController = TextEditingController(text: '1');
+                    showDialog(
+                      context: context,
+                      builder: (dialogContext) {
+                        return StatefulBuilder(
+                          builder: (context, setDialogState) {
+                            return AlertDialog(
+                              backgroundColor: MyColor.darkMode,
+                              title: const Text('Add to Cart'),
+                              content: SingleChildScrollView(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    TextField(
+                                      controller: quantityController,
+                                      keyboardType: TextInputType.number,
+                                      decoration: const InputDecoration(
+                                        labelText: 'Quantity',
+                                        border: OutlineInputBorder(),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                  ],
+                                ),
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.of(dialogContext).pop(),
+                                  child: const Text('Cancel'),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () async {
+                                    final quantity = int.tryParse(
+                                      quantityController.text.trim(),
+                                    );
+
+                                    if (quantity == null || quantity <= 0) {
+                                      Get.snackbar(
+                                        'Error',
+                                        'Please enter a valid quantity',
+                                        backgroundColor: Colors.red,
+                                        colorText: Colors.white,
+                                      );
+                                      return;
+                                    }
+
+                                    // if (productId == null) {
+                                    //   Get.snackbar(
+                                    //     'Error',
+                                    //     'Invalid product id',
+                                    //     backgroundColor: Colors.red,
+                                    //     colorText: Colors.white,
+                                    //   );
+                                    //   return;
+                                    // }
+
+                                    Navigator.of(dialogContext).pop();
+                                    // print(productId);
+                                    // print(productType);
+                                    // print(quantity);
+                                    await controller.addToCart(
+                                      productId,
+                                      "sale",
+                                      quantity,
+                                      "0/0/0",
+                                      "0/0/0",
+                                    );
+                                  },
+                                  child: const Text('Add'),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    );
+                  },
                   high: 54.h,
                   width: 164.w,
                   color: MyColor.darkMode,
@@ -100,10 +193,7 @@ class Shopdetails extends StatelessWidget {
                         height: 530.h,
                         width: 390.w,
                         decoration: BoxDecoration(color: Colors.grey),
-                        child: Image.network(
-                          image,
-                          fit: BoxFit.cover,
-                        ),
+                        child: Image.network(image, fit: BoxFit.cover),
                       ),
 
                       Positioned(
@@ -160,23 +250,35 @@ class Shopdetails extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 24.h),
+                  SizedBox(height: 32.h),
                   Row(
                     children: [
                       Container(
                         margin: EdgeInsets.only(left: 24.w),
 
-                        height: 40.h,
-                        width: 40.w,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: MyColor.darkMode,
+                        child: MyText(
+                          yourtext: "Owner : ",
+                          fontFamily: "Manrope",
+                          fontStyle: FontStyle.normal,
+                          textColor: MyColor.darkMode,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(width: 12.w),
+                      SizedBox(width: 4.w),
                       InkWell(
                         onTap: () {
-                          Get.to(Sellerprofile());
+                          // print(idSeller);
+                          // sellerProfileController.getSellerProfile(idSeller);
+                          // print(
+                          //   "Seller profile data: ${sellerProfileController.listSellerProfile}",
+                          // );
+                          Get.to(
+                            Sellerprofile(
+                              sellerProfile:
+                                  sellerProfileController.listSellerProfile,
+                            ),
+                          );
                         },
                         child: Container(
                           child: MyText(
@@ -191,7 +293,7 @@ class Shopdetails extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 48.h),
+                  SizedBox(height: 40.h),
                   Container(
                     margin: EdgeInsets.only(left: 24.w),
 
@@ -244,8 +346,7 @@ class Shopdetails extends StatelessWidget {
                           height: 309.h,
                           margin: EdgeInsets.only(left: 24.w, right: 24.w),
                           child: MyText(
-                            yourtext:
-                                description,
+                            yourtext: description,
                             fontFamily: "Manrope",
                             fontStyle: FontStyle.normal,
                             textColor: MyColor.secondTextColor,
@@ -257,11 +358,9 @@ class Shopdetails extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 48.h),
-                Align(
+                  Align(
                     alignment: Alignment.center,
-                    child: DisplayVideoWidget(
-                      videoUrl: video, 
-                    ),
+                    child: DisplayVideoWidget(videoUrl: video),
                   ),
                 ],
               ),
