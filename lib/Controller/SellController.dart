@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SellController extends GetxController {
+  
   // ==========================================
   // 1. المتغيرات الخاصة بحالة الأزرار (الراديو)
   // ==========================================
@@ -87,7 +88,51 @@ class SellController extends GetxController {
     instrumentType2 = 0;
     stateInstrument = 0;
     instrumentCondition = "";
-
+    govController.clear();
+    officeController.clear();
+    isGovernorateSelected = false; // نرجعها فولس مشان التصفير
+    
     update(); // 🌟 تحديث الواجهة عشان تفضى الحقول فوراً
   }
+// ==========================================
+  // متغيرات ودوال اختيار المحافظة والمكتب
+  // ==========================================
+  bool isGovernorateSelected = false;
+  final TextEditingController govController = TextEditingController();
+  final TextEditingController officeController = TextEditingController();
+
+  final List<String> governorates = [
+    "Damascus", "Tartous", "Latakia", "Rural Damascus", "Aleppo",
+    "Homs", "Hama", "Idlib", "Deir ez-Zor", "Raqqa", "Hasakah",
+    "Daraa", "As-Suwayda", "Quneitra",
+  ];
+
+  List<String> getOfficesForGov(String gov) {
+    if (gov == "Damascus") {
+      return ["Almazeh Besides Almoasat Hospital", "Baramka besides SANA"];
+    } else if (gov == "Deir ez-Zor") {
+      return [
+        "AlRashedeah besides Alhakem Hospital",
+        "AlMeaden besides Alrahpa Castle",
+        "Alpokamal besides Alshuhadaa Square"
+      ];
+    } else if (gov == "Latakia") {
+      return ["Jableh besides Alshuhadaa Square", "Latakia Center"];
+    }
+    return ["Main Center in $gov", "Branch 2 in $gov"];
+  }
+
+  void selectGovernorate(String gov) {
+    govController.text = gov;
+    isGovernorateSelected = true;
+    officeController.clear(); // تفريغ المكتب إذا غير المحافظة
+    update();
+  }
+
+  void selectOffice(String office) {
+    officeController.text = office;
+    update();
+  }
+  
+  // لا تنسى تضيف تفريغ هدول الكونترولرات بدالة الـ clearAllFields() اللي عندك
 }

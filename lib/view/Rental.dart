@@ -6,6 +6,7 @@ import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Controller/Rental_Controller.dart';
 import 'package:ouron/Controller/SellerProfileController.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart';
 import 'package:ouron/view/RentalDetails.dart';
 
 Sellerprofilecontroller sellerProfileController = Get.put(
@@ -20,130 +21,174 @@ class Rental extends StatelessWidget {
     // حقن الـ Controller في الذاكرة ليكون متاحاً للصفحة ويستدعي الـ API تلقائياً
     final rentalController = Get.put(RentalController());
 
-    return Container(
-      width: 390.w,
-      height: 850.h,
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          tileMode: TileMode.clamp,
-          radius: 1,
-          center: const Alignment(0.8, 1.4),
-          colors: [MyColor.darkMode, MyColor.mainColor.withAlpha(150)],
+    return GetBuilder<SettingsController1>(
+      builder: (controller12) => Container(
+        width: 390.w,
+        height: 850.h,
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            tileMode: TileMode.clamp,
+            radius: 1,
+            center: const Alignment(0.8, 1.4),
+            colors: [MyColor.darkMode, MyColor.mainColor.withAlpha(150)],
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: EdgeInsets.only(left: 24.w, top: 24.h, right: 24.w),
-                    child: MyText(
-                      yourtext: "1Rental".tr,
-                      fontFamily: "EBGaramond",
-                      fontStyle: FontStyle.normal,
-                      textColor: MyColor.ThirdTextColor,
-                      fontSize: 48,
-                      fontWeight: FontWeight.normal,
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: 24.w, top: 14.h, right: 24.w),
-                    child: MyText(
-                      yourtext: "2Rental".tr,
-                      fontFamily: "Manrope",
-                      fontStyle: FontStyle.normal,
-                      textColor: MyColor.secondTextColor,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.normal,
-                    ),
-                  ),
-                  Center(
-                    child: Container(
-                      margin: EdgeInsets.only(top: 32.h),
-                      width: 340.w,
-                      height: 1.h,
-                      color: Colors.white.withOpacity(0.2),
-                    ),
-                  ),
-                  // const FilterButton(),
-                  // Center(
-                  //   child: Container(
-                  //     margin: EdgeInsets.only(top: 32.h),
-                  //     width: 340.w,
-                  //     height: 1.h,
-                  //     color: Colors.white.withOpacity(0.2),
-                  //   ),
-                  // ),
-
-                  // استخدام ListView.builder لعرض البيانات ديناميكياً بناءً على حالة الـ API
-                  GetBuilder<RentalController>(
-                    builder: (controller) {
-                      // 1. حالة التحميل
-                      if (controller.isLoading) {
-                        return const Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(40.0),
-                            child: CircularProgressIndicator(
-                              color: Colors.white,
-                            ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              // 🌟 1. حساس السحب (علشان بس ينزل لتحت يجيب داتا جديدة - Load More)
+              // 🌟 1. حساس السحب (المعدّل والمحمي 100%)
+              // 🌟 1. حساس السحب (المعدل ليشتغل دائماً حتى بعد التنقل بين الشاشات)
+              child: NotificationListener<ScrollNotification>(
+                onNotification: (ScrollNotification scrollInfo) {
+                  // شلنا شرط الـ ScrollUpdateNotification القاسي وكبرنا مسافة الاستشعار لـ 50
+                  if (scrollInfo.metrics.axis == Axis.vertical &&
+                      scrollInfo.metrics.maxScrollExtent > 0 &&
+                      scrollInfo.metrics.pixels >=
+                          scrollInfo.metrics.maxScrollExtent - 50) {
+                    // نتأكد إنه ما عم يحمل حالياً عشان ما يضرب الـ API مرتين
+                    if (!rentalController.isLoadingMore) {
+                      print("🔥 يلا نحمل الصفحة التانية تبع الإيجار...");
+                      rentalController.loadMoreRentals();
+                    }
+                  }
+                  return false;
+                },
+                // 🌟 2. السحب من فوق للتحديث الكامل (Pull to refresh)
+                child: RefreshIndicator(
+                  color: Colors.blue,
+                  backgroundColor: Colors.white,
+                  onRefresh: () async {
+                    print("جاري تحديث منتجات الإيجار...");
+                    await rentalController.refreshData();
+                  },
+                  child: SingleChildScrollView(
+                    // ⚠️ ضروري لضمان عمل السحب دائماً حتى لو كانت العناصر قليلة
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          margin: EdgeInsets.only(
+                            left: 24.w,
+                            top: 24.h,
+                            right: 24.w,
                           ),
-                        );
-                      }
-
-                      // 2. استخراج قائمة المنتجات من الـ Map المبعوث من السيرفر
-                      List<dynamic> products =
-                          controller.listOfInstrumentsForRent['data'] ?? [];
-
-                      // 3. حالة عدم وجود بيانات (القائمة فارغة)
-                      if (products.isEmpty) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(40.0),
-                            child: MyText(
-                              yourtext: "No instruments available for rent",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor.secondTextColor,
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.normal,
-                            ),
+                          child: MyText(
+                            yourtext: "1Rental".tr,
+                            fontFamily: "EBGaramond",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor.ThirdTextColor,
+                            fontSize: 48,
+                            fontWeight: FontWeight.normal,
                           ),
-                        );
-                      }
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(
+                            left: 24.w,
+                            top: 14.h,
+                            right: 24.w,
+                          ),
+                          child: MyText(
+                            yourtext: "2Rental".tr,
+                            fontFamily: "Manrope",
+                            fontStyle: FontStyle.normal,
+                            textColor: MyColor.secondTextColor,
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                        Center(
+                          child: Container(
+                            margin: EdgeInsets.only(top: 32.h),
+                            width: 340.w,
+                            height: 1.h,
+                            color: Colors.white.withOpacity(0.2),
+                          ),
+                        ),
 
-                      // 4. بناء القائمة عند نجاح جلب البيانات
-                      return ListView.builder(
-                        physics:
-                            const NeverScrollableScrollPhysics(), // لمنع تعارض التمرير مع الـ SingleChildScrollView
-                        shrinkWrap: true, // لتأخذ القائمة حجم عناصرها فقط
-                        itemCount: products
-                            .length, // الطول الديناميكي حسب البيانات القادمة من السيرفر
-                        itemBuilder: (context, index) {
-                          final product =
-                              products[index]; // بيانات المنتج الحالي
-                          final isCardExpanded =
-                              controller.expandedIndex == index;
+                        // const FilterButton(),
+                        GetBuilder<RentalController>(
+                          builder: (controller) {
+                            // 1. حالة التحميل الأساسية
+                            if (controller.isLoading) {
+                              return const Center(
+                                child: Padding(
+                                  padding: EdgeInsets.all(40.0),
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              );
+                            }
 
-                          return RentalInstrumant(
-                            index: index,
-                            isExpanded: isCardExpanded,
-                            controller: controller,
-                            productData:
-                                product, // تمرير البيانات لكل كارد على حدة
-                          );
-                        },
-                      );
-                    },
+                            // 2. استخدام اللستة الجديدة اللي عملناها بالكونترولر
+                            List<dynamic> products = controller.rentalProducts;
+
+                            // 3. حالة عدم وجود بيانات
+                            if (products.isEmpty) {
+                              return Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(40.0),
+                                  child: MyText(
+                                    yourtext:
+                                        "No instruments available for rent",
+                                    fontFamily: "Manrope",
+                                    fontStyle: FontStyle.normal,
+                                    textColor: MyColor.secondTextColor,
+                                    fontSize: 16.sp,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                              );
+                            }
+
+                            // 4. عرض المنتجات
+                            return ListView.builder(
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              // 🌟 ضفنا 1 عشان نعرض دائرة التحميل تحت
+                              itemCount:
+                                  products.length +
+                                  (controller.isLoadingMore ? 1 : 0),
+                              itemBuilder: (context, index) {
+                                // 🌟 رسم دائرة التحميل الزرقاء بس يوصل للآخر ويكون عم يحمل
+                                if (index == products.length) {
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 20.h,
+                                    ),
+                                    child: const Center(
+                                      child: CircularProgressIndicator(
+                                        color: Colors.blue,
+                                      ),
+                                    ),
+                                  );
+                                }
+
+                                final product = products[index];
+                                final isCardExpanded =
+                                    controller.expandedIndex == index;
+
+                                return RentalInstrumant(
+                                  index: index,
+                                  isExpanded: isCardExpanded,
+                                  controller: controller,
+                                  productData: product,
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -217,7 +262,11 @@ class RentalInstrumant extends StatelessWidget {
     String productPrice = productData['rent_price_daily']?.toString() ?? '0';
     String productDescription =
         productData['description'] ?? 'No description available.';
-    String imageUrl = productData['image'][0] ?? '';
+    String imageUrl = '';
+
+    if (productData['image'] != null && productData['image'].isNotEmpty) {
+      imageUrl = productData['image'][0];
+    }
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 800),
@@ -248,16 +297,15 @@ class RentalInstrumant extends StatelessWidget {
                 topRight: Radius.circular(12.r),
               ),
             ),
-            child: Image.network(
-              imageUrl,
-              fit: BoxFit.fitHeight,
-              errorBuilder: (context, error, stackTrace) {
-                return Icon(
-                  Icons.broken_image,
-                ); // يظهر هذا إذا فشل تحميل الصورة
-              },
-            ), // عرض صورة السيرفر في حال وجود رابط
-            // صورة افتراضية
+            child: imageUrl.isNotEmpty
+                ? Image.network(
+                    imageUrl,
+                    fit: BoxFit.fitHeight,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Icon(Icons.broken_image, size: 50.sp);
+                    },
+                  )
+                : Icon(Icons.image_not_supported, size: 50.sp),
           ),
           Positioned(
             top: 312.h,
@@ -265,16 +313,16 @@ class RentalInstrumant extends StatelessWidget {
             child: Row(
               children: [
                 MyText(
-                  yourtext: productName, // الاسم الديناميكي
+                  yourtext: productName,
                   fontFamily: "EBGaramond",
                   fontStyle: FontStyle.normal,
                   textColor: MyColor.ThirdTextColor,
                   fontSize: 24.sp,
                   fontWeight: FontWeight.w100,
                 ),
-                SizedBox(width: 20.w), // تعديل لتجنب الـ Overflow
+                SizedBox(width: 20.w),
                 MyText(
-                  yourtext: "\$$productPrice", // السعر الديناميكي
+                  yourtext: "\$$productPrice",
                   fontFamily: "EBGaramond",
                   fontStyle: FontStyle.normal,
                   textColor: MyColor.darkMode,
@@ -299,7 +347,7 @@ class RentalInstrumant extends StatelessWidget {
               height: 40.h,
               width: 292.w,
               child: MyText(
-                yourtext: productDescription, // الوصف الديناميكي
+                yourtext: productDescription,
                 fontFamily: "Manrope",
                 fontStyle: FontStyle.normal,
                 textColor: MyColor.secondTextColor,
@@ -321,34 +369,11 @@ class RentalInstrumant extends StatelessWidget {
                 BorderColor: MyColor.secondTextColor,
                 textcolor: MyColor.ThirdTextColor,
                 onPressed: () {
-                  controller.toggleExpanded(
-                    index,
-                  ); // تمديد الكارت بناءً على الـ index الخاص به
+                  controller.toggleExpanded(index);
                 },
               ),
             ),
-          Positioned(
-            top: 16.h,
-            left: 16.w,
-            child: Container(
-              height: 23.h,
-              width: 90.w,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12.r),
-                color: MyColor.darkMode,
-              ),
-              child: Center(
-                child: MyText(
-                  yourtext: "AVAILABLE",
-                  fontFamily: "Manrope",
-                  fontStyle: FontStyle.normal,
-                  textColor: MyColor.mainColor,
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
+
           if (isExpanded) ...[
             Positioned(
               top: 432.h,
@@ -390,7 +415,6 @@ class RentalInstrumant extends StatelessWidget {
               left: 24.w,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-
                 children: [
                   Icon(Icons.check, size: 20.w, color: MyColor.darkMode),
                   SizedBox(width: 8.w),
@@ -414,7 +438,6 @@ class RentalInstrumant extends StatelessWidget {
               left: 24.w,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-
                 children: [
                   Icon(Icons.check, size: 20.w, color: MyColor.darkMode),
                   SizedBox(width: 8.w),
@@ -449,9 +472,7 @@ class RentalInstrumant extends StatelessWidget {
                     productData['owner_id'],
                   );
 
-                  Get.to(
-                    Rentaldetails(productData: productData),
-                  ); // تمرير بيانات المنتج إلى صفحة التفاصيل
+                  Get.to(Rentaldetails(productData: productData));
                 },
               ),
             ),

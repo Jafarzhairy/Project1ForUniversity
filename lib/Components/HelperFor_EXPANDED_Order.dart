@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 // 🌟 الدالة المسؤولة عن ظهور ديالوج التقييم
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:ouron/Controller/ControllerAPI.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart';
 
-Future<void> showRatingDialog(BuildContext context) async {
+Future<void> showRatingDialog(BuildContext context,int id) async {
+  ControllerAPI controllerAPI = Get.put(
+    ControllerAPI(),
+  ); // إنشاء نسخة من الكونترولر
   // عرفنا المتغير هون لحتى الدالة تشتغل بأي مكان حتى لو الكلاس StatelessWidget
   double rateValue = 0.0;
 
@@ -77,11 +85,9 @@ Future<void> showRatingDialog(BuildContext context) async {
 
                 // 🌟 زر تأكيد التقييم
                 GestureDetector(
-                  onTap: () {
+                  onTap: ()async {
                     print("التقييم الذي اختاره المستخدم: $rateValue");
-                    // 💡 هون بتستدعي دالة الكنترولر لتبعت التقييم للباك إند
-                    // مثلاً: controllerAPI.sendRate(rateValue);
-
+                  await  controllerAPI.rating(id, rateValue);
                     Navigator.pop(context); // لإغلاق الديالوج
                   },
                   child: Container(
@@ -118,6 +124,7 @@ class HelperforExpandedOrder extends StatelessWidget {
   final String name;
   final String endDate;
   final double price; // ممكن تغيرها لـ "استئجار" حسب نوع الطلب
+  final int user_id; // مطلوب لإرساله إلى API عند التقييم
 
   const HelperforExpandedOrder({
     super.key,
@@ -125,91 +132,95 @@ class HelperforExpandedOrder extends StatelessWidget {
     required this.name,
     required this.price,
     required this.endDate,
+    required this.user_id,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Color(0xff1C1A18),
-        borderRadius: BorderRadius.all(Radius.circular(12.r)),
-      ),
-      width: 320.w,
-      child: Row(
-        //  crossAxisAlignment: CrossAxisAlignment.min,
-        children: [
-          Container(
-            height: 80.h,
-            width: 80.w,
-            padding: EdgeInsets.all(8.r),
-
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(12.r)),
+    return GetBuilder<SettingsController1>(builder: (controller) => 
+       Container(
+        decoration: BoxDecoration(
+          color: Color(0xff1C1A18),
+          borderRadius: BorderRadius.all(Radius.circular(12.r)),
+        ),
+        width: 320.w,
+        child: Row(
+          //  crossAxisAlignment: CrossAxisAlignment.min,
+          children: [
+            Container(
+              height: 80.h,
+              width: 80.w,
+              padding: EdgeInsets.all(8.r),
+      
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(12.r)),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.all(Radius.circular(12.r)),
+                child: Image.asset(image, fit: BoxFit.cover),
+              ),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.all(Radius.circular(12.r)),
-              child: Image.asset(image, fit: BoxFit.cover),
-            ),
-          ),
-          Column(
-            children: [
-              MyText(
-                yourtext: name,
-                fontFamily: "Manrope",
-                textColor: Colors.white,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.italic,
-              ),
-              SizedBox(height: 10.h),
-              // حط الـ Widgets تبعوتك هون...
-              MyText(
-                yourtext: "\$ $price", // أو "استئجار" حسب نوع الطلب
-                fontFamily: "Manrope",
-                textColor: Colors.white,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.italic,
-              ),
-            ],
-          ),
-          SizedBox(width: 20.w),
-          Column(
-            children: [
-              MyText(
-                yourtext: "End Date: $endDate", // أو "استئجار" حسب نوع الطلب
-                fontFamily: "Manrope",
-                textColor: Colors.white,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.bold,
-                fontStyle: FontStyle.italic,
-              ),
-              SizedBox(height: 10.h),
-              // حط الـ Widgets تبعوتك هون...
-              GestureDetector(
-                onTap: () async {
-                  await showRatingDialog(
-                    context,
-                  ); // استدعاء الدالة لفتح ديالوج التقييم
-                },
-                child: Row(
-                  children: [
-                    MyText(
-                      yourtext: "Rate Saller", // أو "استئجار" حسب نوع الطلب
-                      fontFamily: "Manrope",
-                      textColor: MyColor.darkMode,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      fontStyle: FontStyle.italic,
-                    ),
-                    SizedBox(width: 5.w),
-                    Icon(Icons.star, color: MyColor.darkMode, size: 20.sp),
-                  ],
+            Column(
+              children: [
+                MyText(
+                  yourtext: name,
+                  fontFamily: "Manrope",
+                  textColor: Colors.white,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                  fontStyle: FontStyle.italic,
                 ),
-              ),
-            ],
-          ),
-        ],
+                SizedBox(height: 10.h),
+                // حط الـ Widgets تبعوتك هون...
+                MyText(
+                  yourtext: "\$ $price", // أو "استئجار" حسب نوع الطلب
+                  fontFamily: "Manrope",
+                  textColor: Colors.white,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                  fontStyle: FontStyle.italic,
+                ),
+              ],
+            ),
+            SizedBox(width: 20.w),
+            Column(
+              children: [
+                MyText(
+                  yourtext: "End Date: $endDate", // أو "استئجار" حسب نوع الطلب
+                  fontFamily: "Manrope",
+                  textColor: Colors.white,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                  fontStyle: FontStyle.italic,
+                ),
+                SizedBox(height: 10.h),
+                // حط الـ Widgets تبعوتك هون...
+                GestureDetector(
+                  onTap: () async {
+                    await showRatingDialog(
+                      context,
+                      user_id
+                    ); // استدعاء الدالة لفتح ديالوج التقييم
+                  },
+                  child: Row(
+                    children: [
+                      MyText(
+                        yourtext: "Rate Saller", // أو "استئجار" حسب نوع الطلب
+                        fontFamily: "Manrope",
+                        textColor: MyColor.darkMode,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.bold,
+                        fontStyle: FontStyle.italic,
+                      ),
+                      SizedBox(width: 5.w),
+                      Icon(Icons.star, color: MyColor.darkMode, size: 20.sp),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

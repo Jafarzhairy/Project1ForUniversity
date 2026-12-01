@@ -15,17 +15,30 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+
 subprojects {
-    afterEvaluate {
-        if (extensions.findByName("android") != null) {
-            extensions.configure<com.android.build.gradle.BaseExtension>("android") {
-                compileSdkVersion(37) // 🌟 غيرنا هي لـ 37
-            }
-        }
-    }
     project.evaluationDependsOn(":app")
 }
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
+}
+// 🌟 الكود السحري الصحيح المتوافق مع Kotlin DSL
+// 🌟 الفرمان الجديد: يفرض التعديل على المكتبات الخارجية فقط ويتجاهل الـ app
+// 🌟 الفرمان السليم 100% بدون أي خروج إجباري
+subprojects {
+    if (project.name != "app") {
+        project.afterEvaluate {
+            val androidExt = project.extensions.findByName("android")
+            if (androidExt != null) {
+                try {
+                    androidExt.javaClass.getMethod("setCompileSdk", Int::class.java).invoke(androidExt, 36)
+                } catch (e: Exception) {
+                    try {
+                        androidExt.javaClass.getMethod("setCompileSdkVersion", Int::class.java).invoke(androidExt, 36)
+                    } catch (ignored: Exception) {}
+                }
+            }
+        }
+    }
 }

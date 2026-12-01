@@ -1,14 +1,17 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:get/get_navigation/src/root/get_material
 import 'package:get/route_manager.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:ouron/Controller/ControllerNotefecation.dart';
 import 'package:ouron/Controller/SettingController/settingController.dart';
 
 import 'package:ouron/Controller/ControllerAPI.dart';
 import 'package:ouron/Controller/LocalTranslation.dart';
+import 'package:ouron/Controller/ShopController.dart';
 import 'package:ouron/Controller/translation.dart';
 import 'package:ouron/view/Cart.dart';
 import 'package:ouron/view/Delay.dart';
@@ -30,15 +33,22 @@ import 'view/Shop.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
   await Shared_Pred.SharedPrefer();
   SettingsController1 controller = Get.put(SettingsController1());
+  SettingsController1 OrdersController = Get.put(SettingsController1());
   String? token =
       (Shared_Pred.getStringData(key: "token") == null ||
           Shared_Pred.getStringData(key: "token") == "")
       ? Shared_Pred.getStringData(key: "tokenAG")
       : Shared_Pred.getStringData(key: "token");
-
+  // Get.put(ShopController()).fetchDataAndShow();
+  // Get.put(NotificationController()).unreadCount.refresh();
+  // Get.put(ControllerAPI()).infoSeller();
+  //  Get.put(ControllerAPI()).apiForShop();
   runApp(MyApp(token: token));
 }
 
@@ -70,8 +80,13 @@ class MyApp extends StatelessWidget {
             // الوضع اللي رح يشتغل عليه التطبيق أول ما يفتح
 
             // home: Shopdetails(),
-            home:Mainscreen(),
-            // (token == "" || token == null) ? Delay() : Mainscreen(),
+            home:
+                (Shared_Pred.getStringData(key: "token") == "" ||
+                    Shared_Pred.getStringData(key: "token") == null ||
+                    Shared_Pred.getStringData(key: "tokenAG") == "null" ||
+                    Shared_Pred.getStringData(key: "tokenAG") == "")
+                ? Delay()
+                : Mainscreen(),
             locale: localtranslation.initLang,
             debugShowCheckedModeBanner: false,
             getPages: [

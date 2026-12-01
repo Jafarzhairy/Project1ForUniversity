@@ -5,6 +5,7 @@ import 'package:ouron/Controller/ControllerAPI.dart';
 class ShopController extends GetxController {
   ControllerAPI controllerAPI = Get.put(ControllerAPI());
 
+  // 🌟 1. القائمة الخاصة بالواجهة (تتغير حسب لغة التطبيق .tr)
   List<String> get listForTypeInstruments => [
     "ALL".tr,
     "OUDS".tr,
@@ -19,15 +20,29 @@ class ShopController extends GetxController {
     "Trumpet".tr,
   ];
 
+  // 🌟 2. القائمة الأساسية للفلترة (ثابتة بالإنكليزي عشان تطابق الداتا تبع الباك إند دائماً)
+  List<String> get baseTypeInstruments => [
+    "ALL",
+    "OUDS",
+    "PIANOS",
+    "GUITARS",
+    "VIOLINS",
+    "Drums",
+    "SAXOPHONES",
+    "FLUTES",
+    "BASS_GUITARS",
+    "CELLOS",
+    "Trumpet",
+  ];
+
   int currentIndex = 0;
   late PageController pageController;
 
   String searchQuery = "";
 
-  // 🌟 متغيرات جديدة لفلترة السعر
   double minPriceFilter = 0.0;
   double maxPriceFilter = 4000.0;
-  bool isPriceFilterActive = false; // لمعرفة إذا المستخدم شغل الفلتر ولا لأ
+  bool isPriceFilterActive = false;
 
   @override
   void onInit() {
@@ -37,7 +52,36 @@ class ShopController extends GetxController {
   }
 
   void fetchDataAndShow() async {
-    await controllerAPI.apiForShop();
+    currentPage = 1;
+    isLoadingMore = false;
+    await controllerAPI.apiForShop(page: 1);
+    update();
+  }
+
+  bool isLoadingMore = false;
+  int currentPage = 1;
+  int lastPage = 1;
+
+  Future<void> refreshData() async {
+    currentPage = 1;
+    await controllerAPI.apiForShop(page: 1);
+    update();
+  }
+
+  Future<void> loadMoreProducts() async {
+    if (isLoadingMore || currentPage >= controllerAPI.shopLastPage) {
+      return;
+    }
+
+    isLoadingMore = true;
+    update();
+
+    await Future.delayed(const Duration(milliseconds: 100));
+
+    currentPage++;
+    await controllerAPI.apiForShop(page: currentPage);
+
+    isLoadingMore = false;
     update();
   }
 
@@ -53,7 +97,6 @@ class ShopController extends GetxController {
     }
   }
 
-  // 🌟 دالة الفلترة الشاملة (أقسام + بحث + سعر)
   List fillter() {
     List currentList = [];
 
@@ -61,8 +104,10 @@ class ShopController extends GetxController {
     if (currentIndex == 0) {
       currentList = allProducts;
     } else {
-      String currentItem = listForTypeInstruments[currentIndex];
+      // 🌟 السحر هون: استخدمنا المصفوفة الثابتة بالإنكليزي (baseTypeInstruments) بدل المصفوفة المترجمة
+      String currentItem = baseTypeInstruments[currentIndex];
       String searchTerm = currentItem.toLowerCase();
+
       if (searchTerm.endsWith('s')) {
         searchTerm = searchTerm.substring(0, searchTerm.length - 1);
       }
@@ -76,7 +121,6 @@ class ShopController extends GetxController {
     // 2️⃣ فلترة البحث
     if (searchQuery.isNotEmpty) {
       currentList = currentList.where((product) {
-        // تأكدت إنو هون name أو title حسب الـ API تبعك
         String name = product["title"] != null
             ? product["title"].toString().toLowerCase()
             : product["name"].toString().toLowerCase();
@@ -85,10 +129,9 @@ class ShopController extends GetxController {
       }).toList();
     }
 
-    // 🌟 3️⃣ فلترة السعر (الجديدة)
+    // 3️⃣ فلترة السعر
     if (isPriceFilterActive) {
       currentList = currentList.where((product) {
-        // 💡 انتبه: بالكلاس تبع الـ UI إنت مسميها sale_price فاستخدمتها هون لنتفادى الأخطاء
         double productPrice =
             double.tryParse(product['sale_price'].toString()) ?? 0.0;
 
@@ -99,19 +142,13 @@ class ShopController extends GetxController {
     return currentList;
   }
 
-  // 🌟 تحديث دالة فلترة السعر
   void filterByPrice(double minPrice, double maxPrice) {
     minPriceFilter = minPrice;
     maxPriceFilter = maxPrice;
-    isPriceFilterActive = true; // تفعيل فلتر السعر
-
-    // إذا بدك لما يفلتر يرجعه لقسم ALL تلقائياً شيل التعليق عن السطر اللي تحت:
-    // currentIndex = 0;
-
-    update(); // 👈 هي بتخلي الشاشة ترجع تستدعي fillter() وتعرض المنتجات المفلترة
+    isPriceFilterActive = true;
+    update();
   }
 
-  // 🌟 دالة لإلغاء فلتر السعر (ممكن تحتاجها بزر "Clear Filter" مستقبلاً)
   void clearPriceFilter() {
     isPriceFilterActive = false;
     update();

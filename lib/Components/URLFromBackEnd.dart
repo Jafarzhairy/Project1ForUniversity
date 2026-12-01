@@ -1,1 +1,1 @@
-final String urlForBack = "http://192.168.1.101:8000/api";
+final String urlForBack = "http://10.143.189.179:8000/api";

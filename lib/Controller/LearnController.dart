@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:ouron/Components/URLFromBackEnd.dart' as URLForBackEnd;
 import 'package:ouron/Controller/ControllerAPI.dart';
+import 'package:ouron/view/Shared_Pref.dart';
 
 class Learncontroller extends GetxController {
   // 1. إنشاء نسخة واحدة وثابتة لمشغل الصوت لمنع تسريب الذاكرة وتداخل الأصوات
@@ -16,12 +17,11 @@ class Learncontroller extends GetxController {
 
   // جلب الـ token بأمان من الـ API Controller
   final ControllerAPI apiController = Get.find<ControllerAPI>();
-  late String token;
 
   @override
   void onInit() {
     super.onInit();
-    token = apiController.token ?? '';
+
     // 2. استدعاء الدالة تلقائياً بمجرد تشغيل الـ Controller لجلب البيانات فوراً
     getAllLessons();
   }
@@ -69,6 +69,11 @@ class Learncontroller extends GetxController {
 
   Future<void> getAllLessons() async {
     try {
+      String? token =
+          (Shared_Pred.getStringData(key: "token") == null ||
+              Shared_Pred.getStringData(key: "token") == "")
+          ? (Shared_Pred.getStringData(key: "tokenAG"))
+          : Shared_Pred.getStringData(key: "token");
       var response = await http.get(
         Uri.parse("${URLForBackEnd.urlForBack}/get-lessons"),
         headers: {

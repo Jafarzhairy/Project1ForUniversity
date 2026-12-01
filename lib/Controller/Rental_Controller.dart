@@ -1,38 +1,63 @@
 import 'dart:convert';
+import 'package:flutter/material.dart'; // 👈 تأكد من وجودها
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:ouron/Components/URLFromBackEnd.dart' as URLForBackEnd;
 import 'package:ouron/Controller/ControllerAPI.dart';
+import 'package:ouron/view/Shared_Pref.dart';
 
 ControllerAPI apiController = Get.put(ControllerAPI());
 
 class RentalController extends GetxController {
+  // 🌟 عرفنا مراقب السكرول هون
+  ScrollController scrollController = ScrollController();
+
   List<String> ButtonName = ["Daily", "Weekly", "Monthly"];
   List<bool> ButtonSelected = [true, false, false];
 
-  String? token = apiController.token;
-
-  // 1. استبدلنا البولين بـ index لتوسيع كارت واحد فقط بشكل مستقل
   int? expandedIndex;
-
-  // String? url =
-  //     URLForBackEnd.urlForBack; // استخدمنا المتغير من ملف URLFromBackEnd.dart
-
-  Map<String, dynamic> listOfInstrumentsForRent = {};
-  bool isLoading = true; // مؤشر تحميل البيانات
+  List<dynamic> rentalProducts = [];
+  bool isLoading = true;
+  bool isLoadingMore = false;
+  int currentPage = 1;
+  int lastPage = 1;
 
   @override
   void onInit() {
     super.onInit();
+    getAllInstrumentsForRent(page: 1);
 
-    // جلب البيانات تلقائياً عند تشغيل الـ Controller
+    // 🌟 السحر هون: ربطنا حساس السحب بالكنترولر مباشرة!
+    scrollController.addListener(() {
+      if (scrollController.position.pixels >=
+          scrollController.position.maxScrollExtent - 50) {
+        if (!isLoadingMore) {
+          loadMoreRentals();
+        }
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    scrollController.dispose(); // 👈 لتنظيف الذاكرة بس تطلع من التطبيق
+    super.onClose();
+  }
+
+  // ... باقي الكود تبعك متل ما هو تماماً (loadMoreRentals و refreshData الخ..)
+
+  // 🌟 التعديل هون: ضفنا هي الدالة لتصفير العدادات وجلب الداتا من الصفر بأمان
+  void fetchDataAndShow() async {
+    currentPage = 1;
+    isLoadingMore = false;
+    await getAllInstrumentsForRent(page: 1);
   }
 
   void toggleExpanded(int index) {
     if (expandedIndex == index) {
-      expandedIndex = null; // إغلاقه إذا كان مفتوحاً وضغطت عليه مجدداً
+      expandedIndex = null;
     } else {
-      expandedIndex = index; // فتح الكارت المحدد
+      expandedIndex = index;
     }
     update();
   }
@@ -42,15 +67,58 @@ class RentalController extends GetxController {
     ButtonSelected[index] = true;
     update();
   }
-  
-  Future<void> getAllInstrumentsForRent() async {
-    isLoading = true;
-    update();
 
-    print("Token in RentalController: $token");
+  // 🌟 دالة السحب من فوق (تحديث كامل)
+  Future<void> refreshData() async {
+    currentPage = 1; // 👈 تصفير العداد عشان يرجع يحمل الصفحة الأولى
+    isLoadingMore = false;
+    await getAllInstrumentsForRent(page: 1, isRefresh: true);
+  }
+
+  // 🌟 دالة جلب المزيد (لما تنزل لآخر الشاشة) - (هون حل مشكلة الصفنة)
+  Future<void> loadMoreRentals() async {
+    print(
+      "🔍 فحص الإيجار: الصفحة الحالية ($currentPage) | آخر صفحة ($lastPage)",
+    );
+
+    if (isLoadingMore || currentPage >= lastPage) {
+      print("🛑 وصلنا لآخر صفحة بالإيجار!");
+      return;
+    }
+
+    isLoadingMore = true;
+    update(); // 1️⃣ إظهار الدائرة الزرقاء تحت
+
+    // 🌟 2️⃣ السحر هون (حل الصفنة): إجبار المعالج يوقف 100 ميلي ثانية ليرسم الدائرة قبل ما يضرب السيرفر
+    await Future.delayed(const Duration(milliseconds: 100));
+
+    currentPage++;
+    await getAllInstrumentsForRent(page: currentPage); // 3️⃣ جلب الداتا الجديدة
+
+    isLoadingMore = false;
+    update(); // 4️⃣ إخفاء الدائرة
+  }
+
+  // 🌟 دالة الـ API الأساسية المعدلة
+  Future<void> getAllInstrumentsForRent({
+    int page = 1,
+    bool isRefresh = false,
+  }) async {
+    // إذا عم نحدث من فوق، مافي داعي نخفي كل الشاشة، منخلي الدائرة الصغيرة اللي فوق تلف
+    if (page == 1 && !isRefresh) {
+      isLoading = true;
+      update();
+    }
+
+    String? token =
+        (Shared_Pred.getStringData(key: "token") == null ||
+            Shared_Pred.getStringData(key: "token") == "")
+        ? (Shared_Pred.getStringData(key: "tokenAG"))
+        : Shared_Pred.getStringData(key: "token");
+
     try {
       var response = await http.get(
-        Uri.parse("${URLForBackEnd.urlForBack}/products-for-rent"),
+        Uri.parse("${URLForBackEnd.urlForBack}/products-for-rent?page=$page"),
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
@@ -59,19 +127,31 @@ class RentalController extends GetxController {
       );
 
       if (response.statusCode == 200) {
-        listOfInstrumentsForRent =
-            jsonDecode(response.body) as Map<String, dynamic>;
-        print("Instruments for rent fetched successfully.");
-        print(listOfInstrumentsForRent);
-      } else {
+        var decodedData = jsonDecode(response.body);
+
+        if (page == 1) {
+          rentalProducts = List.from(decodedData['data']);
+        } else {
+          rentalProducts.addAll(List.from(decodedData['data']));
+        }
+
+        // 🌟 حماية قوية لجلب رقم آخر صفحة شو ما كان شكل استجابة السيرفر
+        if (decodedData.containsKey('meta') && decodedData['meta'] != null) {
+          lastPage = decodedData['meta']['last_page'] ?? 1;
+        } else if (decodedData.containsKey('last_page')) {
+          lastPage = decodedData['last_page'] ?? 1;
+        }
+
         print(
-          "Failed to fetch instruments for rent. Status code: ${response.statusCode}",
+          "✅ تم جلب الإيجار للصفحة: $page | العدد الكلي: ${rentalProducts.length}",
         );
+      } else {
+        print("❌ خطأ: ${response.statusCode}");
       }
     } catch (e) {
-      print("Error fetching instruments for rent: $e");
+      print("❌ خطأ بالاتصال: $e");
     } finally {
-      isLoading = false; // إنهاء حالة التحميل في كل الأحوال
+      if (page == 1) isLoading = false;
       update();
     }
   }

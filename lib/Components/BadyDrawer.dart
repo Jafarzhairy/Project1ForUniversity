@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart';
 import 'package:url_launcher/url_launcher.dart'; // 🌟 أضفنا مكتبة الروابط
 
 // import 'package:get/get_core/src/get_main.dart';
@@ -49,40 +50,42 @@ class _BodyDrawerState extends State<BodyDrawer> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // alignment: Alignment.topLeft,
-      width: 271.w,
-      // height: 400.h,
-      child: ListView.builder(
-        itemCount: items_Drawer.length,
-        padding: EdgeInsets.zero,
-        itemBuilder: (context, index) => ListTile(
-          onTap: () async {
-            Get.back(); // أغلق الـ Drawer أول
-            await Future.delayed(Duration(milliseconds: 100));
-
-            // 🌟 التعديل هون: فحص المسار لتشغيل الواتساب أو الانتقال لصفحة
-            String targetPage = items_Drawer[index]["page"].toString();
-
-            if (targetPage == "/WhatsApp") {
-              openWhatsApp(); // تشغيل دالة الواتساب مباشرة
-            } else {
-              Get.toNamed(targetPage); // الانتقال الطبيعي لباقي الصفحات
-            }
-          },
-          contentPadding: EdgeInsets.zero,
-          leading: Icon(items_Drawer[index]["icon"]),
-          title: Text(items_Drawer[index]["text"].toString().tr),
-          iconColor: Color(0xffA8A29E),
-          titleTextStyle: TextStyle(
-            fontFamily: "Manrope",
-            fontSize: 16.sp,
-            color: Color(0xffA8A29E),
+    return  GetBuilder<SettingsController1>(builder: (controller) => 
+    Container(
+        // alignment: Alignment.topLeft,
+        width: 271.w,
+        // height: 400.h,
+        child: ListView.builder(
+          itemCount: items_Drawer.length,
+          padding: EdgeInsets.zero,
+          itemBuilder: (context, index) => ListTile(
+            onTap: () async {
+              Get.back(); // أغلق الـ Drawer أول
+              await Future.delayed(Duration(milliseconds: 100));
+      
+              // 🌟 التعديل هون: فحص المسار لتشغيل الواتساب أو الانتقال لصفحة
+              String targetPage = items_Drawer[index]["page"].toString();
+      
+              if (targetPage == "/WhatsApp") {
+                openWhatsApp(); // تشغيل دالة الواتساب مباشرة
+              } else {
+                Get.toNamed(targetPage); // الانتقال الطبيعي لباقي الصفحات
+              }
+            },
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(items_Drawer[index]["icon"]),
+            title: Text(items_Drawer[index]["text"].toString().tr),
+            iconColor: Color(0xffA8A29E),
+            titleTextStyle: TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 16.sp,
+              color: Color(0xffA8A29E),
+            ),
           ),
+      
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
         ),
-
-        shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
       ),
     );
   }

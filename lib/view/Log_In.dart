@@ -65,9 +65,9 @@ class _Log_InState extends State<Log_In> {
                           radius: 1.8.r,
                           colors: [
                             Color(0xffD4AF37).withOpacity(0.2),
-                            Color(0xff000000).withOpacity(0.2),
+                            Color.fromARGB(255, 3, 3, 3).withOpacity(0.2),
                           ],
-                          stops: [0.2, 0.4],
+                          stops: [0.2, 0.8],
                         ),
                       ),
                     ),
@@ -131,7 +131,7 @@ class _Log_InState extends State<Log_In> {
                       width: 340.w,
                       // margin: EdgeInsets.only(left: 30),
                       decoration: BoxDecoration(
-                        color: MyColor.colorForBackGroundSell,
+                        color: MyColor.mainColor,
                         borderRadius: BorderRadius.all(Radius.circular(12.r)),
                       ),
                       child: Column(

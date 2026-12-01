@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    compileSdk = 37 // 🌟 عدلناها لـ 34 بدل 37 ليكون مستقر أكثر
+    compileSdk = 36 // 🌟 عدلناها لـ 34 بدل 37 ليكون مستقر أكثر
     namespace = "com.example.ouron"
     ndkVersion = flutter.ndkVersion
 

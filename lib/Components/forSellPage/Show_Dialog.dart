@@ -19,7 +19,7 @@ class ShowDialog extends StatelessWidget {
     // 🌟 استدعاء كل الكونترولرات اللي بنحتاجها لحظة الرفع
     final SellController sellCtrl = Get.find<SellController>();
     final ControllerimagePicker imageController = Get.find<ControllerimagePicker>();
-    final AudioController audioController = Get.find<AudioController>();
+    // final AudioController audioController = Get.find<AudioController>();
     final VideoController videoCtrl = Get.find<VideoController>();
     final ControllerAPI controllerAPI = Get.find<ControllerAPI>();
 
@@ -76,7 +76,7 @@ class ShowDialog extends StatelessWidget {
                     image1: imageController.imageName1,
                     image2: imageController.imageName2,
                     image3: imageController.imageName3,
-                    audio: audioController.selectedAudioFile,
+                    // audio: audioController.selectedAudioFile,
                     video: videoCtrl.video,
                     is_for_sale: sellCtrl.instrumentType2,
                     is_for_rent: sellCtrl.instrumentType1,
@@ -85,7 +85,8 @@ class ShowDialog extends StatelessWidget {
                     sale_price: double.tryParse(sellCtrl.sellController.text) ?? 0.0,
                     rent_price_daily: double.tryParse(sellCtrl.rentController.text) ?? 0.0,
                     announcement: selectedAnnouncement,
-                    repricing: selectedRepricing,
+                    repricing: selectedRepricing,governorate: sellCtrl.govController.text,
+  office: sellCtrl.officeController.text,
                   );
                 } else {
                   // إغلاق الديالوج مشان يطلع السناك بار وراها مباشرة

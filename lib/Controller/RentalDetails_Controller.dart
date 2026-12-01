@@ -8,6 +8,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:http/http.dart' as http;
 import 'package:ouron/Components/URLFromBackEnd.dart';
 import 'package:ouron/Controller/ControllerAPI.dart';
+import 'package:ouron/view/Shared_Pref.dart';
 
 class RentalDetailsController extends GetxController {
   Future<void> addToCart(
@@ -19,6 +20,11 @@ class RentalDetailsController extends GetxController {
   ) async {
     if (type == "rent") {
       try {
+        String? token =
+            (Shared_Pred.getStringData(key: "token") == null ||
+                Shared_Pred.getStringData(key: "token") == "")
+            ? (Shared_Pred.getStringData(key: "tokenAG"))
+            : Shared_Pred.getStringData(key: "token");
         var request = await http.post(
           Uri.parse("$urlForBack/Cart/add"),
           body: json.encode({
@@ -31,7 +37,7 @@ class RentalDetailsController extends GetxController {
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "Authorization": "Bearer ${Get.find<ControllerAPI>().token}",
+            "Authorization": "Bearer $token",
           },
         );
         if (request.statusCode == 201 || request.statusCode == 200) {
@@ -64,6 +70,11 @@ class RentalDetailsController extends GetxController {
       update();
     } else {
       try {
+        String? token =
+            (Shared_Pred.getStringData(key: "token") == null ||
+                Shared_Pred.getStringData(key: "token") == "")
+            ? (Shared_Pred.getStringData(key: "tokenAG"))
+            : Shared_Pred.getStringData(key: "token");
         var request = await http.post(
           Uri.parse("$urlForBack/Cart/add"),
           body: json.encode({
@@ -74,7 +85,7 @@ class RentalDetailsController extends GetxController {
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "Authorization": "Bearer ${Get.find<ControllerAPI>().token}",
+            "Authorization": "Bearer $token",
           },
         );
         if (request.statusCode == 201 || request.statusCode == 200) {

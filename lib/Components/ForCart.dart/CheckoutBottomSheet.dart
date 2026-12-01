@@ -161,7 +161,7 @@ class CheckoutBottomSheet {
                       onPressed: () async {
                         // 🌟 هون ضيف كود الدفع تبعك
                         Get.back();
-                        await controllerAPI.buyingCart();
+                        await controllerAPI.buyingCart(controller.govController.text, controller.officeController.text);
                       },
                       child: Text(
                         "35".tr,

@@ -16,7 +16,7 @@ class Infoforsell extends StatefulWidget {
 
 class _InfoforsellState extends State<Infoforsell> {
   ControllerAPI controllerAPI = Get.find<ControllerAPI>();
-  String dateOFStarting = "12/12/2020";
+  // String dateOFStarting = "12/12/2020";
 
   @override
   @override

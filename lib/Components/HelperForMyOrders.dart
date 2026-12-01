@@ -1,3 +1,5 @@
+// import 'dart:js_interop';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -6,6 +8,8 @@ import 'package:ouron/Components/MyColor.dart';
 import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/TimerController.dart';
 import 'package:ouron/Components/button_helper.dart';
+import 'package:ouron/Controller/OrdersController.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart'; // 🌟 تأكد من المسار
 
 class Helperformyorders extends StatefulWidget {
   final String image;
@@ -15,6 +19,10 @@ class Helperformyorders extends StatefulWidget {
   String status;
   final String timeFromBackend;
 
+  final List buyItems;
+  final List rentItems;
+  final String transactionId;
+
   Helperformyorders({
     super.key,
     required this.image,
@@ -23,57 +31,20 @@ class Helperformyorders extends StatefulWidget {
     required this.index,
     required this.status,
     required this.timeFromBackend,
+    required this.buyItems,
+    required this.rentItems,
+    required this.transactionId,
   });
 
   @override
   State<Helperformyorders> createState() => _HelperformyordersState();
 }
 
-List MyListForExpanded = [
-  {
-    "image": "images/images (1).jpg",
-    "price": "320",
-    "name": "Omar",
-    "date": "12-1-2021",
-  },
-  {
-    "image": "images/images (1).jpg",
-    "price": "320",
-    "name": "Omar",
-    "date": "12-1-2021",
-  },
-  {
-    "image": "images/images (1).jpg",
-    "price": "320",
-    "name": "Omar",
-    "date": "12-1-2021",
-  },
-  {
-    "image": "images/images (1).jpg",
-    "price": "320",
-    "name": "Omar",
-    "date": "12-1-2021",
-  },
-  {
-    "image": "images/images (1).jpg",
-    "price": "320",
-    "name": "Omar",
-    "date": "12-1-2021",
-  },
-  {
-    "image": "images/images (1).jpg",
-    "price": "320",
-    "name": "Omar",
-    "date": "12-1-2021",
-  },
-];
-
 class _HelperformyordersState extends State<Helperformyorders> {
   final TimerController timerController = Get.find<TimerController>();
 
-  // 1️⃣ متغيّرات جديدة للتحكم بالتمدد
-  bool isExpanded = false; // هل الكونتينر متمدد ولا لأ؟
-  String selectedType = ""; // عشان نعرف هل كبس Buying ولا Renting
+  bool isExpanded = false;
+  String selectedType = "";
 
   @override
   void initState() {
@@ -87,10 +58,8 @@ class _HelperformyordersState extends State<Helperformyorders> {
     });
   }
 
-  // دالة صغيرة للتعامل مع كبسة الزر
   void toggleExpansion(String type) {
     setState(() {
-      // إذا كبس على نفس الزر المفتوح، سكره. وإذا زر تاني، افتحه وغير النوع.
       if (isExpanded && selectedType == type) {
         isExpanded = false;
       } else {
@@ -102,24 +71,28 @@ class _HelperformyordersState extends State<Helperformyorders> {
 
   @override
   Widget build(BuildContext context) {
+    // 🌟 استلام القوائم الحقيقية بدل الوهمية
+    List activeList = selectedType == "Buying"
+        ? widget.buyItems
+        : widget.rentItems;
+
     return Container(
       decoration: BoxDecoration(
-        color: (widget.status == "On Way")
+        color: (widget.status.toLowerCase() == "onway")
             ? const Color.fromARGB(255, 54, 77, 55)
-            : (widget.status == "pending")
+            : (widget.status.toLowerCase() == "pending")
             ? const Color.fromARGB(255, 79, 70, 45)
+            : (widget.status.toLowerCase() == "reached")
+            ? const Color.fromARGB(255, 82, 158, 67)
             : const Color.fromARGB(255, 93, 82, 82),
         borderRadius: BorderRadius.all(Radius.circular(12.sp)),
       ),
-      // 2️⃣ مسحنا الـ height: 130.h عشان الكونتينر يقدر يكبر لما ينفتح
       width: 320.w,
-      padding: EdgeInsets.only(bottom: 10.h), // حطينا شوية بادينج من تحت
-      // 3️⃣ لفينا كل شي بـ Column عشان نقدر نحط المحتوى المتمدد تحت الـ Row الأساسي
+      padding: EdgeInsets.only(bottom: 10.h),
       child: Column(
-        mainAxisSize:
-            MainAxisSize.min, // مهم جداً عشان ياخذ المساحة اللي بيحتاجها بس
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // ================= [ الجزء الأساسي اللي كان عندك (Row) ] =================
           Row(
             children: [
               SizedBox(width: 10.w),
@@ -134,7 +107,9 @@ class _HelperformyordersState extends State<Helperformyorders> {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.all(Radius.circular(12.sp)),
-                      child: Image.asset("images/photo.png", fit: BoxFit.cover),
+                      child: widget.image.startsWith('http')
+                          ? Image.network(widget.image, fit: BoxFit.cover)
+                          : Image.asset(widget.image, fit: BoxFit.cover),
                     ),
                   ),
                   SizedBox(height: 5.h),
@@ -143,13 +118,17 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         timerController.formattedRemainingTimes[widget.index] ??
                         "";
 
-                    if (widget.status == "On Way" &&
-                        (currentTime == "00:00" || currentTime == "00:00:00")) {
+                    bool isTimeFinished =
+                        (currentTime == "00:00" || currentTime == "00:00:00");
+                    bool isReached = widget.status.toLowerCase() == "reached";
+
+                    if (isReached) {
                       return InkWell(
-                        onTap: () {
-                          setState(() {});
-                          widget.status = "Finished";
-                          print("تم استلام الطلب رقم ${widget.index}");
+                        onTap: () async {
+                          await Get.find<OrdersController>().confirmDelivery(
+                            widget.transactionId,
+                            widget.index,
+                          );
                         },
                         child: buttonHelper(
                           high: 23.h,
@@ -174,14 +153,14 @@ class _HelperformyordersState extends State<Helperformyorders> {
                   Row(
                     children: [
                       MyText(
-                        yourtext: "Order  ${widget.index}",
+                        yourtext: "Order  ${widget.index + 1}",
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
                         textColor: MyColor.ColorForTextInShop,
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                       ),
-                      if (widget.status == "On Way")
+                      if (widget.status.toLowerCase() == "onway")
                         Container(
                           margin: EdgeInsets.only(left: 20.w),
                           child: Obx(() {
@@ -204,7 +183,6 @@ class _HelperformyordersState extends State<Helperformyorders> {
                   SizedBox(height: 10.h),
                   Row(
                     children: [
-                      // 4️⃣ ربطنا الأزرار بدالة الـ toggle اللي بتغير حالة المتغيرات
                       InkWell(
                         onTap: () => toggleExpansion("Buying"),
                         child: buttonHelper(
@@ -236,7 +214,7 @@ class _HelperformyordersState extends State<Helperformyorders> {
                   Row(
                     children: [
                       MyText(
-                        yourtext: widget.date,
+                        yourtext: widget.date.split(" ")[0],
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
                         textColor: MyColor.ColorForTextInShop,
@@ -253,12 +231,12 @@ class _HelperformyordersState extends State<Helperformyorders> {
                         fontWeight: FontWeight.w300,
                       ),
                       MyText(
-                        yourtext: widget.status,
+                        yourtext: widget.status.toLowerCase(),
                         fontFamily: "Manrope",
                         fontStyle: FontStyle.normal,
                         textColor: MyColor.ColorForTextInShop,
                         fontSize: 12.sp,
-                        fontWeight: FontWeight.w300,
+                        fontWeight: FontWeight.w600,
                       ),
                     ],
                   ),
@@ -267,10 +245,9 @@ class _HelperformyordersState extends State<Helperformyorders> {
             ],
           ),
 
-          // ================= [ 5️⃣ الجزء المتمدد الجديد (AnimatedSize) ] =================
           AnimatedSize(
-            duration: const Duration(milliseconds: 300), // سرعة الأنيميشن
-            curve: Curves.easeInOut, // شكل الحركة (ناعمة)
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
             child: isExpanded
                 ? Container(
                     height: 400,
@@ -278,30 +255,161 @@ class _HelperformyordersState extends State<Helperformyorders> {
                     margin: EdgeInsets.only(top: 15.h, left: 10.w, right: 10.w),
                     padding: EdgeInsets.all(10.w),
                     decoration: BoxDecoration(
-                      color:
-                          Colors.black12, // لون خلفية الجزء الممتد (تقدر تغيره)
+                      color: Colors.black12,
                       borderRadius: BorderRadius.circular(8.sp),
                     ),
-                    // هون بتقدر تحط اللي بدك ياه بناءً على إذا كان شراء أو استئجار
                     child: ListView.separated(
+                      itemCount: activeList.length,
                       itemBuilder: (context, index) {
                         return HelperforExpandedOrder(
-                          image: MyListForExpanded[index]['image'],
-                          name: MyListForExpanded[index]['name'],
-                          price: double.parse(
-                            MyListForExpanded[index]['price'],
-                          ),
-                          endDate: MyListForExpanded[index]['date'].toString(),
+                          image:
+                              activeList[index]['product_image'] ??
+                              "images/photo.png",
+                          name: activeList[index]['product_name'] ?? "Unknown",
+                          price:
+                              double.tryParse(
+                                activeList[index]['unit_price'].toString(),
+                              ) ??
+                              0.0,
+                          // 🌟 هون السحر الأول: منبعتله إذا هي إيجار ولا شراء
+                          isRenting: selectedType == "Renting",
+                          // 🌟 منجيب الـ end_date إذا كان موجود، وإذا لا منبعت التاريخ العادي أو فاضي
+                          endDate:
+                              activeList[index]['end_date'] ??
+                              widget.date.split(" ")[0],
+                          user_id: activeList[index]['user_id'] ?? 0,
                         );
                       },
                       separatorBuilder: (context, index) =>
                           SizedBox(height: 10.h),
-                      itemCount: MyListForExpanded.length,
                     ),
                   )
-                : const SizedBox.shrink(), // إذا كان مسكر، ما بياخد أي مساحة
+                : const SizedBox.shrink(),
+          ),
+          Container(
+            margin: EdgeInsets.only(left: 10.w, right: 10.w, top: 10.h),
+            child: Text(
+              "Your Cart Number : ${widget.transactionId.substring(0, 8)}",
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ===============================================
+// 🌟 كلاس التمدد (معدّل لإخفاء التاريخ في حال الشراء)
+// ===============================================
+class HelperforExpandedOrder extends StatelessWidget {
+  final String image;
+  final String name;
+  final String endDate;
+  final double price;
+  final int user_id;
+  final bool isRenting; // 🌟 ضفنا هاد المتغير لنعرف نخفي أو نعرض
+
+  const HelperforExpandedOrder({
+    super.key,
+    required this.image,
+    required this.name,
+    required this.price,
+    required this.endDate,
+    required this.isRenting,
+    required this.user_id, // 🌟 مطلوب إجبارياً
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<SettingsController1>(
+      builder: (controller) => Container(
+        decoration: BoxDecoration(
+          color: const Color(0xff1C1A18),
+          borderRadius: BorderRadius.all(Radius.circular(12.r)),
+        ),
+        width: 320.w,
+        child: Row(
+          children: [
+            Container(
+              height: 80.h,
+              width: 80.w,
+              padding: EdgeInsets.all(8.r),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(12.r)),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.all(Radius.circular(12.r)),
+                child: image.startsWith('http')
+                    ? Image.network(image, fit: BoxFit.cover)
+                    : Image.asset(image, fit: BoxFit.cover),
+              ),
+            ),
+            Column(
+              children: [
+                MyText(
+                  yourtext: name,
+                  fontFamily: "Manrope",
+                  textColor: Colors.white,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                  fontStyle: FontStyle.italic,
+                ),
+                SizedBox(height: 10.h),
+                MyText(
+                  yourtext: "\$ $price",
+                  fontFamily: "Manrope",
+                  textColor: Colors.white,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.bold,
+                  fontStyle: FontStyle.italic,
+                ),
+              ],
+            ),
+            SizedBox(width: 20.w),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center, // للترتيب بالمنتصف
+              children: [
+                // 🌟 السحر التاني هون: ما رح ينعرض هاد النص إلا إذا كان المستخدم ضاغط Renting
+                if (isRenting) ...[
+                  MyText(
+                    yourtext: "End Date: $endDate",
+                    fontFamily: "Manrope",
+                    textColor: Colors.white,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  SizedBox(height: 10.h),
+                ],
+
+                GestureDetector(
+                  onTap: () async {
+                    await showRatingDialog(context, user_id);
+                  },
+                  child: Row(
+                    children: [
+                      MyText(
+                        yourtext: "Rate Seller",
+                        fontFamily: "Manrope",
+                        textColor: MyColor.darkMode,
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.bold,
+                        fontStyle: FontStyle.italic,
+                      ),
+                      SizedBox(width: 5.w),
+                      Icon(Icons.star, color: MyColor.darkMode, size: 20.sp),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

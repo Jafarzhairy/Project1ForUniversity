@@ -79,10 +79,7 @@ class OtpForVerify {
                       : controllerAPI.token;
 
                   // 🌟 2. استدعاء الدالة بعد ما سكرنا الديالوج ونظفنا الشاشة
-                  await controllerAPI.sendTokenForVerifyandCode(
-                    token!,
-                    pinCode,
-                  );
+                  await controllerAPI.sendTokenForVerifyandCode(pinCode);
                 },
               ),
             ),

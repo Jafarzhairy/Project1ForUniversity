@@ -62,84 +62,82 @@ class _Settings extends State<Settings> {
       required VoidCallback onTap,
       required VoidCallback onRemove,
     }) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          MyText(
-            yourtext: title,
-            fontFamily: "Manrope",
-            fontStyle: FontStyle.normal,
-            textColor: MyColor.colorForTextInSell,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-          SizedBox(height: 10),
-          if (imageFile == null)
-            InkWell(
-              onTap: onTap,
-              child: DottedBorder(
-                options: RoundedRectDottedBorderOptions(
-                  color: const Color(0xffD4AF37),
-                  strokeWidth: 2.0,
-                  dashPattern: const [8.0, 4.0],
-                  radius: Radius.circular(12),
-                ),
-                child: SizedBox(
-                  height: 90,
-                  width: double.infinity,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                       Icon(
-                        Icons.cloud_upload_outlined,
-                        color: Color(0xffD4AF37),
-                        size: 40,
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        "1".tr,
-                        style: TextStyle(
-                          color: MyColor.colorForTextInSell,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
+      return GetBuilder<SettingsController1>(
+        builder: (controller) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MyText(
+              yourtext: title,
+              fontFamily: "Manrope",
+              fontStyle: FontStyle.normal,
+              textColor: MyColor.colorForTextInSell,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+            SizedBox(height: 10),
+            if (imageFile == null)
+              InkWell(
+                onTap: onTap,
+                child: DottedBorder(
+                  options: RoundedRectDottedBorderOptions(
+                    color: const Color(0xffD4AF37),
+                    strokeWidth: 2.0,
+                    dashPattern: const [8.0, 4.0],
+                    radius: Radius.circular(12),
                   ),
-                ),
-              ),
-            )
-          else
-            Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.file(
-                    imageFile,
+                  child: SizedBox(
                     height: 90,
                     width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                Positioned(
-                  top: 5,
-                  right: 5,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white,
-                    radius: 15,
-                    child: IconButton(
-                      padding: EdgeInsets.zero,
-                      icon:  Icon(
-                        Icons.close,
-                        color: Colors.red,
-                        size: 20,
-                      ),
-                      onPressed: onRemove,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.cloud_upload_outlined,
+                          color: Color(0xffD4AF37),
+                          size: 40,
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          "1".tr,
+                          style: TextStyle(
+                            color: MyColor.colorForTextInSell,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-            ),
-        ],
+              )
+            else
+              Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.file(
+                      imageFile,
+                      height: 90,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned(
+                    top: 5,
+                    right: 5,
+                    child: CircleAvatar(
+                      backgroundColor: Colors.white,
+                      radius: 15,
+                      child: IconButton(
+                        padding: EdgeInsets.zero,
+                        icon: Icon(Icons.close, color: Colors.red, size: 20),
+                        onPressed: onRemove,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
       );
     }
 
@@ -186,7 +184,11 @@ class _Settings extends State<Settings> {
                       spacing: 24.w,
                       children: [
                         Container(
-                          margin: EdgeInsets.only(left: 24.w, top: 5.h),
+                          margin: EdgeInsets.only(
+                            left: 24.w,
+                            top: 5.h,
+                            right: 24.w,
+                          ),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: MyColor.ThirdTextColor,
@@ -216,34 +218,38 @@ class _Settings extends State<Settings> {
                                   ),
                                 ),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
 
-                          children: [
-                            MyText(
-                              yourtext: name ?? "",
-                              fontFamily: "EBGaramond",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor.ThirdTextColor,
-                              fontSize: 30.sp,
-                              fontWeight: FontWeight.normal,
-                            ),
-                            MyText(
-                              yourtext: email ?? "",
-                              fontFamily: "Manrope",
-                              fontStyle: FontStyle.normal,
-                              textColor: MyColor.secondTextColor,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ],
+                            children: [
+                              MyText(
+                                yourtext: name ?? "",
+                                fontFamily: "EBGaramond",
+                                fontStyle: FontStyle.normal,
+                                textColor: MyColor.ThirdTextColor,
+                                fontSize: 30.sp,
+                                fontWeight: FontWeight.normal,
+                              ),
+                              Expanded(
+                                child: MyText(
+                                  yourtext: email ?? "",
+                                  fontFamily: "Manrope",
+                                  fontStyle: FontStyle.normal,
+                                  textColor: MyColor.secondTextColor,
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
                   ),
                   SizedBox(height: 48.h),
                   MyText(
-                    yourtext: 'Security & Access',
+                    yourtext: '1Settings'.tr,
                     fontFamily: 'EBGaramond',
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.darkMode,
@@ -367,7 +373,7 @@ class _Settings extends State<Settings> {
                       color: MyColor.darkMode,
                       size: 20.sp,
                     ),
-                    text: "Change Password",
+                    text: "2Settings".tr,
                     tile: "",
                   ),
                   SizedBox(height: 8.h),
@@ -380,12 +386,12 @@ class _Settings extends State<Settings> {
                       color: MyColor.darkMode,
                       size: 20.sp,
                     ),
-                    text: "Confirm Your Account",
+                    text: "4Settings".tr,
                     tile: "",
                   ),
                   SizedBox(height: 32.h),
                   MyText(
-                    yourtext: 'App Preferences',
+                    yourtext: '5Settings'.tr,
                     fontFamily: 'EBGaramond',
                     fontStyle: FontStyle.normal,
                     textColor: MyColor.darkMode,
@@ -411,8 +417,10 @@ class _Settings extends State<Settings> {
                       color: MyColor.darkMode,
                       size: 20.sp,
                     ),
-                    text: "App Language",
-                    tile: (newLan == true) ? "English" : "عربي",
+                    text: "6Settings".tr,
+                    tile: (Shared_Pred.getStringData(key: "lanapp") == "en")
+                        ? "English"
+                        : "عربي",
                   ),
                   SizedBox(height: 8.h),
 
@@ -426,7 +434,7 @@ class _Settings extends State<Settings> {
                       color: MyColor.darkMode,
                       size: 20.sp,
                     ),
-                    text: "Theme",
+                    text: "7Settings".tr,
                     tile: (themeController.them == "Dark") ? "Dark" : "Light",
                   ),
                   SizedBox(height: 32.h),

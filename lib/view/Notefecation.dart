@@ -5,6 +5,7 @@ import 'package:ouron/Components/HelperForNotefecation.dart';
 import 'package:ouron/Components/MyColor.dart';
 // import 'package:ouron/Components/button_helper.dart'; // إذا ما بتلزم احذفها
 import 'package:ouron/Controller/ControllerNotefecation.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart';
 
 class Notefecation extends StatelessWidget {
   Notefecation({super.key});
@@ -14,77 +15,83 @@ class Notefecation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 60.h,
-        backgroundColor: MyColor.appBarColor,
-        title: Text(
-          "44".tr,
-          style: TextStyle(
-            color: Color(0xffD4AF37),
-            fontWeight: FontWeight.bold,
+    return GetBuilder<SettingsController1>(builder: (controller) => 
+       Scaffold(
+        appBar: AppBar(
+          toolbarHeight: 60.h,
+          backgroundColor: MyColor.appBarColor,
+          title: Text(
+            "44".tr,
+            style: TextStyle(
+              color: Color(0xffD4AF37),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          leading: IconButton(
+            onPressed: () {
+              Get.back();
+            },
+            icon: const Icon(Icons.arrow_back, color: Color(0xffD4AF37)),
           ),
         ),
-        leading: IconButton(
-          onPressed: () {
-            Get.back();
-          },
-          icon: const Icon(Icons.arrow_back, color: Color(0xffD4AF37)),
-        ),
-      ),
-      backgroundColor: MyColor.BackGroundColorForFavprite,
-      body: Container(
-        color: MyColor.BackGroundColorForFavprite,
-        child: Obx(() {
-          if (notifCtrl.isInitialLoading.value) {
-            return const Center(
-              child: CircularProgressIndicator(color: Color(0xffD4AF37)),
-            );
-          }
-
-          if (notifCtrl.notificationsList.isEmpty) {
-            return Center(
-              child: Text(
-                "No Notifications yet",
-                style: TextStyle(color: Colors.white, fontSize: 16.sp),
-              ),
-            );
-          }
-
-          return ListView.separated(
-            controller: notifCtrl.scrollController,
-            itemCount: notifCtrl.notificationsList.length + 1,
-            separatorBuilder: (context, index) => SizedBox(height: 15.h),
-            itemBuilder: (context, index) {
-              if (index == notifCtrl.notificationsList.length) {
-                return notifCtrl.isLoadMore.value
-                    ? Padding(
-                        padding: EdgeInsets.all(16.r),
-                        child: const Center(
-                          child: CircularProgressIndicator(
-                            color: Color(0xffD4AF37),
-                          ),
-                        ),
-                      )
-                    : SizedBox(height: 20.h);
-              }
-
-              var currentNotif = notifCtrl.notificationsList[index];
-
-              return Helperfornotefecation(
-                title: currentNotif["title"] ?? "Notification",
-                status: currentNotif["type"] ?? "normal",
-                image: "",
-                
-                
-                content: currentNotif["body"] ?? "",
-
-                oldPrice: 0.0,
-                newPrice: 0.0, notificationId: currentNotif["transaction_id"] ?? 0, offerStatus: currentNotif["offer_status"] ?? "pending",
+        backgroundColor: MyColor.BackGroundColorForFavprite,
+        body: Container(
+          color: MyColor.BackGroundColorForFavprite,
+          child: Obx(() {
+            if (notifCtrl.isInitialLoading.value) {
+              return const Center(
+                child: CircularProgressIndicator(color: Color(0xffD4AF37)),
               );
-            },
-          );
-        }),
+            }
+      
+            if (notifCtrl.notificationsList.isEmpty) {
+              return Center(
+                child: Text(
+                  "No Notifications yet",
+                  style: TextStyle(color: Colors.white, fontSize: 16.sp),
+                ),
+              );
+            }
+      
+            return ListView.separated(
+              controller: notifCtrl.scrollController,
+              itemCount: notifCtrl.notificationsList.length + 1,
+              separatorBuilder: (context, index) => SizedBox(height: 15.h),
+              itemBuilder: (context, index) {
+                if (index == notifCtrl.notificationsList.length) {
+                  return notifCtrl.isLoadMore.value
+                      ? Padding(
+                          padding: EdgeInsets.all(16.r),
+                          child: const Center(
+                            child: CircularProgressIndicator(
+                              color: Color(0xffD4AF37),
+                            ),
+                          ),
+                        )
+                      : SizedBox(height: 20.h);
+                }
+      
+                var currentNotif = notifCtrl.notificationsList[index];
+      
+             return Helperfornotefecation(
+                  title: currentNotif["title"] ?? "Notification",
+                  status: currentNotif["type"] ?? "normal",
+                  image: "",
+                  content: currentNotif["body"] ?? "",
+                  oldPrice: 0.0,
+                  newPrice: 0.0,
+                  
+                  // 🌟 السحر هون: مررنا الـ id الحقيقي تبع الإشعار مو الـ transaction_id
+                  notificationId: currentNotif["id"] != null
+                      ? currentNotif["id"].toString()
+                      : "",
+                      
+                  offerStatus: currentNotif["offer_status"] ?? "pending",
+                );
+              },
+            );
+          }),
+        ),
       ),
     );
   }

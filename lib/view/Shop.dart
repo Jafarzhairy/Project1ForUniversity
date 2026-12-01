@@ -33,12 +33,6 @@ class _ShopState extends State<Shop> {
   }
 
   @override
-  void dispose() {
-    audioController.onClose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     // 🌟 2. سميناه themeCtrl لحتى ما يتضارب مع اللي تحت أبداً
     return GetBuilder<SettingsController1>(
@@ -113,7 +107,6 @@ class _ShopState extends State<Shop> {
 
               Expanded(
                 child: GetBuilder<ShopController>(
-                  // 🌟 4. هون كمان سميناه shopCtrl
                   builder: (shopCtrl) {
                     return PageView.builder(
                       controller: shopCtrl.pageController,
@@ -122,32 +115,89 @@ class _ShopState extends State<Shop> {
                       itemBuilder: (context, pageIndex) {
                         List categoryProducts = shopCtrl.fillter();
 
-                        return ListView.builder(
-                          physics: const BouncingScrollPhysics(),
-                          itemCount: categoryProducts.length,
-                          itemBuilder: (context, listIndex) {
-                            var product = categoryProducts[listIndex];
-
-                            return Padding(
-                              padding: EdgeInsets.only(
-                                left: 24.w,
-                                right: 24.w,
-                                bottom: 20.h,
-                              ),
-                              child: Helperclassforshop(
-                                name: product["title"],
-                                price: (product["sale_price"] as num)
-                                    .toDouble(),
-                                audioPath: product["audio"],
-                                listOfImage: product["image"],
-                                isFavorite: product["is_favorite"],
-                                id: product['id'],
-                                nameOwner: product["owner_name"],
-                                description: product["description"],
-                                videoPath: product["video"], idSeller:product["owner_id"] ,
-                              ),
-                            );
+                        // 🌟 السحر هون: حطينا التحديث فوق لستة المنتجات العمودية
+                        return RefreshIndicator(
+                          color: Colors.blue,
+                          backgroundColor: Colors.white,
+                          onRefresh: () async {
+                            // 🌟 هون بتحط كود ضربة الـ API الأساسية لصفحة الشوب
+                            print("جاري تحديث المنتجات...");
+                            // await Future.delayed(const Duration(seconds: 1));
+                            await controllerAPI.apiForShop();
+                            shopCtrl.update();
                           },
+                          child: RefreshIndicator(
+                            color:
+                                Colors.blue, // 🌟 الدائرة الزرقاء للسحب من فوق
+                            backgroundColor: Colors.white,
+                            onRefresh: () async {
+                              // 🌟 السحب من فوق دائماً بيجيب الصفحة الأولى (تحديث كامل)
+                              await shopCtrl.refreshData();
+                            },
+                            // 🌟 NotificationListener لاكتشاف الوصول لآخر الشاشة (Load More)
+                            child: NotificationListener<ScrollNotification>(
+                              onNotification: (ScrollNotification scrollInfo) {
+                                // 🌟 1. حساس السحب العمودي + مسافة أمان 10 بكسل
+                                if (scrollInfo.metrics.axis == Axis.vertical &&
+                                    !shopCtrl.isLoadingMore &&
+                                    scrollInfo.metrics.pixels >=
+                                        scrollInfo.metrics.maxScrollExtent -
+                                            10) {
+                                  print("🔥 يلا نحمل الصفحة التانية...");
+                                  shopCtrl.loadMoreProducts();
+                                }
+                                return false;
+                              },
+                              child: ListView.builder(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                // 🌟 2. السحر هون: ضفنا 1 للعدد إذا كان عم يحمل ليوسع مكان للدائرة
+                                itemCount:
+                                    categoryProducts.length +
+                                    (shopCtrl.isLoadingMore ? 1 : 0),
+                                itemBuilder: (context, listIndex) {
+                                  // 🌟 3. إذا وصلنا لآخر عنصر والتحميل شغال، ارسم الدائرة الزرقاء تحت
+                                  if (listIndex == categoryProducts.length) {
+                                    return Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 20.h,
+                                      ),
+                                      child: const Center(
+                                        child: CircularProgressIndicator(
+                                          color: Colors.blue,
+                                        ),
+                                      ),
+                                    );
+                                  }
+
+                                  var product = categoryProducts[listIndex];
+
+                                  return Padding(
+                                    padding: EdgeInsets.only(
+                                      left: 24.w,
+                                      right: 24.w,
+                                      bottom: 20.h,
+                                    ),
+                                    child: Helperclassforshop(
+                                      name: product["title"],
+                                      price: (product["sale_price"] as num)
+                                          .toDouble(),
+                                      audioPath: product["audio"] ?? "",
+                                      listOfImage: product["image"] ?? [],
+                                      isFavorite:
+                                          product["is_favorite"] ?? false,
+                                      id: product['id'],
+                                      nameOwner: product["owner_name"],
+                                      description: product["description"] ?? "",
+                                      videoPath: product["video"] ?? "",
+                                      idSeller: product["owner_id"],
+                                      area: "${product['governorate']}",
+                                      condition: "${product['condition']}",
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
                         );
                       },
                     );

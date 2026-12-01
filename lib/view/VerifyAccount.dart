@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ouron/Components/MyColor.dart';
@@ -13,6 +14,7 @@ import 'package:ouron/Components/MyText.dart';
 import 'package:ouron/Components/Verify/OtpForVerify.dart';
 import 'package:ouron/Components/button_helper.dart';
 import 'package:ouron/Controller/ControllerAPI.dart';
+import 'package:ouron/Controller/SettingController/settingController.dart';
 
 class VerifyAccount extends StatefulWidget {
   const VerifyAccount({super.key});
@@ -150,100 +152,102 @@ class _VerifyAccountState extends State<VerifyAccount> {
   @override
   Widget build(BuildContext context) {
     ControllerAPI controllerAPI = Get.find<ControllerAPI>();
-    return Scaffold(
-      // 🌟 توحيد لون الخلفية للأسود الفخم
-      backgroundColor: MyColor.BackGroundColorForFavprite,
-
-      body: SingleChildScrollView(
-        child: Container(
-          margin: EdgeInsets.only(top: 30, left: 20, right: 20, bottom: 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: MyText(
-                  yourtext: "2".tr,
+    return GetBuilder<SettingsController1>(builder: (controller) => 
+      Scaffold(
+        // 🌟 توحيد لون الخلفية للأسود الفخم
+        backgroundColor: MyColor.BackGroundColorForFavprite,
+      
+        body: SingleChildScrollView(
+          child: Container(
+            margin: EdgeInsets.only(top: 30, left: 20, right: 20, bottom: 30),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: MyText(
+                    yourtext: "2".tr,
+                    fontFamily: "Manrope",
+                    fontStyle: FontStyle.normal,
+                    textColor: MyColor.colorForTextInSell,
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 10),
+                MyText(
+                  yourtext: "3".tr,
                   fontFamily: "Manrope",
                   fontStyle: FontStyle.normal,
                   textColor: MyColor.colorForTextInSell,
-                  fontSize: 36,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w400,
+                ),
+                SizedBox(height: 20),
+                MyText(
+                  yourtext: "4".tr,
+                  fontFamily: "Manrope",
+                  fontStyle: FontStyle.normal,
+                  textColor: MyColor.colorForTextInSell,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
-              ),
-              SizedBox(height: 10),
-              MyText(
-                yourtext: "3".tr,
-                fontFamily: "Manrope",
-                fontStyle: FontStyle.normal,
-                textColor: MyColor.colorForTextInSell,
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-              ),
-              SizedBox(height: 20),
-              MyText(
-                yourtext: "4".tr,
-                fontFamily: "Manrope",
-                fontStyle: FontStyle.normal,
-                textColor: MyColor.colorForTextInSell,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-              SizedBox(height: 20),
-
-              // 🌟 مربع رفع الهوية
-              _buildImagePickerBox(
-                title: "5".tr,
-                imageFile: idCardImage,
-                onTap: () => _pickImage(true),
-                onRemove: () => setState(() => idCardImage = null),
-              ),
-
-              SizedBox(height: 20),
-
-              // 🌟 مربع رفع الصورة الشخصية
-              _buildImagePickerBox(
-                title: "6".tr,
-                imageFile: personalImage,
-                onTap: () => _pickImage(false),
-                onRemove: () => setState(() => personalImage = null),
-              ),
-              SizedBox(height: 15),
-              InkWell(
-                onTap: () async {
-                  if (personalImage == null || idCardImage == null) {
-                    Get.snackbar(
-                      "Error",
-                      "Please upload both images before proceeding.",
-                      backgroundColor: Colors.red[400],
-                    );
-                    return;
-                  }
-
-                  String? token =
-                      (controllerAPI.token == null || controllerAPI.token == "")
-                      ? controllerAPI.tokenAG
-                      : controllerAPI.token;
-
-                  controllerAPI.idCardImage = idCardImage;
-                  controllerAPI.personalImage = personalImage;
-
-                  await controllerAPI.sendTokenForVerify(token!);
-
-                  // 🌟 التعديل السحري هون: نمرر الدالة اللي بتفرغ الصور
-                  OtpForVerify.show();
-                },
-                child: buttonHelper(
-                  high: 50,
-                  width: double.infinity,
-                  color: Color(0xffD4AF37),
-                  text: "7".tr,
-                  textsize: 16,
-                  BorderColor: Color(0xffD4AF37),
-                  textcolor: Colors.white,
+                SizedBox(height: 20),
+      
+                // 🌟 مربع رفع الهوية
+                _buildImagePickerBox(
+                  title: "5".tr,
+                  imageFile: idCardImage,
+                  onTap: () => _pickImage(true),
+                  onRemove: () => setState(() => idCardImage = null),
                 ),
-              ),
-              SizedBox(height: 20),
-            ],
+      
+                SizedBox(height: 20),
+      
+                // 🌟 مربع رفع الصورة الشخصية
+                _buildImagePickerBox(
+                  title: "6".tr,
+                  imageFile: personalImage,
+                  onTap: () => _pickImage(false),
+                  onRemove: () => setState(() => personalImage = null),
+                ),
+                SizedBox(height: 15),
+                InkWell(
+                  onTap: () async {
+                    if (personalImage == null || idCardImage == null) {
+                      Get.snackbar(
+                        "Error",
+                        "Please upload both images before proceeding.",
+                        backgroundColor: Colors.red[400],
+                      );
+                      return;
+                    }
+      
+                    String? token =
+                        (controllerAPI.token == null || controllerAPI.token == "")
+                        ? controllerAPI.tokenAG
+                        : controllerAPI.token;
+      
+                    controllerAPI.idCardImage = idCardImage;
+                    controllerAPI.personalImage = personalImage;
+      
+                    await controllerAPI.sendTokenForVerify();
+      
+                    // 🌟 التعديل السحري هون: نمرر الدالة اللي بتفرغ الصور
+                    OtpForVerify.show();
+                  },
+                  child: buttonHelper(
+                    high: 50,
+                    width: double.infinity,
+                    color: Color(0xffD4AF37),
+                    text: "7".tr,
+                    textsize: 16,
+                    BorderColor: Color(0xffD4AF37),
+                    textcolor: Colors.white,
+                  ),
+                ),
+                SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),
